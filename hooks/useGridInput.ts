@@ -210,7 +210,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     const data = native.data;
     if (!data) return;
     e.preventDefault();
-    dispatch({ type: "TYPE_LETTER", letter: data.slice(-1) });
+    send({ type: "TYPE_LETTER", letter: data.slice(-1) });
     if (hiddenInputRef.current) hiddenInputRef.current.value = "";
   }, []);
 
@@ -219,7 +219,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     if (key === "Unidentified") return;
     if (/^[a-zA-Z]$/.test(key)) {
       e.preventDefault();
-      dispatch({ type: "TYPE_LETTER", letter: key });
+      send({ type: "TYPE_LETTER", letter: key });
       if (hiddenInputRef.current) hiddenInputRef.current.value = "";
       return;
     }
@@ -227,35 +227,35 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
       case "p":
       case "P":
         e.preventDefault();
-        dispatch({ type: "TOGGLE_PENCIL" });
+        send({ type: "TOGGLE_PENCIL" });
         break;
       case "Backspace":
         e.preventDefault();
-        dispatch({ type: "BACKSPACE" });
+        send({ type: "BACKSPACE" });
         break;
       case "ArrowUp":
         e.preventDefault();
-        dispatch({ type: "MOVE", dr: -1, dc: 0 });
+        send({ type: "MOVE", dr: -1, dc: 0 });
         break;
       case "ArrowDown":
         e.preventDefault();
-        dispatch({ type: "MOVE", dr: 1, dc: 0 });
+        send({ type: "MOVE", dr: 1, dc: 0 });
         break;
       case "ArrowLeft":
         e.preventDefault();
-        dispatch({ type: "MOVE", dr: 0, dc: -1 });
+        send({ type: "MOVE", dr: 0, dc: -1 });
         break;
       case "ArrowRight":
         e.preventDefault();
-        dispatch({ type: "MOVE", dr: 0, dc: 1 });
+        send({ type: "MOVE", dr: 0, dc: 1 });
         break;
       case "Tab":
         e.preventDefault();
-        dispatch({ type: e.shiftKey ? "PREV_CLUE" : "NEXT_CLUE" });
+        send({ type: e.shiftKey ? "PREV_CLUE" : "NEXT_CLUE" });
         break;
       case " ":
         e.preventDefault();
-        dispatch({ type: "TOGGLE_DIRECTION" });
+        send({ type: "TOGGLE_DIRECTION" });
         break;
       default:
         break;
@@ -264,17 +264,17 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
   }, []);
 
   const selectCell = useCallback((row: number, col: number) => {
-    dispatch({ type: "SELECT_CELL", row, col });
+    send({ type: "SELECT_CELL", row, col });
     hiddenInputRef.current?.focus();
   }, []);
 
   const selectEntry = useCallback((entry: ClientEntry) => {
-    dispatch({ type: "SELECT_ENTRY", number: entry.number, direction: entry.direction });
+    send({ type: "SELECT_ENTRY", number: entry.number, direction: entry.direction });
     hiddenInputRef.current?.focus();
   }, []);
 
   const toggleDirection = useCallback(() => {
-    dispatch({ type: "TOGGLE_DIRECTION" });
+    send({ type: "TOGGLE_DIRECTION" });
     hiddenInputRef.current?.focus();
   }, []);
 
