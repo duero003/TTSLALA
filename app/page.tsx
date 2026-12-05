@@ -15,7 +15,6 @@ const LEVELS: { id: Level; label: string; detail: string }[] = [
 
 export default function Home() {
   const router = useRouter();
-  const search = useSearchParams();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,8 +36,6 @@ export default function Home() {
     }
   }
 
-  const requestedLevel = search.get("level");
-  const initialLevel = LEVELS.some((item) => item.id === requestedLevel) ? requestedLevel : null;
 
   return (
     <main className="min-h-screen bg-[var(--bg)] px-4 py-5 text-[var(--text)] sm:px-6">
@@ -68,7 +65,7 @@ export default function Home() {
         <div className="grid gap-3 sm:grid-cols-3">
           {LEVELS.map((level) => (
             <button key={level.id} type="button" disabled={busy} onClick={() => start(level.id)}
-              className={`rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)] hover:shadow-md disabled:opacity-50 ${initialLevel === level.id ? "border-[var(--primary)] bg-[var(--cell-word)]" : "border-[var(--cell-border)] bg-[var(--surface)]"}`}>
+              className="rounded-2xl border border-[var(--cell-border)] bg-[var(--surface)] p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)] hover:shadow-md disabled:opacity-50">
               <span className="block text-lg font-bold">{level.label}</span>
               <span className="mt-2 block text-sm text-[var(--muted)]">{level.detail}</span>
               <span className="mt-5 block text-sm font-semibold text-[var(--primary)]">{busy ? "Menyiapkan..." : "Mulai bermain →"}</span>
