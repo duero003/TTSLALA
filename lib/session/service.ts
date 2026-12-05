@@ -11,6 +11,7 @@ import {
 } from "@/lib/puzzle/engine";
 import type { HintTarget } from "@/lib/puzzle/engine";
 import { computeScore, resolveElapsed, totalHints } from "@/lib/scoring/score";
+import { dailyNumber } from "@/lib/puzzle/daily-number";
 import { wibDate, wibDayBounds } from "@/lib/time/wib";
 import { normalizeCell, readProgress } from "./cells";
 import type { PuzzleRepo } from "./repo";
@@ -171,6 +172,7 @@ export interface PuzzleResult {
   countsForLeaderboard: boolean;
   notCountedReason: NotCountedReason | null;
   rank: RankInfo | null;
+  dailyNumber?: number;
 }
 
 export type FinishResult =
@@ -206,6 +208,7 @@ async function buildResult(repo: PuzzleRepo, row: SessionRow, now: Date): Promis
     countsForLeaderboard,
     notCountedReason,
     rank,
+    ...(row.isDaily && row.dailyDate ? { dailyNumber: dailyNumber(row.dailyDate) } : {}),
   };
 }
 
