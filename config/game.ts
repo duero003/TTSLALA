@@ -27,6 +27,15 @@ export interface LevelConfig {
 
 export const LEVELS: Record<LevelId, LevelConfig> = {
   mudah: { gridSize: 15, minWords: 28, maxWords: 34, difficultyMix: [80, 20, 0], baseScore: 1000, gate: "standard" },
+
+  // Hari pertama Daily Challenge (YYYY-MM-DD, WIB). Isi dengan tanggal peluncuran sebenarnya.
+export const LAUNCH_DATE = "2026-12-06";
+
+// Daftar kata di-cache per instance server agar generate tetap cepat.
+export const WORD_POOL_CACHE_SECONDS = 300;
+
+// Batas POST /api/puzzle/new per pengguna (atau per IP untuk tamu).
+export const RATE_LIMIT_NEW_PUZZLE = { max: 60, windowSeconds: 300 };
   sedang: { gridSize: 17, minWords: 34, maxWords: 42, difficultyMix: [30, 50, 20], baseScore: 1500, gate: "standard" },
   sulit: { gridSize: 19, minWords: 40, maxWords: 50, difficultyMix: [10, 40, 50], baseScore: 2000, gate: "standard" },
   mini7: { gridSize: 7, minWords: 8, maxWords: 12, difficultyMix: [90, 10, 0], baseScore: 400, gate: "mini" },
