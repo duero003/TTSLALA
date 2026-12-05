@@ -10,6 +10,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "TTS LALA",
   description: "Teka-teki silang harian yang selalu baru.",
+  openGraph: { title: "TTS LALA", description: "Teka-teki silang harian yang selalu baru.", type: "website", locale: "id_ID", images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TTS LALA" }] },
+  twitter: { card: "summary_large_image", title: "TTS LALA", description: "Teka-teki silang harian yang selalu baru.", images: ["/og-image.svg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
