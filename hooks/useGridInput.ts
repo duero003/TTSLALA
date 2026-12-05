@@ -217,7 +217,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     const { key } = e;
     if (key === "Unidentified") return;
-    if (/^[a-zA-Z]$/.test(key)) {
+    if (/^[a-zA-Z]$/.test(key) && !(e.altKey && (key === "p" || key === "P"))) {
       e.preventDefault();
       send({ type: "TYPE_LETTER", letter: key });
       if (hiddenInputRef.current) hiddenInputRef.current.value = "";
@@ -226,6 +226,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     switch (key) {
       case "p":
       case "P":
+        if (!e.altKey) break;
         e.preventDefault();
         send({ type: "TOGGLE_PENCIL" });
         break;
