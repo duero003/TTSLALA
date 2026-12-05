@@ -1,0 +1,69 @@
+.wrapper {
+  width: min(100%, var(--grid-max-h, 100dvh));
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  position: relative;
+}
+
+.hiddenInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  width: 100%;
+  height: 100%;
+  gap: 1px;
+  background: var(--cell-border);
+  container-type: inline-size;
+}
+
+.cell {
+  background: var(--cell);
+  border: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.blocked {
+  background: var(--cell-blocked);
+}
+
+.cell.active {
+  background: var(--primary);
+}
+.cell.active .letter,
+.cell.active .number {
+  color: #fff;
+}
+
+.cell.inWord {
+  background: color-mix(in srgb, var(--primary) 18%, var(--cell));
+}
+
+.number {
+  position: absolute;
+  top: 2cqw;
+  left: 2cqw;
+  font-size: 11cqw;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.letter {
+  font-size: 55cqw;
+  line-height: 1;
+  color: var(--letter);
+  font-weight: 600;
+  text-transform: uppercase;
+}
