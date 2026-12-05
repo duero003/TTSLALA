@@ -8,6 +8,9 @@ export interface PuzzleRepo {
    */
   saveIfUnchanged(id: string, expectedUpdatedAt: string, patch: SessionPatch): Promise<SessionRow | null>;
 
+  /** Latest active session of a user touched at or after `since` (session 10 resume). */
+  getLatestActive(userId: string, since: Date): Promise<SessionRow | null>;
+
   /** Insert a score. Returns "duplicate" when (user_id, daily_date) already exists. */
   insertScore(score: ScoreRow): Promise<"inserted" | "duplicate">;
   hasDailyScore(userId: string, dailyDate: string): Promise<boolean>;

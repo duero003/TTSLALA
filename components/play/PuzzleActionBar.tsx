@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { usePuzzleActions } from "@/hooks/usePuzzleActions";
+import { clearActive } from "@/lib/client/resume-store";
 import type { CellKey, CellMap, Direction } from "@/lib/session/types";
 import { HintMenu } from "./HintMenu";
 
@@ -68,6 +69,7 @@ export function PuzzleActionBar(props: Props) {
     const r = await finish(props.getCells(), props.getElapsedSeconds?.());
     if (!r) return;
     if (r.correct) {
+      clearActive(props.sessionId);
       router.push(`/selesai/${props.sessionId}`);
       return;
     }
@@ -83,6 +85,7 @@ export function PuzzleActionBar(props: Props) {
     setConfirmGiveUp(false);
     const solution = await giveUp();
     if (solution) {
+      clearActive(props.sessionId);
       props.onGaveUp(solution);
       router.push(`/selesai/${props.sessionId}`);
     }

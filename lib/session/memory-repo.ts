@@ -16,7 +16,7 @@ export class MemoryRepo implements PuzzleRepo {
 
   private nextVersion(): string {
     this.tick++;
-    return `v${this.tick}`;
+    return new Date(Date.UTC(2026, 11, 7, 0, 0, this.tick)).toISOString();
   }
 
   async getSession(id: string): Promise<SessionRow | null> {
@@ -44,6 +44,13 @@ export class MemoryRepo implements PuzzleRepo {
   touch(id: string): void {
     const s = this.sessions.get(id);
     if (s) s.updatedAt = this.nextVersion();
+  }
+
+  async getLatestActive(userId: string, since: Date): Promise<SessionRow | null> {
+    const rows = [...this.sessions.values()]
+      .filter((s) => s.userId === userId && s.status === "active" && Date.parse(s.updatedAt) >= since.getTime())
+      .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+    return rows[0] ? structuredClone(rows[0]) : null;
   }
 
   async insertScore(score: ScoreRow): Promise<"inserted" | "duplicate"> {
