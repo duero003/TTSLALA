@@ -187,7 +187,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
   stateRef.current=state;
   const undoStackRef=useRef<GridInputState[]>([]);
   const send=useCallback((action:GridInputAction)=>{
-    if(["TYPE_LETTER","BACKSPACE","CLEAR_ALL","SET_CELLS","MAKE_INK"].includes(action.type)){
+    if(["TYPE_LETTER","BACKSPACE","CLEAR_ALL","MAKE_INK"].includes(action.type)){
       undoStackRef.current.push(stateRef.current);
       if(undoStackRef.current.length>50)undoStackRef.current.shift();
     }
