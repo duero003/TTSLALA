@@ -10,13 +10,20 @@ interface SessionPayload {
   sessionId: string;
   level: ClientPuzzle["level"];
   status: "active" | "completed" | "gave_up";
-  puzzle: Omit<ClientPuzzle, "sessionId" | "level">;
+  puzzle: {
+    size: number;
+    cells: boolean[][];
+    entries: Array<{number:number;direction:"across"|"down";row:number;col:number;length:number;clueText:string;clueId:number}>;
+  };
+  progress: { cells: Record<string,{letter:string;pencil:boolean}>; revealed:string[]; revision:number; pausedSeconds:number };
+  hintsUsed: {checks:number;letters:number;words:number};
+  elapsedSeconds: number;
 }
 
 export default function MainPuzzlePage() {
   const params = useParams<{ sessionId: string }>();
   const sessionId = params.sessionId;
-  const [puzzle, setPuzzle] = useState<ClientPuzzle | null>(null);
+  const [payload, setPayload] = useState<SessionPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -33,13 +40,26 @@ export default function MainPuzzlePage() {
           window.location.replace(`/selesai/${sessionId}`);
           return;
         }
-        setPuzzle({ ...body.puzzle, sessionId: body.sessionId, level: body.level });
+        setPayload(body);
       })
       .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "Gagal memuat puzzle."));
     return () => { alive = false; };
   }, [sessionId]);
 
   if (error) return <main className="grid min-h-screen place-items-center bg-[var(--bg)] p-5 text-[var(--text)]"><div className="max-w-sm rounded-2xl border border-[var(--cell-border)] bg-[var(--surface)] p-6"><h1 className="font-bold">Puzzle tidak tersedia</h1><p role="alert" className="mt-2 text-sm text-[var(--muted)]">{error}</p><Link href="/" className="mt-4 inline-block font-semibold text-[var(--primary)]">Kembali ke beranda</Link></div></main>;
-  if (!puzzle) return <main className="grid min-h-screen place-items-center bg-[var(--bg)] text-sm text-[var(--muted)]">Memuat puzzle...</main>;
-  return <PlayScreen puzzle={puzzle} />;
+  if (!payload) return <main className="grid min-h-screen place-items-center bg-[var(--bg)] text-sm text-[var(--muted)]">Memuat puzzle...</main>;
+
+  const { puzzle: layout } = payload;
+  const starts = new Map<string, number>();
+  for (const entry of layout.entries) starts.set(`${entry.row},${entry.col}`, entry.number);
+  const puzzle: ClientPuzzle = {
+    sessionId,
+    level: payload.level,
+    rows: layout.size,
+    cols: layout.size,
+    cells: layout.cells.map((row,r)=>row.map((playable,c)=>({blocked:!playable,number:starts.get(`${r},${c}`)}))),
+    entries: layout.entries.map((entry)=>({...entry,clueId:String(entry.clueId)})),
+  };
+  const initialCells = Object.fromEntries(Object.entries(payload.progress.cells).map(([key,cell])=>[key,cell.letter]));
+  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} />;
 }
