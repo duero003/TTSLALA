@@ -38,9 +38,10 @@ const SESSION_COLUMNS =
   "id,user_id,level,is_daily,daily_date,solution,progress,hints_used,elapsed_seconds,status,started_at,finished_at,updated_at";
 
 function toLevel(v: string): Level {
-  const found = LEVELS.find((l) => l === v);
-  if (!found) throw new Error(`Unknown level in database: ${v}`);
-  return found;
+  if (!Object.prototype.hasOwnProperty.call(LEVELS, v)) {
+    throw new Error(`Unknown level in database: ${v}`);
+  }
+  return v as Level;
 }
 
 function toStatus(v: string): SessionStatus {
