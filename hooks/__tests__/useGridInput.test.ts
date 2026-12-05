@@ -1,4 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { useGridInput } from "../useGridInput";
 import type { ClientPuzzle } from "@/types/puzzle";
 
@@ -18,7 +19,7 @@ const puzzle: ClientPuzzle = {
   ],
 };
 
-const noop = () => jest.fn();
+const noop = () => vi.fn();
 
 describe("useGridInput — typing mengisi satu huruf per sel dan maju dengan benar (AC #19)", () => {
   it("via keyboard fisik (desktop)", () => {
