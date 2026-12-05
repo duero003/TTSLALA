@@ -120,6 +120,20 @@ export class SupabaseRepo implements PuzzleRepo {
     return row ? toSession(row) : null;
   }
 
+  async getLatestActive(userId: string, since: Date): Promise<SessionRow | null> {
+    const { data, error } = await this.db
+      .from("puzzle_sessions")
+      .select(SESSION_COLUMNS)
+      .eq("user_id", userId)
+      .eq("status", "active")
+      .gte("updated_at", since.toISOString())
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle<SessionDbRow>();
+    if (error) throw error;
+    return data ? toSession(data) : null;
+  }
+
   async insertScore(s: ScoreRow): Promise<"inserted" | "duplicate"> {
     const { error } = await this.db.from("scores").insert({
       user_id: s.userId,
