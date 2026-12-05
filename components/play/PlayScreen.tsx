@@ -113,7 +113,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
           </div>
         </div>
         <div className="hidden shrink-0 overflow-y-auto md:block md:w-72">
-          <ClueList entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry}/>
+          <ClueList entries={puzzle.entries} sessionId={puzzle.sessionId} activeEntry={activeEntry} onSelectEntry={selectEntry}/>
         </div>
       </div>
 
@@ -130,7 +130,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
         </div>
       </div>
 
-      <div className="md:hidden"><ClueDrawer open={drawerOpen} entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry} onClose={()=>setDrawerOpen(false)}/></div>
+      <div className="md:hidden"><ClueDrawer open={drawerOpen} entries={puzzle.entries} sessionId={puzzle.sessionId} activeEntry={activeEntry} onSelectEntry={selectEntry} onClose={()=>setDrawerOpen(false)}/></div>
     </div>
   );
 }
