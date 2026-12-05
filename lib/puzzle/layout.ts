@@ -26,7 +26,6 @@ export function buildStoredPuzzle(g: GeneratedPuzzle): {
       length: e.length,
       clueText: e.clueText,
       clueId: e.clueId,
-      wordId: e.wordId,
     })),
   };
 
