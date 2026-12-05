@@ -61,5 +61,5 @@ export default function MainPuzzlePage() {
     entries: layout.entries.map((entry)=>({...entry,clueId:String(entry.clueId)})),
   };
   const initialCells = Object.fromEntries(Object.entries(payload.progress.cells).map(([key,cell])=>[key,cell.letter]));
-  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} />;
+  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} />;
 }
