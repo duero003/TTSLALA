@@ -9,6 +9,7 @@ import styles from "./PuzzleGrid.module.css";
 interface PuzzleGridProps {
   puzzle: ClientPuzzle;
   cells: GridCells;
+  pencilCells: Record<string,boolean>;
   active: ActiveCellState;
   activeEntry?: ClientEntry;
   hiddenInputRef: RefObject<HTMLInputElement | null>;
@@ -20,6 +21,7 @@ interface PuzzleGridProps {
 export function PuzzleGrid({
   puzzle,
   cells,
+  pencilCells,
   active,
   activeEntry,
   hiddenInputRef,
@@ -74,7 +76,7 @@ export function PuzzleGrid({
                 onClick={() => selectCell(row, col)}
               >
                 {cell.number != null && <span className={styles.number}>{cell.number}</span>}
-                <span className={styles.letter}>{letter}</span>
+                <span className={[styles.letter, pencilCells[key] ? styles.pencil : ""].join(" ")}>{letter}</span>
               </button>
             );
           })
