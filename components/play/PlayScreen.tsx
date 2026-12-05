@@ -9,6 +9,8 @@ import { ClueDrawer } from "@/components/play/ClueDrawer";
 import { PuzzleActionBar } from "@/components/play/PuzzleActionBar";
 import { useGridInput } from "@/hooks/useGridInput";
 import { useProgressMirror } from "@/hooks/useProgressMirror";
+import { UserMenu } from "@/components/auth/UserMenu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { MAX_HINTS_PER_PUZZLE } from "@/config/game";
 import type { CellMap } from "@/lib/session/types";
 import type { ClientPuzzle } from "@/types/puzzle";
@@ -122,7 +124,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)]">
       <div ref={headerRef} className="flex shrink-0 items-center justify-between p-2 text-sm text-[var(--muted)]">
         <Link href="/" className="font-bold text-[var(--primary)]">TTS LALA</Link>
-        <div className="flex items-center gap-3"><span aria-label="Waktu bermain">{formatTime(elapsedSeconds)}</span><Link href="/leaderboard" className="rounded-lg px-3 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">Leaderboard</Link></div>
+        <div className="flex items-center gap-2"><span aria-label="Waktu bermain" className="tabular-nums">{formatTime(elapsedSeconds)}</span><Link href="/leaderboard" className="rounded-lg px-2 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">Peringkat</Link><UserMenu /><ThemeToggle /></div>
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
