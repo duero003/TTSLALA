@@ -6,7 +6,7 @@ export interface CellEntries {
 }
 
 export function cellKey(row: number, col: number): string {
-  return `${row}-${col}`;
+  return `${row},${col}`;
 }
 
 export function entryCells(entry: ClientEntry): GridPosition[] {
