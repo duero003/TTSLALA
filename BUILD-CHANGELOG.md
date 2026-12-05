@@ -21,6 +21,8 @@
 - Aligned browser cell keys with the server's canonical `row,col` format. This fixed a mismatch that otherwise broke autosave, hint reveals and checking.
 - Added pencil-mode state, visual treatment, Alt+P shortcut (P remains typeable as a letter), pencil persistence, per-word and whole-grid conversion to ink.
 - Added Undo history for typed ink/pencil changes and clear-all.
+- Added red feedback for incorrect cells returned by the server.
+- Added account menu and theme switcher to the home and play navigation.
 - Revealed cells are restored as locked and cannot be overwritten or removed by Hapus Semua.
 - Added clue-report controls to the desktop clue list and mobile drawer.
 
@@ -59,6 +61,7 @@ Applied migration `20261205230725_security_hardening_views_and_trigger`:
 9. **Production deploy:** Vercel API returned a Hobby-team deployment limit (100 deployments per 24 hours); the latest source cannot be deployed until the limit resets. No plan or billing settings were changed.
 10. **CI build:** TypeScript and tests passed on commit `4e33344`; the Next.js production build step was still running at this log update. The CI workflow now runs typecheck, tests and production build.
 11. **README:** setup, test, word import and deployment instructions are documented in `README.md`.
+12. **Latest branch verification:** CI is being rerun after the final gameplay/navigation changes; the earlier full CI run at `4e33344` passed TypeScript, all tests, and `next build`.
 
 ## Reverting
 
