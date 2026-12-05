@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #800020;
+  --primary-hover: #5e0018;
+  --bg: #fbf7f5;
+  --surface: #ffffff;
+  --text: #2a1a1d;
+  --muted: #7a6a6d;
+  --cell-blocked: #d9cfd0;
+  --cell: #ffffff;
+  --cell-border: #e9dfe0;
+  --letter: #3a2a2d;
+  --cell-number: #8c7a7d;
+  --cell-active: #f0d5dc;
+  --cell-active-border: var(--primary);
+  --cell-word: #f6e8eb;
+  --correct: #2e7d32;
+  --wrong: #c62828;
+}
+
+.dark {
+  --primary: #c2365a;
+  --primary-hover: #d95375;
+  --bg: #171011;
+  --surface: #221719;
+  --text: #f3e9eb;
+  --muted: #a99598;
+  --cell-blocked: #120c0d;
+  --cell: #2a1d20;
+  --cell-border: #3a2b2f;
+  --letter: #f3e9eb;
+  --cell-number: #a99598;
+  --cell-active: #4a2631;
+  --cell-active-border: var(--primary);
+  --cell-word: #3a2128;
+  --correct: #66bb6a;
+  --wrong: #ef5350;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
