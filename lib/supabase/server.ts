@@ -11,3 +11,7 @@ export function createServiceRoleSupabaseClient() {
     { auth: { persistSession: false } }
   );
 }
+
+// Backward-compat alias: some modules (lib/puzzle/db.ts) import
+// `getServiceClient`. Keep both names pointing to the same factory.
+export const getServiceClient = createServiceRoleSupabaseClient;
