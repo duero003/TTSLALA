@@ -122,9 +122,9 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)]">
-      <div ref={headerRef} className="flex shrink-0 items-center justify-between p-2 text-sm text-[var(--muted)]">
+      <div ref={headerRef} className="flex shrink-0 flex-wrap items-center justify-between gap-2 p-2 text-sm text-[var(--muted)]">
         <Link href="/" className="font-bold text-[var(--primary)]">TTS LALA</Link>
-        <div className="flex items-center gap-2"><span aria-label="Waktu bermain" className="tabular-nums">{formatTime(elapsedSeconds)}</span><Link href="/leaderboard" className="rounded-lg px-2 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">Peringkat</Link><UserMenu /><ThemeToggle /></div>
+        <div className="flex flex-wrap items-center justify-end gap-2"><span aria-label="Waktu bermain" className="tabular-nums">{formatTime(elapsedSeconds)}</span><Link href="/leaderboard" className="rounded-lg px-2 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">Peringkat</Link><UserMenu /><ThemeToggle /></div>
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
