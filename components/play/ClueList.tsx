@@ -83,7 +83,7 @@ export function ClueList({ entries, activeEntry, onSelectEntry, sessionId }: Clu
                 <span className={styles.itemNumber}>{entry.number}.</span>
                 <span className={styles.itemClue}>{entry.clueText}</span>
               </button>
-              <button type="button" disabled={!entry.wordId || reporting!==null} onClick={()=>void report(entry)} className="shrink-0 rounded px-1 py-1 text-[11px] text-[var(--muted)] hover:text-[var(--primary)] disabled:opacity-40">{reporting===`${entry.direction}-${entry.number}`?"...":"Lapor"}</button>
+              <button type="button" disabled={reporting!==null} onClick={()=>void report(entry)} className="shrink-0 rounded px-1 py-1 text-[11px] text-[var(--muted)] hover:text-[var(--primary)] disabled:opacity-40">{reporting===`${entry.direction}-${entry.number}`?"...":"Lapor"}</button>
             </li>
           );
         })}
