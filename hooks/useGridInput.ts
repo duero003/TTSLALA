@@ -1,0 +1,219 @@
+import { useReducer, useRef, useMemo, useCallback } from "react";
+import { ActiveCellState, ClientPuzzle, Direction } from "@/types/puzzle";
+import {
+  buildCellIndex,
+  cellKey,
+  entryCells,
+  isBlocked,
+  orderedEntries,
+} from "@/lib/grid/wordIndex";
+
+export type GridCells = Record<string, string>; // cellKey -> satu huruf kapital
+
+interface GridInputState {
+  cells: GridCells;
+  active: ActiveCellState;
+}
+
+type GridInputAction =
+  | { type: "SELECT_CELL"; row: number; col: number }
+  | { type: "TYPE_LETTER"; letter: string }
+  | { type: "BACKSPACE" }
+  | { type: "MOVE"; dr: number; dc: number }
+  | { type: "TOGGLE_DIRECTION" }
+  | { type: "NEXT_CLUE" }
+  | { type: "PREV_CLUE" }
+  | { type: "CLEAR_ALL" };
+
+function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
+  for (let row = 0; row < puzzle.rows; row++) {
+    for (let col = 0; col < puzzle.cols; col++) {
+      if (!puzzle.cells[row][col].blocked) return { row, col, direction: "across" };
+    }
+  }
+  return { row: 0, col: 0, direction: "across" };
+}
+
+export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {}) {
+  const cellIndex = useMemo(() => buildCellIndex(puzzle.entries), [puzzle.entries]);
+  const sortedEntries = useMemo(() => orderedEntries(puzzle.entries), [puzzle.entries]);
+  const hiddenInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [state, dispatch] = useReducer(
+    (prev: GridInputState, action: GridInputAction): GridInputState => {
+      switch (action.type) {
+        case "SELECT_CELL": {
+          const { row, col } = action;
+          if (isBlocked(puzzle, row, col)) return prev;
+          const entriesHere = cellIndex.get(cellKey(row, col)) ?? {};
+          const sameCell = prev.active.row === row && prev.active.col === col;
+          if (sameCell) {
+            const other: Direction = prev.active.direction === "across" ? "down" : "across";
+            return entriesHere[other] ? { ...prev, active: { row, col, direction: other } } : prev;
+          }
+          const direction: Direction =
+            entriesHere[prev.active.direction] != null
+              ? prev.active.direction
+              : entriesHere.across
+                ? "across"
+                : entriesHere.down
+                  ? "down"
+                  : prev.active.direction;
+          return { ...prev, active: { row, col, direction } };
+        }
+
+        case "TYPE_LETTER": {
+          const letter = action.letter.toUpperCase();
+          if (!/^[A-Z]$/.test(letter)) return prev;
+          const { row, col } = prev.active;
+          if (isBlocked(puzzle, row, col)) return prev;
+          const nextCells = { ...prev.cells, [cellKey(row, col)]: letter };
+          const entry = cellIndex.get(cellKey(row, col))?.[prev.active.direction];
+          if (!entry) return { ...prev, cells: nextCells };
+          const wordCells = entryCells(entry);
+          const idx = wordCells.findIndex((c) => c.row === row && c.col === col);
+          const next = wordCells[idx + 1];
+          const nextActive = next ? { ...next, direction: prev.active.direction } : prev.active;
+          return { cells: nextCells, active: nextActive };
+        }
+
+        case "BACKSPACE": {
+          const { row, col } = prev.active;
+          const key = cellKey(row, col);
+          if (prev.cells[key]) {
+            const nextCells = { ...prev.cells };
+            delete nextCells[key];
+            return { ...prev, cells: nextCells };
+          }
+          const entry = cellIndex.get(key)?.[prev.active.direction];
+          if (!entry) return prev;
+          const wordCells = entryCells(entry);
+          const idx = wordCells.findIndex((c) => c.row === row && c.col === col);
+          const previous = wordCells[idx - 1];
+          if (!previous) return prev;
+          const nextCells = { ...prev.cells };
+          delete nextCells[cellKey(previous.row, previous.col)];
+          return { cells: nextCells, active: { ...previous, direction: prev.active.direction } };
+        }
+
+        case "MOVE": {
+          const targetRow = prev.active.row + action.dr;
+          const targetCol = prev.active.col + action.dc;
+          if (isBlocked(puzzle, targetRow, targetCol)) return prev;
+          const direction: Direction = action.dc !== 0 ? "across" : "down";
+          return { ...prev, active: { row: targetRow, col: targetCol, direction } };
+        }
+
+        case "TOGGLE_DIRECTION": {
+          const other: Direction = prev.active.direction === "across" ? "down" : "across";
+          const entriesHere = cellIndex.get(cellKey(prev.active.row, prev.active.col)) ?? {};
+          return entriesHere[other] ? { ...prev, active: { ...prev.active, direction: other } } : prev;
+        }
+
+        case "NEXT_CLUE":
+        case "PREV_CLUE": {
+          if (sortedEntries.length === 0) return prev;
+          const currentEntry = cellIndex.get(cellKey(prev.active.row, prev.active.col))?.[prev.active.direction];
+          const currentIdx = currentEntry
+            ? sortedEntries.findIndex((e) => e.number === currentEntry.number && e.direction === currentEntry.direction)
+            : -1;
+          const step = action.type === "NEXT_CLUE" ? 1 : -1;
+          const nextIdx = currentIdx === -1 ? 0 : (currentIdx + step + sortedEntries.length) % sortedEntries.length;
+          const nextEntry = sortedEntries[nextIdx];
+          const first = entryCells(nextEntry)[0];
+          return { ...prev, active: { ...first, direction: nextEntry.direction } };
+        }
+
+        case "CLEAR_ALL":
+          return { ...prev, cells: {} };
+
+        default:
+          return prev;
+      }
+    },
+    undefined,
+    (): GridInputState => ({ cells: initialCells, active: firstPlayableCell(puzzle) })
+  );
+
+  // Jalur utama untuk keyboard virtual mobile. Reset value hidden input ke ""
+  // setiap keystroke supaya huruf berikutnya tidak menumpuk di cell yang sama.
+  const handleBeforeInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
+    const native = e.nativeEvent as InputEvent;
+    if (native.inputType?.startsWith("delete")) {
+      e.preventDefault();
+      dispatch({ type: "BACKSPACE" });
+      if (hiddenInputRef.current) hiddenInputRef.current.value = "";
+      return;
+    }
+    const data = native.data;
+    if (!data) return;
+    e.preventDefault();
+    dispatch({ type: "TYPE_LETTER", letter: data.slice(-1) });
+    if (hiddenInputRef.current) hiddenInputRef.current.value = "";
+  }, []);
+
+  // Jalur utama untuk keyboard fisik desktop. Mobile sering melaporkan
+  // e.key === "Unidentified" sehingga diserahkan ke onBeforeInput di atas.
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+    const { key } = e;
+    if (key === "Unidentified") return;
+    if (/^[a-zA-Z]$/.test(key)) {
+      e.preventDefault();
+      dispatch({ type: "TYPE_LETTER", letter: key });
+      if (hiddenInputRef.current) hiddenInputRef.current.value = "";
+      return;
+    }
+    switch (key) {
+      case "Backspace":
+        e.preventDefault();
+        dispatch({ type: "BACKSPACE" });
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        dispatch({ type: "MOVE", dr: -1, dc: 0 });
+        break;
+      case "ArrowDown":
+        e.preventDefault();
+        dispatch({ type: "MOVE", dr: 1, dc: 0 });
+        break;
+      case "ArrowLeft":
+        e.preventDefault();
+        dispatch({ type: "MOVE", dr: 0, dc: -1 });
+        break;
+      case "ArrowRight":
+        e.preventDefault();
+        dispatch({ type: "MOVE", dr: 0, dc: 1 });
+        break;
+      case "Tab":
+        e.preventDefault();
+        dispatch({ type: e.shiftKey ? "PREV_CLUE" : "NEXT_CLUE" });
+        break;
+      case " ":
+        e.preventDefault();
+        dispatch({ type: "TOGGLE_DIRECTION" });
+        break;
+      default:
+        break;
+    }
+    if (hiddenInputRef.current) hiddenInputRef.current.value = "";
+  }, []);
+
+  const selectCell = useCallback((row: number, col: number) => {
+    dispatch({ type: "SELECT_CELL", row, col });
+    hiddenInputRef.current?.focus();
+  }, []);
+
+  const activeEntry = cellIndex.get(cellKey(state.active.row, state.active.col))?.[state.active.direction];
+
+  return {
+    cells: state.cells,
+    active: state.active,
+    activeEntry,
+    cellIndex,
+    hiddenInputRef,
+    selectCell,
+    handleBeforeInput,
+    handleKeyDown,
+    clearAll: () => dispatch({ type: "CLEAR_ALL" }),
+  };
+}
