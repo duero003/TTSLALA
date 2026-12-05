@@ -1,36 +1,80 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PuzzleGrid } from "@/components/play/PuzzleGrid";
 import { ClueList } from "@/components/play/ClueList";
 import { ActiveClueBar } from "@/components/play/ActiveClueBar";
 import { ClueDrawer } from "@/components/play/ClueDrawer";
+import { PuzzleActionBar } from "@/components/play/PuzzleActionBar";
 import { useGridInput } from "@/hooks/useGridInput";
-import { ClientPuzzle } from "@/types/puzzle";
+import { MAX_HINTS_PER_PUZZLE } from "@/config/game";
+import type { CellMap } from "@/lib/session/types";
+import type { ClientPuzzle } from "@/types/puzzle";
 
 interface PlayScreenProps {
   puzzle: ClientPuzzle;
+  initialCells?: Record<string,string>;
+  initialHints?: {checks:number;letters:number;words:number};
+  initialElapsedSeconds?: number;
+  initialRevision?: number;
 }
 
-export function PlayScreen({ puzzle }: PlayScreenProps) {
+function formatTime(seconds:number) {
+  const mm=Math.floor(seconds/60).toString().padStart(2,"0");
+  const ss=(seconds%60).toString().padStart(2,"0");
+  return `${mm}:${ss}`;
+}
+
+export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0 }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
   const [gridMaxHeight, setGridMaxHeight] = useState<string>("100dvh");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [elapsedSeconds,setElapsedSeconds]=useState(initialElapsedSeconds);
+  const revisionRef=useRef(initialRevision);
+  const saveBusy=useRef(false);
 
   const {
-    cells,
-    active,
-    activeEntry,
-    hiddenInputRef,
-    selectCell,
-    selectEntry,
-    toggleDirection,
-    handleBeforeInput,
-    handleKeyDown,
-  } = useGridInput(puzzle);
+    cells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
+    toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells,
+  } = useGridInput(puzzle,initialCells);
+
+  const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:false}])),[cells]);
+  const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
+
+  useEffect(()=>{
+    const timer=window.setInterval(()=>setElapsedSeconds((s)=>s+1),1000);
+    return ()=>window.clearInterval(timer);
+  },[]);
+
+  const saveProgress=useCallback(async()=>{
+    if(saveBusy.current)return;
+    saveBusy.current=true;
+    try {
+      const nextRevision=++revisionRef.current;
+      await fetch(`/api/puzzle/${puzzle.sessionId}/progress`,{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({revision:nextRevision,elapsedSeconds,pausedSeconds:0,cells:toCellMap()}),
+        keepalive:true,
+      });
+    } catch { /* local input remains available; next autosave retries */ }
+    finally { saveBusy.current=false; }
+  },[puzzle.sessionId,elapsedSeconds,toCellMap]);
+
+  useEffect(()=>{
+    const timer=window.setInterval(()=>{void saveProgress()},4000);
+    const onHide=()=>{if(document.visibilityState==="hidden")void saveProgress()};
+    window.addEventListener("pagehide",saveProgress);
+    document.addEventListener("visibilitychange",onHide);
+    return ()=>{
+      window.clearInterval(timer);
+      window.removeEventListener("pagehide",saveProgress);
+      document.removeEventListener("visibilitychange",onHide);
+      void saveProgress();
+    };
+  },[saveProgress]);
 
   useLayoutEffect(() => {
     const recompute = () => {
@@ -43,63 +87,50 @@ export function PlayScreen({ puzzle }: PlayScreenProps) {
     const observer = new ResizeObserver(recompute);
     [headerRef, toolbarRef, clueBarRef].forEach((ref) => ref.current && observer.observe(ref.current));
     window.addEventListener("resize", recompute);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", recompute);
-    };
+    return () => { observer.disconnect(); window.removeEventListener("resize", recompute); };
   }, []);
+
+  const getSelection=useCallback(()=>activeEntry?{
+    row:activeEntry.row,col:activeEntry.col,
+    word:{number:activeEntry.number,direction:activeEntry.direction},
+  }:null,[activeEntry]);
+  const handleReveal=(revealed:Record<string,string>)=>setCells(revealed);
+  const handleGaveUp=(solution:Record<string,string>)=>setCells(solution);
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)]">
       <div ref={headerRef} className="flex shrink-0 items-center justify-between p-2 text-sm text-[var(--muted)]">
-        <span>TTS LALA</span>
-        <Link href="/leaderboard" className="rounded-lg px-3 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">
-          Leaderboard
-        </Link>
+        <Link href="/" className="font-bold text-[var(--primary)]">TTS LALA</Link>
+        <div className="flex items-center gap-3"><span aria-label="Waktu bermain">{formatTime(elapsedSeconds)}</span><Link href="/leaderboard" className="rounded-lg px-3 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">Leaderboard</Link></div>
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
         <div className="flex flex-1 items-center justify-center overflow-hidden">
           <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
-            <PuzzleGrid
-              puzzle={puzzle}
-              cells={cells}
-              active={active}
-              activeEntry={activeEntry}
-              hiddenInputRef={hiddenInputRef}
-              selectCell={selectCell}
-              handleBeforeInput={handleBeforeInput}
-              handleKeyDown={handleKeyDown}
-            />
+            <PuzzleGrid puzzle={puzzle} cells={cells} active={active} activeEntry={activeEntry}
+              hiddenInputRef={hiddenInputRef} selectCell={selectCell}
+              handleBeforeInput={handleBeforeInput} handleKeyDown={handleKeyDown}/>
           </div>
         </div>
-
         <div className="hidden shrink-0 overflow-y-auto md:block md:w-72">
-          <ClueList entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry} />
+          <ClueList entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry}/>
         </div>
       </div>
 
       <div ref={clueBarRef} className="h-10 shrink-0 md:hidden">
-        <ActiveClueBar
-          activeEntry={activeEntry}
-          onToggleDirection={toggleDirection}
-          onOpenDrawer={() => setDrawerOpen(true)}
-        />
+        <ActiveClueBar activeEntry={activeEntry} onToggleDirection={toggleDirection} onOpenDrawer={()=>setDrawerOpen(true)}/>
       </div>
 
-      <div ref={toolbarRef} className="shrink-0 p-2 text-center text-xs text-[var(--muted)]">
-        Toolbar
+      <div ref={toolbarRef} className="shrink-0 border-t border-[var(--cell-border)] bg-[var(--surface)] p-2">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
+          <button type="button" onClick={clearAll} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm">Hapus semua</button>
+          <PuzzleActionBar sessionId={puzzle.sessionId} initialHints={initialHints} maxHints={MAX_HINTS_PER_PUZZLE}
+            getCells={toCellMap} getSelection={getSelection} getElapsedSeconds={getElapsedSeconds}
+            onWrongCells={()=>{}} onReveal={handleReveal} onGaveUp={handleGaveUp}/>
+        </div>
       </div>
 
-      <div className="md:hidden">
-        <ClueDrawer
-          open={drawerOpen}
-          entries={puzzle.entries}
-          activeEntry={activeEntry}
-          onSelectEntry={selectEntry}
-          onClose={() => setDrawerOpen(false)}
-        />
-      </div>
+      <div className="md:hidden"><ClueDrawer open={drawerOpen} entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry} onClose={()=>setDrawerOpen(false)}/></div>
     </div>
   );
 }
