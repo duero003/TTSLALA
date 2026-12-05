@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { PuzzleGrid } from "@/components/play/PuzzleGrid";
 import { ClueList } from "@/components/play/ClueList";
 import { ActiveClueBar } from "@/components/play/ActiveClueBar";
@@ -50,8 +51,11 @@ export function PlayScreen({ puzzle }: PlayScreenProps) {
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)]">
-      <div ref={headerRef} className="shrink-0 p-2 text-sm text-[var(--muted)]">
-        TTS LALA
+      <div ref={headerRef} className="flex shrink-0 items-center justify-between p-2 text-sm text-[var(--muted)]">
+        <span>TTS LALA</span>
+        <Link href="/leaderboard" className="rounded-lg px-3 py-1.5 font-medium text-[var(--primary)] hover:bg-[var(--cell-word)]">
+          Leaderboard
+        </Link>
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
