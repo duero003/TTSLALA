@@ -24,7 +24,8 @@ type GridInputAction =
   | { type: "TOGGLE_DIRECTION" }
   | { type: "NEXT_CLUE" }
   | { type: "PREV_CLUE" }
-  | { type: "CLEAR_ALL" };
+  | { type: "CLEAR_ALL" }
+  | { type: "SET_CELLS"; cells: GridCells };
 
 function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
   for (let row = 0; row < puzzle.rows; row++) {
@@ -137,6 +138,9 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
         case "CLEAR_ALL":
           return { ...prev, cells: {} };
 
+        case "SET_CELLS":
+          return { ...prev, cells: { ...prev.cells, ...action.cells } };
+
         default:
           return prev;
       }
@@ -233,5 +237,6 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     handleBeforeInput,
     handleKeyDown,
     clearAll: () => dispatch({ type: "CLEAR_ALL" }),
+    setCells: (cells: GridCells) => dispatch({ type: "SET_CELLS", cells }),
   };
 }
