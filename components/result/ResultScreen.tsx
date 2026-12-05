@@ -83,7 +83,7 @@ export function ResultScreen({ sessionId }: { sessionId: string }) {
   const { hints } = view;
   const shareResult = async () => {
     const title = view.isDaily ? `TTS LALA Harian #${view.dailyNumber ?? ""}` : `TTS LALA · ${LEVEL_LABEL[view.level]}`;
-    const text = `${title}\\n⏱ ${formatTime(view.elapsedSeconds)} ·⭐ ${view.score} · 💡${hints.total}/${hints.max}\\n${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}`;
+    const text = `${title}\n⏱ ${formatTime(view.elapsedSeconds)} ·⭐ ${view.score} · 💡${hints.total}/${hints.max}\n${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}`;
     try {
       if (navigator.share) { await navigator.share({ title: "Hasil TTS LALA", text }); setShareStatus("Berhasil dibagikan."); }
       else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); setShareStatus("Disalin!"); }
