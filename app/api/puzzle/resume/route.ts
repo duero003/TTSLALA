@@ -3,6 +3,8 @@ import { sessionIdSchema } from "@/lib/api/schemas";
 import { findResumable } from "@/lib/session/resume";
 import { getActor, getDeps } from "@/lib/supabase/deps";
 
+export const dynamic = "force-dynamic";
+
 // GET /api/puzzle/resume?id=<session id remembered in localStorage> (optional)
 export async function GET(req: Request) {
   return run(async () => {
