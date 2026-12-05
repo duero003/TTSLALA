@@ -10,9 +10,10 @@ interface ClueDrawerProps {
   activeEntry?: ClientEntry;
   onSelectEntry: (entry: ClientEntry) => void;
   onClose: () => void;
+  sessionId: string;
 }
 
-export function ClueDrawer({ open, entries, activeEntry, onSelectEntry, onClose }: ClueDrawerProps) {
+export function ClueDrawer({ open, entries, activeEntry, onSelectEntry, onClose, sessionId }: ClueDrawerProps) {
   if (!open) return null;
   return (
     <div className={styles.overlay} onClick={onClose}>
@@ -20,6 +21,7 @@ export function ClueDrawer({ open, entries, activeEntry, onSelectEntry, onClose 
         <div className={styles.handle} />
         <ClueList
           entries={entries}
+          sessionId={sessionId}
           activeEntry={activeEntry}
           onSelectEntry={(entry) => {
             onSelectEntry(entry);
