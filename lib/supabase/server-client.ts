@@ -2,8 +2,15 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AuthUser } from "@/lib/profile/repo";
+
+type CookieToSet = {
+  name: string;
+  value: string;
+  options?: Parameters<typeof NextResponse.prototype.cookies.set>[2];
+};
 
 function requireEnv(name: string): string {
   const v = process.env[name];
@@ -17,7 +24,7 @@ export async function createSupabaseServer(): Promise<SupabaseClient> {
   return createServerClient(requireEnv("NEXT_PUBLIC_SUPABASE_URL"), requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
     cookies: {
       getAll: () => store.getAll(),
-      setAll: (list) => {
+      setAll: (list: CookieToSet[]) => {
         try {
           for (const { name, value, options } of list) store.set(name, value, options);
         } catch {
