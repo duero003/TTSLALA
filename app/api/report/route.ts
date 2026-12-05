@@ -3,6 +3,7 @@ import { getActor } from "@/lib/session/deps";
 import { rateLimit } from "@/lib/api/rate-limit";
 import { createSupabaseAdmin } from "@/lib/supabase/server-client";
 import { NextResponse } from "next/server";
+import { toResponse } from "@/lib/api/errors";
 
 export const dynamic="force-dynamic";
 const bodySchema=z.object({clueId:z.number().int().positive(),sessionId:z.string().uuid(),reason:z.string().trim().max(200).optional().default("")});
@@ -22,12 +23,12 @@ export async function POST(req:Request):Promise<Response>{
   const entry=parsed.data.entries.find(x=>x.clueId===body.data.clueId);
   if(!entry)return NextResponse.json({error:{code:"CLUE_NOT_FOUND",message:"Petunjuk tidak ditemukan di puzzle ini."}},{status:404});
   let duplicateQuery=db.from("clue_reports").select("id").eq("clue_id",body.data.clueId);
-  duplicateQuery=actor.userId?duplicateQuery.eq("user_id",actor.userId):duplicateQuery.is("user_id",null);
+  duplicateQuery=actor.userId?duplicateQuery.eq("user_id",actor.userId):duplicateQuery.is("user_id",null).eq("session_id",body.data.sessionId);
   const {data:existing,error:lookupError}=await duplicateQuery.limit(1).maybeSingle();
   if(lookupError)throw lookupError;
   if(existing)return NextResponse.json({ok:true,duplicate:true});
   const {error}=await db.from("clue_reports").insert({clue_id:body.data.clueId,word_id:entry.wordId,session_id:body.data.sessionId,user_id:actor.userId,reason:body.data.reason||null});
   if(error)throw error;
   return NextResponse.json({ok:true},{status:201});
- }catch(error){console.error("[report] failed",error);return NextResponse.json({error:{code:"REPORT_FAILED",message:"Gagal mengirim laporan. Coba lagi nanti."}},{status:500});}
+ }catch(error){return toResponse(error);}
 }
