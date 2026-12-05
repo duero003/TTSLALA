@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { DisplayNameForm } from "@/components/profile/DisplayNameForm";
+import { ProfileStats } from "@/components/profile/ProfileStats";
 import { ensureProfile } from "@/lib/profile/service";
 import { SupabaseProfileRepo } from "@/lib/supabase/profile-repo";
 import { createSupabaseAdmin, getAuthUser } from "@/lib/supabase/server-client";
@@ -18,6 +19,7 @@ export default async function ProfilPage() {
       <div className="mt-4 rounded-2xl border border-[var(--cell-border)] bg-[var(--surface)] p-5">
         <DisplayNameForm initialName={profile.displayName} />
       </div>
+      <ProfileStats />
     </main>
   );
 }
