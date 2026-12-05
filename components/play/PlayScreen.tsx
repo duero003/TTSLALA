@@ -2,6 +2,10 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { PuzzleGrid } from "@/components/play/PuzzleGrid";
+import { ClueList } from "@/components/play/ClueList";
+import { ActiveClueBar } from "@/components/play/ActiveClueBar";
+import { ClueDrawer } from "@/components/play/ClueDrawer";
+import { useGridInput } from "@/hooks/useGridInput";
 import { ClientPuzzle } from "@/types/puzzle";
 
 interface PlayScreenProps {
@@ -13,6 +17,19 @@ export function PlayScreen({ puzzle }: PlayScreenProps) {
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
   const [gridMaxHeight, setGridMaxHeight] = useState<string>("100dvh");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const {
+    cells,
+    active,
+    activeEntry,
+    hiddenInputRef,
+    selectCell,
+    selectEntry,
+    toggleDirection,
+    handleBeforeInput,
+    handleKeyDown,
+  } = useGridInput(puzzle);
 
   useLayoutEffect(() => {
     const recompute = () => {
@@ -40,17 +57,44 @@ export function PlayScreen({ puzzle }: PlayScreenProps) {
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
         <div className="flex flex-1 items-center justify-center overflow-hidden">
           <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
-            <PuzzleGrid puzzle={puzzle} />
+            <PuzzleGrid
+              puzzle={puzzle}
+              cells={cells}
+              active={active}
+              activeEntry={activeEntry}
+              hiddenInputRef={hiddenInputRef}
+              selectCell={selectCell}
+              handleBeforeInput={handleBeforeInput}
+              handleKeyDown={handleKeyDown}
+            />
           </div>
         </div>
 
-        <div className="hidden shrink-0 overflow-y-auto md:block md:w-72" />
+        <div className="hidden shrink-0 overflow-y-auto md:block md:w-72">
+          <ClueList entries={puzzle.entries} activeEntry={activeEntry} onSelectEntry={selectEntry} />
+        </div>
       </div>
 
-      <div ref={clueBarRef} className="h-10 shrink-0 md:hidden" />
+      <div ref={clueBarRef} className="h-10 shrink-0 md:hidden">
+        <ActiveClueBar
+          activeEntry={activeEntry}
+          onToggleDirection={toggleDirection}
+          onOpenDrawer={() => setDrawerOpen(true)}
+        />
+      </div>
 
       <div ref={toolbarRef} className="shrink-0 p-2 text-center text-xs text-[var(--muted)]">
         Toolbar
+      </div>
+
+      <div className="md:hidden">
+        <ClueDrawer
+          open={drawerOpen}
+          entries={puzzle.entries}
+          activeEntry={activeEntry}
+          onSelectEntry={selectEntry}
+          onClose={() => setDrawerOpen(false)}
+        />
       </div>
     </div>
   );
