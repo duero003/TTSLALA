@@ -30,7 +30,9 @@ type GridInputAction =
   | { type: "CLEAR_ALL" }
   | { type: "SET_CELLS"; cells: GridCells }
   | { type: "TOGGLE_PENCIL" }
-  | { type: "MAKE_INK"; keys?: string[] };
+  | { type: "MAKE_INK"; keys?: string[] }
+  | { type: "RESTORE"; state: GridInputState }
+  | { type: "UNDO" };
 
 function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
   for (let row = 0; row < puzzle.rows; row++) {
@@ -148,6 +150,9 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
           return { ...prev, active: { ...first, direction: nextEntry.direction } };
         }
 
+        case "RESTORE":
+          return action.state;
+
         case "CLEAR_ALL": {
           const cells={...prev.cells};const pencil={...prev.pencil};
           for(const key of Object.keys(cells))if(!prev.locked[key]){delete cells[key];delete pencil[key];}
@@ -178,11 +183,27 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     (): GridInputState => ({ cells: initialCells, pencil: initialPencilCells, pencilMode: false, locked:Object.fromEntries(initialRevealed.map(key=>[key,true])), active: firstPlayableCell(puzzle) })
   );
 
+  const stateRef=useRef(state);
+  stateRef.current=state;
+  const undoStackRef=useRef<GridInputState[]>([]);
+  const send=useCallback((action:GridInputAction)=>{
+    if(["TYPE_LETTER","BACKSPACE","CLEAR_ALL","SET_CELLS","MAKE_INK"].includes(action.type)){
+      undoStackRef.current.push(stateRef.current);
+      if(undoStackRef.current.length>50)undoStackRef.current.shift();
+    }
+    if(action.type==="UNDO"){
+      const previous=undoStackRef.current.pop();
+      if(previous)dispatch({type:"RESTORE",state:previous});
+      return;
+    }
+    dispatch(action);
+  },[]);
+
   const handleBeforeInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
     const native = e.nativeEvent as InputEvent;
     if (native.inputType?.startsWith("delete")) {
       e.preventDefault();
-      dispatch({ type: "BACKSPACE" });
+      send({ type: "BACKSPACE" });
       if (hiddenInputRef.current) hiddenInputRef.current.value = "";
       return;
     }
@@ -273,9 +294,11 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     toggleDirection,
     handleBeforeInput,
     handleKeyDown,
-    clearAll: () => dispatch({ type: "CLEAR_ALL" }),
-    setCells: (cells: GridCells) => dispatch({ type: "SET_CELLS", cells }),
-    togglePencil: () => dispatch({ type: "TOGGLE_PENCIL" }),
-    makeInk: (keys?: string[]) => dispatch({ type: "MAKE_INK", keys }),
+    clearAll: () => send({ type: "CLEAR_ALL" }),
+    setCells: (cells: GridCells) => send({ type: "SET_CELLS", cells }),
+    togglePencil: () => send({ type: "TOGGLE_PENCIL" }),
+    makeInk: (keys?: string[]) => send({ type: "MAKE_INK", keys }),
+    undo: () => send({ type: "UNDO" }),
+    canUndo: undoStackRef.current.length>0,
   };
 }
