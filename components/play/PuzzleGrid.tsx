@@ -10,6 +10,7 @@ interface PuzzleGridProps {
   puzzle: ClientPuzzle;
   cells: GridCells;
   pencilCells: Record<string,boolean>;
+  lockedCells: Record<string,boolean>;
   active: ActiveCellState;
   activeEntry?: ClientEntry;
   hiddenInputRef: RefObject<HTMLInputElement | null>;
@@ -22,6 +23,7 @@ export function PuzzleGrid({
   puzzle,
   cells,
   pencilCells,
+  lockedCells,
   active,
   activeEntry,
   hiddenInputRef,
@@ -71,8 +73,8 @@ export function PuzzleGrid({
                 key={key}
                 type="button"
                 role="gridcell"
-                aria-label={`Baris ${row + 1} kolom ${col + 1}${letter ? `, huruf ${letter}` : ""}`}
-                className={[styles.cell, isActive ? styles.active : "", !isActive && inActiveWord ? styles.inWord : ""].join(" ")}
+                aria-label={`Baris ${row + 1} kolom ${col + 1}${letter ? `, huruf ${letter}` : ""}${lockedCells[key] ? ", terkunci" : ""}` }
+                className={[styles.cell, isActive ? styles.active : "", !isActive && inActiveWord ? styles.inWord : "", lockedCells[key] ? styles.locked : ""].join(" ")}
                 onClick={() => selectCell(row, col)}
               >
                 {cell.number != null && <span className={styles.number}>{cell.number}</span>}
