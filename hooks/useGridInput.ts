@@ -197,6 +197,11 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
       return;
     }
     switch (key) {
+      case "p":
+      case "P":
+        e.preventDefault();
+        dispatch({ type: "TOGGLE_PENCIL" });
+        break;
       case "Backspace":
         e.preventDefault();
         dispatch({ type: "BACKSPACE" });
