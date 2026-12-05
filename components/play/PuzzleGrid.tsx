@@ -33,7 +33,7 @@ export function PuzzleGrid({
       style={{ ["--rows" as string]: puzzle.rows, ["--cols" as string]: puzzle.cols }}
     >
       <input
-        ref={hiddenInputRef}
+        ref={hiddenInputRef as unknown as RefObject<HTMLInputElement>}
         className={styles.hiddenInput}
         inputMode="text"
         autoCapitalize="characters"
