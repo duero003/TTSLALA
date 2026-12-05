@@ -7,9 +7,11 @@ export default function DailyPage(){
  const router=useRouter(); const [error,setError]=useState("");
  useEffect(()=>{
   let alive=true;
-  fetch("/api/puzzle/daily")
+  const savedId=window.localStorage.getItem("tts-lala-daily-session");
+  const dailyUrl=savedId?`/api/puzzle/daily?sessionId=${encodeURIComponent(savedId)}`:"/api/puzzle/daily";
+  fetch(dailyUrl)
    .then(async res=>{const body=await res.json();if(!res.ok)throw new Error(body?.error?.message||"Tantangan harian belum tersedia.");return body as {sessionId:string;status:string};})
-   .then(body=>{if(!alive)return;router.replace(body.status==="active"?`/main/${body.sessionId}`:`/selesai/${body.sessionId}`);})
+   .then(body=>{if(!alive)return;window.localStorage.setItem("tts-lala-daily-session",body.sessionId);router.replace(body.status==="active"?`/main/${body.sessionId}`:`/selesai/${body.sessionId}`);})
    .catch(e=>alive&&setError(e instanceof Error?e.message:"Gagal memuat tantangan harian."));
   return()=>{alive=false};
  },[router]);
