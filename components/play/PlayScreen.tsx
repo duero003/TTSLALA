@@ -8,6 +8,7 @@ import { ActiveClueBar } from "@/components/play/ActiveClueBar";
 import { ClueDrawer } from "@/components/play/ClueDrawer";
 import { PuzzleActionBar } from "@/components/play/PuzzleActionBar";
 import { useGridInput } from "@/hooks/useGridInput";
+import { useProgressMirror } from "@/hooks/useProgressMirror";
 import { MAX_HINTS_PER_PUZZLE } from "@/config/game";
 import type { CellMap } from "@/lib/session/types";
 import type { ClientPuzzle } from "@/types/puzzle";
@@ -21,6 +22,7 @@ interface PlayScreenProps {
   initialElapsedSeconds?: number;
   initialRevision?: number;
   initialPausedSeconds?: number;
+  isDaily?: boolean;
 }
 
 function formatTime(seconds:number) {
@@ -29,7 +31,7 @@ function formatTime(seconds:number) {
   return `${mm}:${ss}`;
 }
 
-export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialRevealed=[], initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
+export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialRevealed=[], initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0, isDaily=false }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
@@ -50,6 +52,8 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
   const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
   snapshotRef.current={elapsedSeconds,cells:toCellMap()};
+  const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:initialHints}),[initialHints]);
+  useProgressMirror({sessionId:puzzle.sessionId,level:puzzle.level,isDaily,getSnapshot:getMirrorSnapshot});
 
   useEffect(()=>{
     const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setElapsedSeconds((s)=>s+1)},1000);
