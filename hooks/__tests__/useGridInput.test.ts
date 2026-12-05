@@ -32,7 +32,7 @@ describe("useGridInput — typing mengisi satu huruf per sel dan maju dengan ben
         result.current.handleKeyDown({ key, shiftKey: false, preventDefault: noop() } as unknown as React.KeyboardEvent<HTMLInputElement>);
       });
     }
-    expect(result.current.cells).toEqual({ "0-0": "A", "0-1": "K", "0-2": "U" });
+    expect(result.current.cells).toEqual({ "0,0": "A", "0,1": "K", "0,2": "U" });
     expect(result.current.active).toEqual({ row: 0, col: 2, direction: "across" });
   });
 
@@ -52,7 +52,7 @@ describe("useGridInput — typing mengisi satu huruf per sel dan maju dengan ben
       });
       expect(el.value).toBe("");
     }
-    expect(result.current.cells).toEqual({ "0-0": "A", "0-1": "K", "0-2": "U" });
+    expect(result.current.cells).toEqual({ "0,0": "A", "0,1": "K", "0,2": "U" });
     expect(result.current.active).toEqual({ row: 0, col: 2, direction: "across" });
   });
 
@@ -66,7 +66,7 @@ describe("useGridInput — typing mengisi satu huruf per sel dan maju dengan ben
         result.current.handleKeyDown({ key, shiftKey: false, preventDefault: noop() } as unknown as React.KeyboardEvent<HTMLInputElement>);
       });
     }
-    expect(result.current.cells["0-2"]).toBe("X");
+    expect(result.current.cells["0,2"]).toBe("X");
     expect(result.current.active).toEqual({ row: 0, col: 2, direction: "across" });
   });
 });
@@ -106,20 +106,20 @@ describe("useGridInput — pencil mode",()=>{
  it("stores pencil letters separately and normal typing converts them to ink",()=>{
   const {result}=renderHook(()=>useGridInput(puzzle));
   act(()=>{result.current.togglePencil();result.current.handleKeyDown({key:"A",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
-  expect(result.current.cells["0-0"]).toBe("A");
-  expect(result.current.pencilCells["0-0"]).toBe(true);
+  expect(result.current.cells["0,0"]).toBe("A");
+  expect(result.current.pencilCells["0,0"]).toBe(true);
   act(()=>{result.current.togglePencil();result.current.selectCell(0,0);result.current.handleKeyDown({key:"B",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
-  expect(result.current.cells["0-0"]).toBe("B");
-  expect(result.current.pencilCells["0-0"]).toBe(false);
+  expect(result.current.cells["0,0"]).toBe("B");
+  expect(result.current.pencilCells["0,0"]).toBe(false);
  });
  it("does not overwrite an ink cell while pencil mode is active",()=>{
   const {result}=renderHook(()=>useGridInput(puzzle));
   act(()=>{result.current.handleKeyDown({key:"A",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);result.current.selectCell(0,0);result.current.togglePencil();result.current.handleKeyDown({key:"B",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
-  expect(result.current.cells["0-0"]).toBe("A");
+  expect(result.current.cells["0,0"]).toBe("A");
  });
  it("keeps revealed cells locked even when clearing the grid",()=>{
   const {result}=renderHook(()=>useGridInput(puzzle));
-  act(()=>{result.current.setCells({"0-0":"A"});result.current.clearAll();result.current.selectCell(0,0);result.current.handleKeyDown({key:"B",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
-  expect(result.current.cells["0-0"]).toBe("A");
+  act(()=>{result.current.setCells({"0,0":"A"});result.current.clearAll();result.current.selectCell(0,0);result.current.handleKeyDown({key:"B",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
+  expect(result.current.cells["0,0"]).toBe("A");
  });
 });
