@@ -15,6 +15,7 @@ interface GridInputState {
   active: ActiveCellState;
   pencil: Record<string, boolean>;
   pencilMode: boolean;
+  locked: Record<string,boolean>;
 }
 
 type GridInputAction =
@@ -40,7 +41,7 @@ function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
   return { row: 0, col: 0, direction: "across" };
 }
 
-export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {}, initialPencilCells: Record<string,boolean> = {}) {
+export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {}, initialPencilCells: Record<string,boolean> = {}, initialRevealed: string[] = []) {
   const cellIndex = useMemo(() => buildCellIndex(puzzle.entries), [puzzle.entries]);
   const sortedEntries = useMemo(() => orderedEntries(puzzle.entries), [puzzle.entries]);
   const hiddenInputRef = useRef<HTMLInputElement | null>(null);
@@ -83,6 +84,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
           const { row, col } = prev.active;
           if (isBlocked(puzzle, row, col)) return prev;
           const key = cellKey(row,col);
+          if (prev.locked[key]) return prev;
           if (prev.pencilMode && prev.cells[key] && !prev.pencil[key]) return prev;
           const nextCells = { ...prev.cells, [key]: letter };
           const nextPencil = { ...prev.pencil, [key]: prev.pencilMode };
@@ -98,6 +100,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
         case "BACKSPACE": {
           const { row, col } = prev.active;
           const key = cellKey(row, col);
+          if (prev.locked[key]) return prev;
           if (prev.cells[key]) {
             const nextCells = { ...prev.cells };
             delete nextCells[key];
@@ -145,13 +148,16 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
           return { ...prev, active: { ...first, direction: nextEntry.direction } };
         }
 
-        case "CLEAR_ALL":
-          return { ...prev, cells: {}, pencil: {} };
+        case "CLEAR_ALL": {
+          const cells={...prev.cells};const pencil={...prev.pencil};
+          for(const key of Object.keys(cells))if(!prev.locked[key]){delete cells[key];delete pencil[key];}
+          return { ...prev, cells, pencil };
+        }
 
         case "SET_CELLS": {
-          const pencil={...prev.pencil};
-          for(const key of Object.keys(action.cells)) delete pencil[key];
-          return { ...prev, cells: { ...prev.cells, ...action.cells }, pencil };
+          const pencil={...prev.pencil};const locked={...prev.locked};
+          for(const key of Object.keys(action.cells)){delete pencil[key];locked[key]=true;}
+          return { ...prev, cells: { ...prev.cells, ...action.cells }, pencil, locked };
         }
 
         case "TOGGLE_PENCIL":
@@ -169,7 +175,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
       }
     },
     undefined,
-    (): GridInputState => ({ cells: initialCells, pencil: initialPencilCells, pencilMode: false, active: firstPlayableCell(puzzle) })
+    (): GridInputState => ({ cells: initialCells, pencil: initialPencilCells, pencilMode: false, locked:Object.fromEntries(initialRevealed.map(key=>[key,true])), active: firstPlayableCell(puzzle) })
   );
 
   const handleBeforeInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
@@ -257,6 +263,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {},
     cells: state.cells,
     pencilCells: state.pencil,
     pencilMode: state.pencilMode,
+    lockedCells: state.locked,
     active: state.active,
     activeEntry,
     cellIndex,
