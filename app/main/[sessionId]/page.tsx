@@ -13,7 +13,7 @@ interface SessionPayload {
   puzzle: {
     size: number;
     cells: boolean[][];
-    entries: Array<{number:number;direction:"across"|"down";row:number;col:number;length:number;clueText:string;clueId:number}>;
+    entries: Array<{number:number;direction:"across"|"down";row:number;col:number;length:number;clueText:string;clueId:number;wordId?:number}>;
   };
   progress: { cells: Record<string,{letter:string;pencil:boolean}>; revealed:string[]; revision:number; pausedSeconds:number };
   hintsUsed: {checks:number;letters:number;words:number};
