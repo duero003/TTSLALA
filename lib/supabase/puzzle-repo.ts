@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PuzzleRepo } from "@/lib/session/repo";
 import type { HintCounts, RankInfo, ScoreRow, SessionPatch, SessionRow, SessionStatus } from "@/lib/session/types";
-import { LEVELS } from "@/config/game";
+import { LEVELS, LEVEL_IDS } from "@/config/game";
 import type { Level } from "@/config/game";
 import { wibWeekBounds } from "@/lib/time/wib";
 
@@ -38,7 +38,7 @@ const SESSION_COLUMNS =
   "id,user_id,level,is_daily,daily_date,solution,progress,hints_used,elapsed_seconds,status,started_at,finished_at,updated_at";
 
 function toLevel(v: string): Level {
-  const found = LEVELS.find((l) => l === v);
+  const found = LEVEL_IDS.find((level) => level === v);
   if (!found) throw new Error(`Unknown level in database: ${v}`);
   return found;
 }
