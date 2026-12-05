@@ -13,6 +13,8 @@ export type GridCells = Record<string, string>; // cellKey -> satu huruf kapital
 interface GridInputState {
   cells: GridCells;
   active: ActiveCellState;
+  pencil: Record<string, boolean>;
+  pencilMode: boolean;
 }
 
 type GridInputAction =
@@ -25,7 +27,9 @@ type GridInputAction =
   | { type: "NEXT_CLUE" }
   | { type: "PREV_CLUE" }
   | { type: "CLEAR_ALL" }
-  | { type: "SET_CELLS"; cells: GridCells };
+  | { type: "SET_CELLS"; cells: GridCells }
+  | { type: "TOGGLE_PENCIL" }
+  | { type: "MAKE_INK"; keys?: string[] };
 
 function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
   for (let row = 0; row < puzzle.rows; row++) {
@@ -36,7 +40,7 @@ function firstPlayableCell(puzzle: ClientPuzzle): ActiveCellState {
   return { row: 0, col: 0, direction: "across" };
 }
 
-export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {}) {
+export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {}, initialPencilCells: Record<string,boolean> = {}) {
   const cellIndex = useMemo(() => buildCellIndex(puzzle.entries), [puzzle.entries]);
   const sortedEntries = useMemo(() => orderedEntries(puzzle.entries), [puzzle.entries]);
   const hiddenInputRef = useRef<HTMLInputElement | null>(null);
@@ -78,14 +82,17 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
           if (!/^[A-Z]$/.test(letter)) return prev;
           const { row, col } = prev.active;
           if (isBlocked(puzzle, row, col)) return prev;
-          const nextCells = { ...prev.cells, [cellKey(row, col)]: letter };
+          const key = cellKey(row,col);
+          if (prev.pencilMode && prev.cells[key] && !prev.pencil[key]) return prev;
+          const nextCells = { ...prev.cells, [key]: letter };
+          const nextPencil = { ...prev.pencil, [key]: prev.pencilMode };
           const entry = cellIndex.get(cellKey(row, col))?.[prev.active.direction];
-          if (!entry) return { ...prev, cells: nextCells };
+          if (!entry) return { ...prev, cells: nextCells, pencil: nextPencil };
           const wordCells = entryCells(entry);
           const idx = wordCells.findIndex((c) => c.row === row && c.col === col);
           const next = wordCells[idx + 1];
           const nextActive = next ? { ...next, direction: prev.active.direction } : prev.active;
-          return { cells: nextCells, active: nextActive };
+          return { ...prev, cells: nextCells, pencil: nextPencil, active: nextActive };
         }
 
         case "BACKSPACE": {
@@ -94,7 +101,8 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
           if (prev.cells[key]) {
             const nextCells = { ...prev.cells };
             delete nextCells[key];
-            return { ...prev, cells: nextCells };
+            const nextPencil={...prev.pencil};delete nextPencil[key];
+            return { ...prev, cells: nextCells, pencil: nextPencil };
           }
           const entry = cellIndex.get(key)?.[prev.active.direction];
           if (!entry) return prev;
@@ -103,8 +111,10 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
           const previous = wordCells[idx - 1];
           if (!previous) return prev;
           const nextCells = { ...prev.cells };
-          delete nextCells[cellKey(previous.row, previous.col)];
-          return { cells: nextCells, active: { ...previous, direction: prev.active.direction } };
+          const previousKey=cellKey(previous.row,previous.col);
+          delete nextCells[previousKey];
+          const nextPencil={...prev.pencil};delete nextPencil[previousKey];
+          return { ...prev, cells: nextCells, pencil: nextPencil, active: { ...previous, direction: prev.active.direction } };
         }
 
         case "MOVE": {
@@ -136,17 +146,30 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
         }
 
         case "CLEAR_ALL":
-          return { ...prev, cells: {} };
+          return { ...prev, cells: {}, pencil: {} };
 
-        case "SET_CELLS":
-          return { ...prev, cells: { ...prev.cells, ...action.cells } };
+        case "SET_CELLS": {
+          const pencil={...prev.pencil};
+          for(const key of Object.keys(action.cells)) delete pencil[key];
+          return { ...prev, cells: { ...prev.cells, ...action.cells }, pencil };
+        }
+
+        case "TOGGLE_PENCIL":
+          return { ...prev, pencilMode: !prev.pencilMode };
+
+        case "MAKE_INK": {
+          const pencil={...prev.pencil};
+          const keys=action.keys ?? Object.keys(pencil);
+          for(const key of keys) if(key in pencil) pencil[key]=false;
+          return { ...prev, pencil };
+        }
 
         default:
           return prev;
       }
     },
     undefined,
-    (): GridInputState => ({ cells: initialCells, active: firstPlayableCell(puzzle) })
+    (): GridInputState => ({ cells: initialCells, pencil: initialPencilCells, pencilMode: false, active: firstPlayableCell(puzzle) })
   );
 
   const handleBeforeInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
@@ -227,6 +250,8 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
 
   return {
     cells: state.cells,
+    pencilCells: state.pencil,
+    pencilMode: state.pencilMode,
     active: state.active,
     activeEntry,
     cellIndex,
@@ -238,5 +263,7 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     handleKeyDown,
     clearAll: () => dispatch({ type: "CLEAR_ALL" }),
     setCells: (cells: GridCells) => dispatch({ type: "SET_CELLS", cells }),
+    togglePencil: () => dispatch({ type: "TOGGLE_PENCIL" }),
+    makeInk: (keys?: string[]) => dispatch({ type: "MAKE_INK", keys }),
   };
 }
