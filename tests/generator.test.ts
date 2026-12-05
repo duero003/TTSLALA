@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { LEVELS, LEVEL_IDS, MAX_WORD_LENGTH, MIN_WORD_LENGTH } from "../config/game";
 import type { LevelId } from "../config/game";
 import { generatePuzzle, toClientPuzzle } from "../lib/generator";
