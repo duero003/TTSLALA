@@ -37,6 +37,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const clueBarRef = useRef<HTMLDivElement>(null);
   const [gridMaxHeight, setGridMaxHeight] = useState<string>("100dvh");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [wrongCells,setWrongCells]=useState<string[]>([]);
   const [elapsedSeconds,setElapsedSeconds]=useState(initialElapsedSeconds);
   const revisionRef=useRef(initialRevision);
   const saveBusy=useRef(false);
@@ -93,6 +94,8 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
     };
   },[saveProgress]);
 
+  useEffect(()=>{if(wrongCells.length===0)return;const timer=window.setTimeout(()=>setWrongCells([]),1000);return()=>window.clearTimeout(timer)},[wrongCells]);
+
   useLayoutEffect(() => {
     const recompute = () => {
       const headerH = headerRef.current?.offsetHeight ?? 0;
@@ -125,7 +128,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
         <div className="flex flex-1 items-center justify-center overflow-hidden">
           <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
-            <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} lockedCells={lockedCells} active={active} activeEntry={activeEntry}
+            <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} lockedCells={lockedCells} wrongCells={wrongCells} active={active} activeEntry={activeEntry}
               hiddenInputRef={hiddenInputRef} selectCell={selectCell}
               handleBeforeInput={handleBeforeInput} handleKeyDown={handleKeyDown}/>
           </div>
@@ -151,7 +154,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
           </div>
           <PuzzleActionBar sessionId={puzzle.sessionId} initialHints={initialHints} maxHints={MAX_HINTS_PER_PUZZLE}
             getCells={toCellMap} getSelection={getSelection} getElapsedSeconds={getElapsedSeconds}
-            onWrongCells={()=>{}} onReveal={handleReveal} onGaveUp={handleGaveUp}/>
+            onWrongCells={setWrongCells} onReveal={handleReveal} onGaveUp={handleGaveUp}/>
         </div>
       </div>
 
