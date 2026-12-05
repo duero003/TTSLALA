@@ -91,6 +91,11 @@ async function main(): Promise<number> {
     return 0;
   }
 
+  if (entries.length < 1000) {
+    console.error(`GAGAL: hanya ${entries.length} kata unik. Minimal 1.000 kata dibutuhkan untuk import produksi; tidak ada data yang ditulis.`);
+    return 1;
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
