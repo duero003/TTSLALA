@@ -61,7 +61,7 @@ Applied migration `20261205230725_security_hardening_views_and_trigger`:
 9. **Production deploy:** Vercel API returned a Hobby-team deployment limit (100 deployments per 24 hours); the latest source cannot be deployed until the limit resets. No plan or billing settings were changed.
 10. **CI build:** TypeScript and tests passed on commit `4e33344`; the Next.js production build step was still running at this log update. The CI workflow now runs typecheck, tests and production build.
 11. **README:** setup, test, word import and deployment instructions are documented in `README.md`.
-12. **Latest branch verification:** CI is being rerun after the final gameplay/navigation changes; the earlier full CI run at `4e33344` passed TypeScript, all tests, and `next build`.
+12. **Latest verified full build:** commit `9950e46` passed TypeScript, all tests, and the Next.js production build in GitHub Actions. The two subsequent commits only adjust responsive header wrapping and documentation; a final CI run for the current head is also queued.
 
 ## Reverting
 
