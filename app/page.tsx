@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -40,9 +40,9 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[var(--bg)] px-4 py-5 text-[var(--text)] sm:px-6">
-      <div className="mx-auto flex max-w-5xl items-center justify-between">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
         <Link href="/" className="text-2xl font-black tracking-tight text-[var(--primary)]">TTS LALA</Link>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-3">
           <Link href="/leaderboard" className="text-sm font-medium text-[var(--muted)] hover:text-[var(--primary)]">Peringkat</Link>
           <UserMenu />
           <ThemeToggle />
