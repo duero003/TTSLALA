@@ -123,3 +123,12 @@ describe("useGridInput — pencil mode",()=>{
   expect(result.current.cells["0,0"]).toBe("A");
  });
 });
+
+ it("undo mengembalikan isi sel dan status pensil sebelumnya",()=>{
+  const {result}=renderHook(()=>useGridInput(puzzle));
+  act(()=>{result.current.togglePencil();result.current.handleKeyDown({key:"A",shiftKey:false,preventDefault:noop()} as unknown as React.KeyboardEvent<HTMLInputElement>);});
+  expect(result.current.pencilCells["0,0"]).toBe(true);
+  act(()=>{result.current.undo()});
+  expect(result.current.cells["0,0"]).toBeUndefined();
+  expect(result.current.pencilCells["0,0"]).toBeUndefined();
+ });
