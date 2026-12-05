@@ -41,6 +41,8 @@ export interface NewSessionInput {
   seed: string;
   layout: ClientLayout;
   solution: StoredSolution;
+  isDaily?: boolean;
+  dailyDate?: string | null;
 }
 
 export async function insertSession(input: NewSessionInput): Promise<string> {
@@ -50,7 +52,8 @@ export async function insertSession(input: NewSessionInput): Promise<string> {
       user_id: input.userId,
       level: input.level,
       seed: input.seed,
-      is_daily: false,
+      is_daily: input.isDaily ?? false,
+      daily_date: input.dailyDate ?? null,
       layout: input.layout,
       solution: input.solution,
     })
@@ -150,4 +153,48 @@ export function loadWordPool(now: number = Date.now()): Promise<WordEntry[]> {
   });
   poolCache = { expiresAt: now + WORD_POOL_CACHE_SECONDS * 1000, promise };
   return promise;
+}
+
+
+export interface DailyPuzzleRow {
+  date: string;
+  level: "sedang";
+  seed: string;
+  layout: ClientLayout;
+  solution: StoredSolution;
+}
+
+const dailyPuzzleSchema = z.object({
+  date: z.string(),
+  level: z.literal("sedang"),
+  seed: z.string(),
+  layout: clientLayoutSchema,
+  solution: z.object({
+    grid: z.array(z.array(z.string().nullable())),
+    entries: z.array(z.object({
+      number: z.number().int(), direction: z.enum(["across","down"]),
+      word: z.string(), wordId: z.number().int(), clueId: z.number().int(),
+    })),
+  }),
+});
+
+export async function getDailyPuzzle(date: string): Promise<DailyPuzzleRow | null> {
+  const {data,error}=await getServiceClient().from("daily_puzzles").select("date,level,seed,layout,solution").eq("date",date).maybeSingle();
+  if(error) throw new Error(`select daily_puzzles: ${error.message}`);
+  return data ? dailyPuzzleSchema.parse(data) : null;
+}
+
+export async function insertDailyPuzzle(row: DailyPuzzleRow): Promise<void> {
+  const {error}=await getServiceClient().from("daily_puzzles").upsert(row,{onConflict:"date",ignoreDuplicates:true});
+  if(error) throw new Error(`insert daily_puzzles: ${error.message}`);
+}
+
+export async function getDailySession(userId: string | null, date: string): Promise<SessionRow | null> {
+  let query=getServiceClient().from("puzzle_sessions").select(SESSION_COLUMNS)
+    .eq("is_daily",true).eq("daily_date",date).in("status",["active","completed"])
+    .order("started_at",{ascending:false}).limit(1);
+  query=userId ? query.eq("user_id",userId) : query.is("user_id",null);
+  const {data,error}=await query.maybeSingle();
+  if(error) throw new Error(`select daily session: ${error.message}`);
+  return data ? sessionRowSchema.parse(data) : null;
 }
