@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PuzzleRepo } from "@/lib/session/repo";
 import type { HintCounts, RankInfo, ScoreRow, SessionPatch, SessionRow, SessionStatus } from "@/lib/session/types";
-import { LEVELS, LEVEL_IDS } from "@/config/game";
+import { LEVEL_IDS } from "@/config/game";
 import type { Level } from "@/config/game";
 import { wibWeekBounds } from "@/lib/time/wib";
 
