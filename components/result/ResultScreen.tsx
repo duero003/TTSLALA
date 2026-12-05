@@ -23,6 +23,7 @@ const RANK_LABEL = { daily: "Peringkat hari ini", weekly: "Peringkat minggu ini"
 export function ResultScreen({ sessionId }: { sessionId: string }) {
   const [view, setView] = useState<ResultView | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [shareStatus, setShareStatus] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -80,6 +81,18 @@ export function ResultScreen({ sessionId }: { sessionId: string }) {
   }
 
   const { hints } = view;
+  const shareResult = async () => {
+    const title = view.isDaily ? `TTS LALA Harian #${view.dailyNumber ?? ""}` : `TTS LALA · ${LEVEL_LABEL[view.level]}`;
+    const text = `${title}\\n⏱ ${formatTime(view.elapsedSeconds)} ·⭐ ${view.score} · 💡${hints.total}/${hints.max}\\n${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: "Hasil TTS LALA", text }); setShareStatus("Berhasil dibagikan."); }
+      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); setShareStatus("Disalin!"); }
+      else setShareStatus("Fitur berbagi tidak tersedia di browser ini.");
+    } catch (e) {
+      if (e instanceof Error && e.name === "AbortError") return;
+      setShareStatus("Gagal membagikan hasil. Coba salin secara manual.");
+    }
+  };
   return (
     <div className={card}>
       <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)]">
@@ -136,7 +149,8 @@ export function ResultScreen({ sessionId }: { sessionId: string }) {
         )}
         <Link href="/" className={view.isDaily ? primaryBtn : ghostBtn}>Ganti Level</Link>
         <Link href="/leaderboard" className={ghostBtn}>Lihat Leaderboard</Link>
-        {/* "Bagikan" is added in session 17 (PRD 18.3) */}
+        <button type="button" onClick={shareResult} className={ghostBtn}>Bagikan</button>
+        {shareStatus && <p role="status" className="text-center text-xs text-[var(--muted)]">{shareStatus}</p>}
       </div>
     </div>
   );
