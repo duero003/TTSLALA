@@ -13,6 +13,7 @@ export interface ClientEntry {
   length: number;
   clueId: string;
   clueText: string;
+  wordId?: number;
 }
 
 export interface ClientPuzzle {
