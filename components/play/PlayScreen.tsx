@@ -45,7 +45,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
 
   const {
     cells, pencilCells, pencilMode, lockedCells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
-    toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells, togglePencil, makeInk,
+    toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells, togglePencil, makeInk, undo, canUndo,
   } = useGridInput(puzzle,initialCells,initialPencilCells,initialRevealed);
 
   const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:Boolean(pencilCells[key])}])),[cells,pencilCells]);
@@ -111,6 +111,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
     row:activeEntry.row,col:activeEntry.col,
     word:{number:activeEntry.number,direction:activeEntry.direction},
   }:null,[activeEntry]);
+  const makeActiveWordInk=()=>{if(!activeEntry)return;const keys=Array.from({length:activeEntry.length},(_,i)=>activeEntry.direction==="across"?`${activeEntry.row},${activeEntry.col+i}`:`${activeEntry.row+i},${activeEntry.col}`);makeInk(keys)};
   const handleReveal=(revealed:Record<string,string>)=>setCells(revealed);
   const handleGaveUp=(solution:Record<string,string>)=>setCells(solution);
 
@@ -142,8 +143,10 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
           <p className="w-full text-xs text-[var(--muted)]">{Object.keys(cells).length} kotak terisi{Object.values(pencilCells).filter(Boolean).length>0?` (+${Object.values(pencilCells).filter(Boolean).length} pensil)`:""}</p>
           <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={undo} disabled={!canUndo} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm disabled:opacity-40">Undo</button>
             <button type="button" onClick={()=>{if(window.confirm("Hapus semua huruf, termasuk pensil?"))clearAll()}} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm">Hapus semua</button>
             <button type="button" aria-pressed={pencilMode} onClick={togglePencil} className={`rounded-xl border px-3 py-2 text-sm ${pencilMode?"border-[var(--primary)] bg-[var(--cell-word)] text-[var(--primary)]":"border-[var(--cell-border)]"}`}>✎ Pensil {pencilMode?"Aktif":""}</button>
+            <button type="button" onClick={makeActiveWordInk} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm" disabled={!activeEntry || !Object.values(pencilCells).some(Boolean)}>Tinta kata ini</button>
             <button type="button" onClick={()=>{if(window.confirm("Ubah semua huruf pensil menjadi tinta?"))makeInk()}} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm" disabled={!Object.values(pencilCells).some(Boolean)}>Jadikan tinta</button>
           </div>
           <PuzzleActionBar sessionId={puzzle.sessionId} initialHints={initialHints} maxHints={MAX_HINTS_PER_PUZZLE}
