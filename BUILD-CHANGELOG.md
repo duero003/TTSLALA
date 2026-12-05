@@ -19,7 +19,8 @@
 - Added a play timer that pauses while the tab is hidden, restores pause time, and autosaves server progress.
 - Added local progress mirroring for guest recovery.
 - Aligned browser cell keys with the server's canonical `row,col` format. This fixed a mismatch that otherwise broke autosave, hint reveals and checking.
-- Added pencil-mode state, visual treatment, keyboard shortcut P, pencil persistence and conversion to ink.
+- Added pencil-mode state, visual treatment, Alt+P shortcut (P remains typeable as a letter), pencil persistence, per-word and whole-grid conversion to ink.
+- Added Undo history for typed ink/pencil changes and clear-all.
 - Revealed cells are restored as locked and cannot be overwritten or removed by Hapus Semua.
 - Added clue-report controls to the desktop clue list and mobile drawer.
 
@@ -31,6 +32,7 @@
 - Added plain-text result sharing using Web Share API with clipboard fallback.
 - Added daily puzzle number to result data.
 - Added `POST /api/report`; server resolves the internal word ID from the private solution, so no word IDs or answers are exposed to the browser.
+- Added report submission controls on desktop and mobile clue lists.
 
 ### PWA, analytics and static pages
 - Added PWA manifest, service worker, icon and Open Graph image.
@@ -54,7 +56,9 @@ Applied migration `20261205230725_security_hardening_views_and_trigger`:
 6. **PWA / Analytics:** assets and integration are added; installability and production analytics need browser verification.
 7. **Responsive / accessibility:** still needs the PRD's five viewport sizes and keyboard/screen-reader acceptance pass.
 8. **Contact email:** configure a real `CONTACT_EMAIL` in Vercel environment variables.
-9. **README:** complete setup, import and operations guide still needs to be written.
+9. **Production deploy:** Vercel API returned a Hobby-team deployment limit (100 deployments per 24 hours); the latest source cannot be deployed until the limit resets. No plan or billing settings were changed.
+10. **CI build:** TypeScript and tests passed on commit `4e33344`; the Next.js production build step was still running at this log update. The CI workflow now runs typecheck, tests and production build.
+11. **README:** setup, test, word import and deployment instructions are documented in `README.md`.
 
 ## Reverting
 
