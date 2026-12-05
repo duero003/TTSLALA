@@ -16,12 +16,11 @@ export function ClueList({ entries, activeEntry, onSelectEntry, sessionId }: Clu
   const [reportStatus,setReportStatus]=useState<string | null>(null);
   const [reporting,setReporting]=useState<string | null>(null);
   const report=async(entry:ClientEntry)=>{
-    if(!entry.wordId)return;
     const reason=window.prompt("Apa yang keliru dari petunjuk ini? (Opsional, maksimal 200 karakter)");
     if(reason===null)return;
     setReporting(`${entry.direction}-${entry.number}`);setReportStatus(null);
     try{
-      const response=await fetch("/api/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clueId:Number(entry.clueId),wordId:entry.wordId,sessionId,reason:reason.slice(0,200)})});
+      const response=await fetch("/api/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clueId:Number(entry.clueId),sessionId,reason:reason.slice(0,200)})});
       const body=await response.json();if(!response.ok)throw new Error(body?.error?.message||"Laporan gagal dikirim.");
       setReportStatus("Terima kasih, laporan petunjuk sudah dikirim.");
     }catch(e){setReportStatus(e instanceof Error?e.message:"Laporan gagal dikirim.");}
