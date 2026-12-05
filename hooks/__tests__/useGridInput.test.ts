@@ -5,11 +5,16 @@ import type { ClientPuzzle } from "@/types/puzzle";
 const puzzle: ClientPuzzle = {
   sessionId: "test-session",
   level: "mini7",
-  rows: 1,
+  rows: 3,
   cols: 3,
-  cells: [[{ blocked: false, number: 1 }, { blocked: false }, { blocked: false }]],
+  cells: [
+    [{ blocked: false, number: 1 }, { blocked: false }, { blocked: false }],
+    [{ blocked: false }, { blocked: false }, { blocked: false }],
+    [{ blocked: false }, { blocked: false }, { blocked: false }],
+  ],
   entries: [
-    { number: 1, direction: "across", row: 0, col: 0, length: 3, clueId: "c1", clueText: "Contoh clue" },
+    { number: 1, direction: "across", row: 0, col: 0, length: 3, clueId: "c-across", clueText: "Clue mendatar" },
+    { number: 1, direction: "down", row: 0, col: 0, length: 3, clueId: "c-down", clueText: "Clue menurun" },
   ],
 };
 
@@ -62,5 +67,36 @@ describe("useGridInput — typing mengisi satu huruf per sel dan maju dengan ben
     }
     expect(result.current.cells["0-2"]).toBe("X");
     expect(result.current.active).toEqual({ row: 0, col: 2, direction: "across" });
+  });
+});
+
+describe("useGridInput — clue selection dan direction toggle (sesi 7)", () => {
+  it("toggleDirection berpindah ke arah lain hanya jika entry-nya ada di sel itu", () => {
+    const { result } = renderHook(() => useGridInput(puzzle));
+    act(() => {
+      result.current.hiddenInputRef.current = document.createElement("input");
+    });
+    expect(result.current.active.direction).toBe("across"); // default di (0,0)
+    act(() => {
+      result.current.toggleDirection();
+    });
+    expect(result.current.active.direction).toBe("down"); // (0,0) juga punya entry "down"
+    act(() => {
+      result.current.toggleDirection();
+    });
+    expect(result.current.active.direction).toBe("across");
+  });
+
+  it("selectEntry memindahkan sel aktif ke huruf pertama entry yang dipilih", () => {
+    const { result } = renderHook(() => useGridInput(puzzle));
+    act(() => {
+      result.current.hiddenInputRef.current = document.createElement("input");
+    });
+    const downEntry = puzzle.entries.find((e) => e.direction === "down")!;
+    act(() => {
+      result.current.selectEntry(downEntry);
+    });
+    expect(result.current.active).toEqual({ row: 0, col: 0, direction: "down" });
+    expect(result.current.activeEntry?.clueText).toBe("Clue menurun");
   });
 });
