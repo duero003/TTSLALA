@@ -15,6 +15,7 @@ import type { ClientPuzzle } from "@/types/puzzle";
 interface PlayScreenProps {
   puzzle: ClientPuzzle;
   initialCells?: Record<string,string>;
+  initialPencilCells?: Record<string,boolean>;
   initialHints?: {checks:number;letters:number;words:number};
   initialElapsedSeconds?: number;
   initialRevision?: number;
@@ -27,7 +28,7 @@ function formatTime(seconds:number) {
   return `${mm}:${ss}`;
 }
 
-export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
+export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
@@ -40,11 +41,11 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
   const hiddenAtRef=useRef<number|null>(null);
 
   const {
-    cells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
-    toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells,
-  } = useGridInput(puzzle,initialCells);
+    cells, pencilCells, pencilMode, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
+    toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells, togglePencil, makeInk,
+  } = useGridInput(puzzle,initialCells,initialPencilCells);
 
-  const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:false}])),[cells]);
+  const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:Boolean(pencilCells[key])}])),[cells,pencilCells]);
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
   const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
   snapshotRef.current={elapsedSeconds,cells:toCellMap()};
@@ -118,7 +119,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
         <div className="flex flex-1 items-center justify-center overflow-hidden">
           <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
-            <PuzzleGrid puzzle={puzzle} cells={cells} active={active} activeEntry={activeEntry}
+            <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} active={active} activeEntry={activeEntry}
               hiddenInputRef={hiddenInputRef} selectCell={selectCell}
               handleBeforeInput={handleBeforeInput} handleKeyDown={handleKeyDown}/>
           </div>
@@ -134,7 +135,12 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
 
       <div ref={toolbarRef} className="shrink-0 border-t border-[var(--cell-border)] bg-[var(--surface)] p-2">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
-          <button type="button" onClick={clearAll} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm">Hapus semua</button>
+          <p className="w-full text-xs text-[var(--muted)]">{Object.keys(cells).length} kotak terisi{Object.values(pencilCells).filter(Boolean).length>0?` (+${Object.values(pencilCells).filter(Boolean).length} pensil)`:""}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={()=>{if(window.confirm("Hapus semua huruf, termasuk pensil?"))clearAll()}} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm">Hapus semua</button>
+            <button type="button" aria-pressed={pencilMode} onClick={togglePencil} className={`rounded-xl border px-3 py-2 text-sm ${pencilMode?"border-[var(--primary)] bg-[var(--cell-word)] text-[var(--primary)]":"border-[var(--cell-border)]"}`}>✎ Pensil {pencilMode?"Aktif":""}</button>
+            <button type="button" onClick={()=>{if(window.confirm("Ubah semua huruf pensil menjadi tinta?"))makeInk()}} className="rounded-xl border border-[var(--cell-border)] px-3 py-2 text-sm" disabled={!Object.values(pencilCells).some(Boolean)}>Jadikan tinta</button>
+          </div>
           <PuzzleActionBar sessionId={puzzle.sessionId} initialHints={initialHints} maxHints={MAX_HINTS_PER_PUZZLE}
             getCells={toCellMap} getSelection={getSelection} getElapsedSeconds={getElapsedSeconds}
             onWrongCells={()=>{}} onReveal={handleReveal} onGaveUp={handleGaveUp}/>
