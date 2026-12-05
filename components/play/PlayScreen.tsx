@@ -18,6 +18,7 @@ interface PlayScreenProps {
   initialHints?: {checks:number;letters:number;words:number};
   initialElapsedSeconds?: number;
   initialRevision?: number;
+  initialPausedSeconds?: number;
 }
 
 function formatTime(seconds:number) {
@@ -26,7 +27,7 @@ function formatTime(seconds:number) {
   return `${mm}:${ss}`;
 }
 
-export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0 }: PlayScreenProps) {
+export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
@@ -35,6 +36,8 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
   const [elapsedSeconds,setElapsedSeconds]=useState(initialElapsedSeconds);
   const revisionRef=useRef(initialRevision);
   const saveBusy=useRef(false);
+  const pausedSecondsRef=useRef(initialPausedSeconds);
+  const hiddenAtRef=useRef<number|null>(null);
 
   const {
     cells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
@@ -43,10 +46,17 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
 
   const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:false}])),[cells]);
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
+  const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
+  snapshotRef.current={elapsedSeconds,cells:toCellMap()};
 
   useEffect(()=>{
-    const timer=window.setInterval(()=>setElapsedSeconds((s)=>s+1),1000);
-    return ()=>window.clearInterval(timer);
+    const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setElapsedSeconds((s)=>s+1)},1000);
+    const onVisibility=()=>{
+      if(document.visibilityState==="hidden"){if(hiddenAtRef.current===null)hiddenAtRef.current=Date.now();}
+      else if(hiddenAtRef.current!==null){pausedSecondsRef.current+=Math.max(0,(Date.now()-hiddenAtRef.current)/1000);hiddenAtRef.current=null;}
+    };
+    document.addEventListener("visibilitychange",onVisibility);
+    return ()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisibility)};
   },[]);
 
   const saveProgress=useCallback(async()=>{
@@ -54,14 +64,15 @@ export function PlayScreen({ puzzle, initialCells={}, initialHints={checks:0,let
     saveBusy.current=true;
     try {
       const nextRevision=++revisionRef.current;
+      const snapshot=snapshotRef.current;
       await fetch(`/api/puzzle/${puzzle.sessionId}/progress`,{
         method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({revision:nextRevision,elapsedSeconds,pausedSeconds:0,cells:toCellMap()}),
+        body:JSON.stringify({revision:nextRevision,elapsedSeconds:snapshot.elapsedSeconds,pausedSeconds:pausedSecondsRef.current,cells:snapshot.cells}),
         keepalive:true,
       });
     } catch { /* local input remains available; next autosave retries */ }
     finally { saveBusy.current=false; }
-  },[puzzle.sessionId,elapsedSeconds,toCellMap]);
+  },[puzzle.sessionId]);
 
   useEffect(()=>{
     const timer=window.setInterval(()=>{void saveProgress()},4000);
