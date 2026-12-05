@@ -62,5 +62,5 @@ export default function MainPuzzlePage() {
   };
   const initialCells = Object.fromEntries(Object.entries(payload.progress.cells).map(([key,cell])=>[key,cell.letter]));
   const initialPencilCells = Object.fromEntries(Object.entries(payload.progress.cells).filter(([,cell])=>cell.pencil).map(([key])=>[key,true]));
-  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} />;
+  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialRevealed={payload.progress.revealed} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} />;
 }
