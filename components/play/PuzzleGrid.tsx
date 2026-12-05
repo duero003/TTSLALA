@@ -1,18 +1,32 @@
 "use client";
 
-import { useGridInput } from "@/hooks/useGridInput";
+import type { RefObject } from "react";
 import { cellKey } from "@/lib/grid/wordIndex";
-import { ClientPuzzle } from "@/types/puzzle";
+import type { GridCells } from "@/hooks/useGridInput";
+import { ActiveCellState, ClientEntry, ClientPuzzle } from "@/types/puzzle";
 import styles from "./PuzzleGrid.module.css";
 
 interface PuzzleGridProps {
   puzzle: ClientPuzzle;
+  cells: GridCells;
+  active: ActiveCellState;
+  activeEntry?: ClientEntry;
+  hiddenInputRef: RefObject<HTMLInputElement | null>;
+  selectCell: (row: number, col: number) => void;
+  handleBeforeInput: (e: React.FormEvent<HTMLInputElement>) => void;
+  handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-export function PuzzleGrid({ puzzle }: PuzzleGridProps) {
-  const { cells, active, activeEntry, hiddenInputRef, selectCell, handleBeforeInput, handleKeyDown } =
-    useGridInput(puzzle);
-
+export function PuzzleGrid({
+  puzzle,
+  cells,
+  active,
+  activeEntry,
+  hiddenInputRef,
+  selectCell,
+  handleBeforeInput,
+  handleKeyDown,
+}: PuzzleGridProps) {
   return (
     <div
       className={styles.wrapper}
