@@ -1,45 +1,61 @@
-# PRD v2.0 implementation change log
+# TTS LALA v2.0 — build change log
 
-Working branch: `build/prd-v2-completion`
-Base branch: `main` (kept unchanged)
+- Working branch: `build/prd-v2-completion`
+- Base: `main` at `7d0aa8518767e6f666eba6fea090788649395864`
+- Main remains unchanged; this branch is 71 commits ahead at the time of this update.
 
-## Changed repository files
+## Implemented in this branch
 
-| File | Change |
-|---|---|
-| `package.json` | Use Vitest test runner; add Vitest, jsdom, Testing Library dependencies |
-| `vitest.config.ts` | Configure Vitest and jsdom |
-| `tests/generator.test.ts` | Use Vitest test imports |
-| `tests/words.test.ts` | Use Vitest test imports |
-| `tests/real-bank.test.ts` | Use Vitest; enforce 1,000-word threshold when bank is present |
-| `hooks/__tests__/useGridInput.test.ts` | Replace Jest mock with Vitest mock |
-| `app/page.tsx` | Replace setup placeholder with game home, level selection, resume, Mini and Daily links |
-| `app/main/[sessionId]/page.tsx` | Add session route that loads a puzzle through the existing API |
-| `app/mini/page.tsx` | Add Mini 7x7 and 9x9 selection |
-| `app/harian/page.tsx` | Add honest Daily Challenge status page; daily gameplay API is still pending |
-| `app/tentang/page.tsx` | Add About page |
-| `app/privasi/page.tsx` | Add privacy information page |
-| `app/kontak/page.tsx` | Add Contact page |
-| `app/api/puzzle/resume/route.ts` | Mark request-dependent resume API as dynamic for Next.js build |
+### Build and test foundation
+- Switched the test runner to Vitest and configured jsdom.
+- Fixed the Jest mock left in the input hook tests.
+- Added pencil-mode and revealed-cell lock tests.
+- Added the 1,000-word real-bank test threshold (it remains skipped while the CSV has fewer than 1,000 unique words).
 
-## Live Supabase change
+### Screens and play flow
+- Replaced the setup placeholder with the game home, level selection, resume banner, Mini and Daily links.
+- Added `/main/[sessionId]` and mapped the server-safe session layout to the browser puzzle model.
+- Connected Cek, Bantuan, Selesai, Menyerah and server progress autosave to the play screen.
+- Added a play timer that pauses while the tab is hidden, restores pause time, and autosaves server progress.
+- Added local progress mirroring for guest recovery.
+- Aligned browser cell keys with the server's canonical `row,col` format. This fixed a mismatch that otherwise broke autosave, hint reveals and checking.
+- Added pencil-mode state, visual treatment, keyboard shortcut P, pencil persistence and conversion to ink.
+- Revealed cells are restored as locked and cannot be overwritten or removed by Hapus Semua.
+- Added clue-report controls to the desktop clue list and mobile drawer.
 
+### Daily, profile and result
+- Added a deterministic shared Daily Challenge puzzle per WIB date, stored in `daily_puzzles`.
+- Added daily session reuse for signed-in users and browser-local guest session IDs.
+- Added `/harian` redirect flow.
+- Added profile statistics API and UI: completed count, per-level stats, streaks and recent history.
+- Added plain-text result sharing using Web Share API with clipboard fallback.
+- Added daily puzzle number to result data.
+- Added `POST /api/report`; server resolves the internal word ID from the private solution, so no word IDs or answers are exposed to the browser.
+
+### PWA, analytics and static pages
+- Added PWA manifest, service worker, icon and Open Graph image.
+- Added Vercel Analytics.
+- Added Open Graph and Twitter metadata.
+- Added About, Privacy and Contact pages; contact email is read from `CONTACT_EMAIL`.
+
+### Supabase security
 Applied migration `20261205230725_security_hardening_views_and_trigger`:
 - Set `security_invoker=true` on `public.public_profiles` and `public.profiles_public`.
-- Revoked direct EXECUTE on `public.handle_new_user()` from PUBLIC, anon, authenticated. The database trigger continues to invoke the function as a trigger.
+- Revoked direct EXECUTE on `public.handle_new_user()` from PUBLIC, anon and authenticated.
+- Verified the view options after applying the migration.
 
-Verified the view options after applying the migration.
+## Still blocking full acceptance
 
-## Known blockers / not yet complete
-
-- `public.words` and `public.clues` are empty. The repository CSV currently contains only 9 unique words; a trusted full word bank is required before game generation can work.
-- Daily Challenge API and actual daily session flow are not yet implemented.
-- PlayScreen still needs full toolbar/action integration, timer, pencil input, and restored server progress.
-- Profile stats/streak and clue-report workflow are still pending.
-- PWA and analytics are not yet integrated.
-- Supabase security advisor still reports missing policies on service-role-only tables and the public leaderboard SECURITY DEFINER RPCs; these need access-model review before changing grants.
-- Main branch has not been modified or merged.
+1. **Word bank:** `data/words.csv` still contains only 10 rows (9 unique words); live `words` and `clues` tables are empty. The previous session 8–12 ZIP archives were inspected and did not contain the 1,066-word bank mentioned in the PRD. A trusted original CSV is still needed. Do not invent replacement content.
+2. **Pencil / gameplay polish:** Undo, current-word-only ink conversion, and robust locked-cell / mobile layout QA still need completion.
+3. **Daily Challenge:** API and UI are implemented, but cannot generate the first daily puzzle until the real word bank is imported. End-to-end idempotency and scoring tests remain to be added.
+4. **Profile and reporting:** stats and report flows are implemented, but need live authenticated end-to-end verification.
+5. **Leaderboard / auth:** existing flows need a full PRD audit and real-account verification.
+6. **PWA / Analytics:** assets and integration are added; installability and production analytics need browser verification.
+7. **Responsive / accessibility:** still needs the PRD's five viewport sizes and keyboard/screen-reader acceptance pass.
+8. **Contact email:** configure a real `CONTACT_EMAIL` in Vercel environment variables.
+9. **README:** complete setup, import and operations guide still needs to be written.
 
 ## Reverting
 
-All code changes are isolated on this branch. To discard the entire implementation without touching `main`, delete branch `build/prd-v2-completion`. The Supabase migration is separate and would need a reviewed reverse migration if it is to be reverted.
+All repository code changes are isolated on `build/prd-v2-completion`; deleting that branch restores the repository code to `main`. The Supabase migration is a separate live database change and needs a reviewed reverse migration if it is to be reverted.
