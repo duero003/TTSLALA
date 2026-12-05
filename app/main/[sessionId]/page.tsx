@@ -18,6 +18,7 @@ interface SessionPayload {
   progress: { cells: Record<string,{letter:string;pencil:boolean}>; revealed:string[]; revision:number; pausedSeconds:number };
   hintsUsed: {checks:number;letters:number;words:number};
   elapsedSeconds: number;
+  dailyNumber?: number;
 }
 
 export default function MainPuzzlePage() {
@@ -62,5 +63,5 @@ export default function MainPuzzlePage() {
   };
   const initialCells = Object.fromEntries(Object.entries(payload.progress.cells).map(([key,cell])=>[key,cell.letter]));
   const initialPencilCells = Object.fromEntries(Object.entries(payload.progress.cells).filter(([,cell])=>cell.pencil).map(([key])=>[key,true]));
-  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialRevealed={payload.progress.revealed} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} />;
+  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialRevealed={payload.progress.revealed} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} isDaily={payload.dailyNumber!==undefined} />;
 }
