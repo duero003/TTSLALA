@@ -1,11 +1,9 @@
-import { randomUUID } from "node:crypto";
 import { getCurrentUserId } from "@/lib/auth/current-user";
 import { apiError, json } from "@/lib/api/http";
 import { insertDailyPuzzle, insertSession, getDailyPuzzle, getDailySession, getSession, loadWordPool } from "@/lib/puzzle/db";
 import { generateForLevel } from "@/lib/puzzle/generate";
 import { buildStoredPuzzle } from "@/lib/puzzle/layout";
 import { toSessionResponse } from "@/lib/puzzle/response";
-import { emptyProgress, EMPTY_HINTS } from "@/lib/puzzle/schemas";
 import { wibDate } from "@/lib/time/wib";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +24,9 @@ export async function GET(req:Request):Promise<Response>{
       if(!daily) throw new Error("Daily puzzle could not be persisted.");
     }
 
-    let session=await getDailySession(userId,date);
+    const requestedSessionId=new URL(req.url).searchParams.get("sessionId");
+    let session=userId ? await getDailySession(userId,date) : requestedSessionId ? await getSession(requestedSessionId) : null;
+    if(session && (session.user_id!==userId || !session.is_daily || session.daily_date!==date || !["active","completed"].includes(session.status))) session=null;
     if(!session){
       const sessionId=await insertSession({
         userId,level:"sedang",seed:daily.seed,layout:daily.layout,solution:daily.solution,
