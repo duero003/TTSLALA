@@ -16,6 +16,7 @@ interface PlayScreenProps {
   puzzle: ClientPuzzle;
   initialCells?: Record<string,string>;
   initialPencilCells?: Record<string,boolean>;
+  initialRevealed?: string[];
   initialHints?: {checks:number;letters:number;words:number};
   initialElapsedSeconds?: number;
   initialRevision?: number;
@@ -28,7 +29,7 @@ function formatTime(seconds:number) {
   return `${mm}:${ss}`;
 }
 
-export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
+export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialRevealed=[], initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0 }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
@@ -41,9 +42,9 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const hiddenAtRef=useRef<number|null>(null);
 
   const {
-    cells, pencilCells, pencilMode, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
+    cells, pencilCells, pencilMode, lockedCells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
     toggleDirection, handleBeforeInput, handleKeyDown, clearAll, setCells, togglePencil, makeInk,
-  } = useGridInput(puzzle,initialCells,initialPencilCells);
+  } = useGridInput(puzzle,initialCells,initialPencilCells,initialRevealed);
 
   const toCellMap=useCallback(():CellMap=>Object.fromEntries(Object.entries(cells).map(([key,letter])=>[key,{letter,pencil:Boolean(pencilCells[key])}])),[cells,pencilCells]);
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
@@ -119,7 +120,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
         <div className="flex flex-1 items-center justify-center overflow-hidden">
           <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
-            <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} active={active} activeEntry={activeEntry}
+            <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} lockedCells={lockedCells} active={active} activeEntry={activeEntry}
               hiddenInputRef={hiddenInputRef} selectCell={selectCell}
               handleBeforeInput={handleBeforeInput} handleKeyDown={handleKeyDown}/>
           </div>
