@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { UserMenu } from "@/components/auth/UserMenu";
 import { ResumeBanner } from "@/components/home/ResumeBanner";
 import type { Level } from "@/lib/puzzle/types";
 
@@ -43,7 +44,7 @@ export default function Home() {
         <Link href="/" className="text-2xl font-black tracking-tight text-[var(--primary)]">TTS LALA</Link>
         <div className="flex items-center gap-3">
           <Link href="/leaderboard" className="text-sm font-medium text-[var(--muted)] hover:text-[var(--primary)]">Peringkat</Link>
-          <Link href="/profil" className="text-sm font-medium text-[var(--muted)] hover:text-[var(--primary)]">Profil</Link>
+          <UserMenu />
           <ThemeToggle />
         </div>
       </div>
