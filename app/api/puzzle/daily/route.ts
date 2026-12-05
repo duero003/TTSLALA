@@ -1,0 +1,43 @@
+import { randomUUID } from "node:crypto";
+import { getCurrentUserId } from "@/lib/auth/current-user";
+import { apiError, json } from "@/lib/api/http";
+import { insertDailyPuzzle, insertSession, getDailyPuzzle, getDailySession, getSession, loadWordPool } from "@/lib/puzzle/db";
+import { generateForLevel } from "@/lib/puzzle/generate";
+import { buildStoredPuzzle } from "@/lib/puzzle/layout";
+import { toSessionResponse } from "@/lib/puzzle/response";
+import { emptyProgress, EMPTY_HINTS } from "@/lib/puzzle/schemas";
+import { wibDate } from "@/lib/time/wib";
+
+export const dynamic = "force-dynamic";
+
+// GET /api/puzzle/daily: one deterministic puzzle per WIB calendar date.
+export async function GET(req:Request):Promise<Response>{
+  try {
+    const date=wibDate(new Date());
+    const userId=await getCurrentUserId(req);
+    let daily=await getDailyPuzzle(date);
+    if(!daily){
+      const seed=`tts-lala-daily-${date}`;
+      const pool=await loadWordPool();
+      const generated=generateForLevel("sedang",seed,pool);
+      const built=buildStoredPuzzle(generated);
+      await insertDailyPuzzle({date,level:"sedang",seed,...built});
+      daily=await getDailyPuzzle(date);
+      if(!daily) throw new Error("Daily puzzle could not be persisted.");
+    }
+
+    let session=await getDailySession(userId,date);
+    if(!session){
+      const sessionId=await insertSession({
+        userId,level:"sedang",seed:daily.seed,layout:daily.layout,solution:daily.solution,
+        isDaily:true,dailyDate:date,
+      });
+      session=await getSession(sessionId);
+    }
+    if(!session) throw new Error("Daily session could not be loaded.");
+    return json(toSessionResponse(session));
+  } catch(err) {
+    console.error("[puzzle/daily] failed",err);
+    return apiError(500,"daily_unavailable","Tantangan harian belum tersedia. Coba lagi nanti.");
+  }
+}
