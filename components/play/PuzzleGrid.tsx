@@ -1,0 +1,71 @@
+"use client";
+
+import { useGridInput } from "@/hooks/useGridInput";
+import { cellKey } from "@/lib/grid/wordIndex";
+import { ClientPuzzle } from "@/types/puzzle";
+import styles from "./PuzzleGrid.module.css";
+
+interface PuzzleGridProps {
+  puzzle: ClientPuzzle;
+}
+
+export function PuzzleGrid({ puzzle }: PuzzleGridProps) {
+  const { cells, active, activeEntry, hiddenInputRef, selectCell, handleBeforeInput, handleKeyDown } =
+    useGridInput(puzzle);
+
+  return (
+    <div
+      className={styles.wrapper}
+      style={{ ["--rows" as string]: puzzle.rows, ["--cols" as string]: puzzle.cols }}
+    >
+      <input
+        ref={hiddenInputRef}
+        className={styles.hiddenInput}
+        inputMode="text"
+        autoCapitalize="characters"
+        autoCorrect="off"
+        autoComplete="off"
+        spellCheck={false}
+        aria-hidden="true"
+        tabIndex={-1}
+        onBeforeInput={handleBeforeInput}
+        onKeyDown={handleKeyDown}
+      />
+      <div className={styles.grid} role="grid" aria-label="Papan teka-teki silang">
+        {puzzle.cells.map((rowCells, row) =>
+          rowCells.map((cell, col) => {
+            const key = cellKey(row, col);
+            if (cell.blocked) {
+              return <div key={key} className={styles.blocked} aria-hidden="true" />;
+            }
+            const letter = cells[key] ?? "";
+            const isActive = active.row === row && active.col === col;
+            const inActiveWord =
+              activeEntry != null &&
+              ((activeEntry.direction === "across" &&
+                row === activeEntry.row &&
+                col >= activeEntry.col &&
+                col < activeEntry.col + activeEntry.length) ||
+                (activeEntry.direction === "down" &&
+                  col === activeEntry.col &&
+                  row >= activeEntry.row &&
+                  row < activeEntry.row + activeEntry.length));
+            return (
+              <button
+                key={key}
+                type="button"
+                role="gridcell"
+                aria-label={`Baris ${row + 1} kolom ${col + 1}${letter ? `, huruf ${letter}` : ""}`}
+                className={[styles.cell, isActive ? styles.active : "", !isActive && inActiveWord ? styles.inWord : ""].join(" ")}
+                onClick={() => selectCell(row, col)}
+              >
+                {cell.number != null && <span className={styles.number}>{cell.number}</span>}
+                <span className={styles.letter}>{letter}</span>
+              </button>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
