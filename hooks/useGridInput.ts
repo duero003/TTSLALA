@@ -1,5 +1,5 @@
 import { useReducer, useRef, useMemo, useCallback } from "react";
-import { ActiveCellState, ClientPuzzle, Direction } from "@/types/puzzle";
+import { ActiveCellState, ClientEntry, ClientPuzzle, Direction } from "@/types/puzzle";
 import {
   buildCellIndex,
   cellKey,
@@ -17,6 +17,7 @@ interface GridInputState {
 
 type GridInputAction =
   | { type: "SELECT_CELL"; row: number; col: number }
+  | { type: "SELECT_ENTRY"; number: number; direction: Direction }
   | { type: "TYPE_LETTER"; letter: string }
   | { type: "BACKSPACE" }
   | { type: "MOVE"; dr: number; dc: number }
@@ -60,6 +61,15 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
                   ? "down"
                   : prev.active.direction;
           return { ...prev, active: { row, col, direction } };
+        }
+
+        case "SELECT_ENTRY": {
+          const entry = puzzle.entries.find(
+            (e) => e.number === action.number && e.direction === action.direction
+          );
+          if (!entry) return prev;
+          const first = entryCells(entry)[0];
+          return { ...prev, active: { ...first, direction: entry.direction } };
         }
 
         case "TYPE_LETTER": {
@@ -135,8 +145,6 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     (): GridInputState => ({ cells: initialCells, active: firstPlayableCell(puzzle) })
   );
 
-  // Jalur utama untuk keyboard virtual mobile. Reset value hidden input ke ""
-  // setiap keystroke supaya huruf berikutnya tidak menumpuk di cell yang sama.
   const handleBeforeInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
     const native = e.nativeEvent as InputEvent;
     if (native.inputType?.startsWith("delete")) {
@@ -152,8 +160,6 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     if (hiddenInputRef.current) hiddenInputRef.current.value = "";
   }, []);
 
-  // Jalur utama untuk keyboard fisik desktop. Mobile sering melaporkan
-  // e.key === "Unidentified" sehingga diserahkan ke onBeforeInput di atas.
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
     const { key } = e;
     if (key === "Unidentified") return;
@@ -203,6 +209,16 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     hiddenInputRef.current?.focus();
   }, []);
 
+  const selectEntry = useCallback((entry: ClientEntry) => {
+    dispatch({ type: "SELECT_ENTRY", number: entry.number, direction: entry.direction });
+    hiddenInputRef.current?.focus();
+  }, []);
+
+  const toggleDirection = useCallback(() => {
+    dispatch({ type: "TOGGLE_DIRECTION" });
+    hiddenInputRef.current?.focus();
+  }, []);
+
   const activeEntry = cellIndex.get(cellKey(state.active.row, state.active.col))?.[state.active.direction];
 
   return {
@@ -212,6 +228,8 @@ export function useGridInput(puzzle: ClientPuzzle, initialCells: GridCells = {})
     cellIndex,
     hiddenInputRef,
     selectCell,
+    selectEntry,
+    toggleDirection,
     handleBeforeInput,
     handleKeyDown,
     clearAll: () => dispatch({ type: "CLEAR_ALL" }),
