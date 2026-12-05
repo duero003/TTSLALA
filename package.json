@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint"
     "import-words": "tsx scripts/import-words.ts"
+    "test": "node --import tsx --test --test-reporter=spec tests/*.test.ts"
   },
   "dependencies": {
     "next": "^14.2.5",
