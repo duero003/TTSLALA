@@ -24,6 +24,7 @@ export const clientLayoutSchema = z.object({
       length: z.number().int().min(1),
       clueText: z.string(),
       clueId: z.number().int(),
+      wordId: z.number().int().optional(),
     }),
   ),
 });
