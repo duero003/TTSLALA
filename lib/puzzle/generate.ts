@@ -6,5 +6,13 @@ import { generatePuzzle } from "@/lib/generator";
 import type { GeneratedPuzzle, Level, WordEntry } from "./types";
 
 export function generateForLevel(level: Level, seed: string, pool: WordEntry[]): GeneratedPuzzle {
-  return generatePuzzle(level, seed, pool);
+  const generated = generatePuzzle(level, seed, pool);
+  if (!generated.stats.passedGate) {
+    console.warn("[puzzle/generator] quality gate missed", {
+      level,
+      bankWords: pool.length,
+      stats: generated.stats,
+    });
+  }
+  return generated;
 }
