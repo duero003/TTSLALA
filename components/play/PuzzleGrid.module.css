@@ -34,6 +34,11 @@
   cursor: pointer;
   padding: 0;
 }
+.cell:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  z-index: 1;
+}
 
 .blocked {
   background: var(--cell-blocked);
