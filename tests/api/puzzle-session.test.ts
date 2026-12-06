@@ -42,6 +42,7 @@ vi.mock("@/lib/puzzle/db", () => ({
     if (!row || row.status !== "active") return false;
     row.progress = progress;
     row.elapsed_seconds = elapsedSeconds;
+    row.updated_at = new Date().toISOString();
     return true;
   },
 }));
