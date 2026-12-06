@@ -61,7 +61,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
   snapshotRef.current={elapsedSeconds,cells:toCellMap()};
   const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:hintsUsed,revision:revisionRef.current,pausedSeconds:pausedSecondsRef.current,revealed:Object.keys(lockedCells).filter((key)=>lockedCells[key]),puzzle,dailyNumber}),[hintsUsed,lockedCells,puzzle,dailyNumber]);
-  useProgressMirror({sessionId:puzzle.sessionId,level:puzzle.level,isDaily,getSnapshot:getMirrorSnapshot});
+  const writeMirrorNow=useProgressMirror({sessionId:puzzle.sessionId,level:puzzle.level,isDaily,getSnapshot:getMirrorSnapshot});
 
   useEffect(()=>{
     const timer=window.setInterval(()=>{if(document.visibilityState==="visible")setElapsedSeconds((s)=>s+1)},1000);
@@ -100,7 +100,8 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
     const activeSinceMount=Math.max(0,snapshotRef.current.elapsedSeconds-initialElapsedRef.current);
     const estimatedTotal=initialPausedRef.current+Math.max(0,wallSinceMount-activeSinceMount);
     pausedSecondsRef.current=Math.max(pausedSecondsRef.current,estimatedTotal);
-  },[]);
+    writeMirrorNow();
+  },[writeMirrorNow]);
 
   useEffect(()=>{
     const timer=window.setInterval(()=>{void saveProgress()},4000);
