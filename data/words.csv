@@ -1,11 +1,658 @@
 word,clue,difficulty,category
-KUCING,"Hewan peliharaan berkumis yang suka mengeong",1,umum
-ANJING,"Hewan peliharaan setia yang suka menggonggong",1,umum
-MEJA,"Perabot datar bertungkai tempat menaruh makanan atau buku",1,umum
-BUKU,"Lembaran berjilid berisi tulisan untuk dibaca",1,umum
-BUKU,"Jendela ilmu, kata pepatah",1,umum
-SEPEDA,"Kendaraan roda dua yang dikayuh",1,umum
-PELANGI,"Lengkung tujuh warna yang muncul setelah hujan",1,umum
-GARUDA,"Burung mitologi, lambang negara Indonesia",2,umum
-NUSANTARA,"Sebutan lama untuk kepulauan Indonesia",2,umum
-SAMUDRA,"Laut luas sekali, seperti Hindia atau Pasifik",2,umum
+RUMAH,Bangunan tempat tinggal manusia.,1,general
+AIR,Cairan bening tanpa warna yang dibutuhkan semua makhluk hidup.,1,general
+MATAHARI,Bintang pusat tata surya yang menjadi sumber cahaya bumi.,1,astronomy
+SEKOLAH,Tempat siswa belajar secara formal.,1,general
+DOKTER,Orang yang bekerja mengobati pasien.,1,medicine
+HUJAN,Air yang jatuh dari awan ke permukaan bumi.,1,geography
+PASAR,Tempat berlangsungnya jual beli barang.,1,general
+GUNUNG,Bentang alam menjulang tinggi di permukaan bumi.,1,geography
+LAUT,Kumpulan air asin luas yang memisahkan daratan.,1,geography
+BINTANG,Benda langit yang memancarkan cahayanya sendiri.,1,astronomy
+SAWAH,Lahan yang digenangi air untuk menanam padi.,1,agriculture
+NELAYAN,Orang yang mata pencahariannya menangkap ikan di laut.,1,maritime
+GITAR,Alat musik bersenar yang dimainkan dengan dipetik.,1,music
+LUKISAN,Karya seni rupa hasil goresan cat di atas kanvas.,1,arts
+PRESIDEN,Kepala negara dalam sistem pemerintahan republik.,1,politics
+HAKIM,Orang yang memutus perkara di pengadilan.,1,law
+OTAK,Organ pusat sistem saraf yang mengendalikan tubuh.,1,biology
+VULKANIK,Berkaitan dengan aktivitas gunung berapi.,2,geology
+INFLASI,Kenaikan harga barang secara umum dan terus-menerus.,2,economics
+DIPLOMASI,Cara penyelesaian masalah antarnegara melalui perundingan.,2,politics
+MIGRASI,Perpindahan makhluk hidup dari satu wilayah ke wilayah lain.,2,biology
+KONSTITUSI,Hukum dasar tertulis yang mengatur suatu negara.,2,law
+METAFORA,Gaya bahasa yang membandingkan dua hal secara tidak langsung.,2,language
+GERHANA,Peristiwa tertutupnya cahaya benda langit oleh benda langit lain.,2,astronomy
+SEDIMEN,"Material hasil pengendapan yang terbawa air, angin, atau es.",2,geology
+NEGOSIASI,Proses tawar-menawar untuk mencapai kesepakatan.,2,general
+HORMON,Zat kimia tubuh yang mengatur fungsi organ tertentu.,2,biology
+MANUSKRIP,Naskah tulisan tangan yang berusia tua atau bersejarah.,2,history
+FILIGRI,Teknik kerajinan logam menggunakan kawat tipis yang dibentuk menjadi ornamen.,3,arts
+KATALIS,Zat yang mempercepat reaksi kimia tanpa ikut habis bereaksi.,3,chemistry
+EROSI,"Proses pengikisan tanah atau batuan oleh air, angin, atau faktor alam lainnya.",2,geology
+ARSIP,Dokumen yang disimpan sebagai bukti atau sumber informasi.,1,general
+ASTRONOMI,Ilmu yang mempelajari benda langit dan alam semesta.,3,astronomy
+ENTROPI,Ukuran tingkat ketidakteraturan suatu sistem dalam ilmu fisika.,3,physics
+PALEOGRAFI,Ilmu yang mempelajari tulisan kuno untuk menentukan asal dan maknanya.,3,history
+ARKEOLOGI,Ilmu yang mempelajari kehidupan manusia purba melalui peninggalan benda.,3,archaeology
+PRASASTI,Piagam atau tulisan kuno yang dipahat pada batu atau logam.,2,history
+CANDI,Bangunan kuno bersejarah peninggalan kerajaan Hindu-Buddha.,1,history
+KERATON,Istana tempat tinggal raja atau sultan.,2,culture
+GAMELAN,Ansambel musik tradisional Jawa yang terdiri atas alat perkusi logam.,2,music
+BATIK,Kain bermotif khas yang dibuat dengan teknik perintangan warna memakai malam.,1,culture
+SUBAK,Sistem irigasi tradisional pertanian khas Bali yang diwariskan turun-temurun.,3,agriculture
+RENDANG,Masakan daging berbumbu santan khas Minangkabau yang dimasak hingga kering.,1,culinary
+TEMPE,Makanan hasil fermentasi kedelai menggunakan ragi tertentu.,1,culinary
+RAGI,Jamur atau mikroorganisme yang digunakan untuk proses fermentasi.,2,biology
+FERMENTASI,Proses pengubahan bahan pangan oleh mikroorganisme menjadi produk baru.,2,biology
+GARAM,Mineral kristal yang memberi rasa asin pada makanan.,1,culinary
+PELAYARAN,Kegiatan berlayar menggunakan kapal melintasi perairan.,2,maritime
+NAKHODA,Pemimpin atau pengemudi utama sebuah kapal.,2,maritime
+PELABUHAN,Tempat kapal berlabuh untuk memuat atau menurunkan muatan.,1,maritime
+PASANG,Naiknya permukaan air laut akibat gaya tarik bulan dan matahari.,2,geography
+SURUT,Turunnya permukaan air laut dari posisi tertingginya.,2,geography
+TERUMBU,Struktur kapur di laut yang terbentuk dari kerangka hewan karang.,2,biology
+EKOSISTEM,Hubungan timbal balik antara makhluk hidup dan lingkungannya.,2,biology
+HABITAT,Tempat hidup alami suatu makhluk hidup.,1,biology
+SIMBIOSIS,Hubungan erat antara dua organisme berbeda jenis.,2,biology
+KROMOSOM,Struktur pembawa materi genetik di dalam inti sel.,3,biology
+MUTASI,Perubahan materi genetik yang dapat diwariskan.,3,biology
+VIRUS,Mikroorganisme yang hanya dapat berkembang biak di dalam sel hidup.,1,biology
+BAKTERI,Mikroorganisme bersel satu tanpa membran inti.,1,biology
+VAKSIN,Zat yang diberikan untuk merangsang kekebalan tubuh terhadap penyakit.,1,medicine
+IMUNITAS,Kemampuan tubuh melawan infeksi atau penyakit.,2,medicine
+DIAGNOSIS,Proses penentuan jenis penyakit berdasarkan gejala yang diamati.,2,medicine
+ANATOMI,Ilmu yang mempelajari struktur tubuh makhluk hidup.,2,medicine
+PATOLOGI,Ilmu yang mempelajari sebab dan proses terjadinya penyakit.,3,medicine
+STETOSKOP,Alat kedokteran untuk mendengarkan bunyi dalam tubuh seperti detak jantung.,1,medicine
+TEKANAN,Gaya yang bekerja pada suatu permukaan per satuan luas.,2,physics
+GRAVITASI,Gaya tarik-menarik antara dua benda bermassa.,1,physics
+MOMENTUM,Besaran fisika hasil perkalian massa dan kecepatan suatu benda.,3,physics
+KUANTUM,Satuan terkecil energi dalam fisika partikel.,3,physics
+ISOTOP,Atom dari unsur sama dengan jumlah neutron berbeda.,3,physics
+KATALOG,Daftar berisi informasi tersusun mengenai barang atau koleksi.,1,general
+ALGORITMA,Urutan langkah logis untuk menyelesaikan suatu masalah.,2,technology
+JARINGAN,Sistem yang menghubungkan beberapa titik atau komputer.,1,technology
+ENKRIPSI,Proses mengubah data menjadi kode agar tidak mudah dibaca pihak lain.,3,technology
+SERVER,Komputer yang menyediakan layanan atau data bagi komputer lain.,1,technology
+PERANGKAT,Alat atau komponen yang digunakan dalam suatu sistem.,1,technology
+SATELIT,"Benda yang mengorbit planet, baik alami maupun buatan.",1,astronomy
+GALAKSI,"Kumpulan besar bintang, gas, dan debu yang terikat gravitasi.",1,astronomy
+NEBULA,Awan gas dan debu antarbintang di luar angkasa.,2,astronomy
+METEOR,Benda langit kecil yang terbakar saat memasuki atmosfer bumi.,1,astronomy
+ORBIT,Lintasan yang dilalui benda langit saat mengelilingi benda lain.,1,astronomy
+ROTASI,Perputaran benda langit pada porosnya sendiri.,1,astronomy
+REVOLUSI,Perputaran benda langit mengelilingi benda lain dalam satu lintasan penuh.,2,astronomy
+EKUINOKS,Saat ketika siang dan malam berlangsung sama panjang di seluruh bumi.,3,astronomy
+MUSIM,Pembagian waktu dalam setahun berdasarkan keadaan cuaca.,1,geography
+IKLIM,Keadaan cuaca rata-rata suatu wilayah dalam jangka panjang.,1,geography
+DELTA,Daratan hasil endapan di muara sungai.,2,geography
+LEMBAH,Dataran rendah yang diapit oleh bukit atau pegunungan.,1,geography
+PLATO,Dataran tinggi yang permukaannya relatif datar.,2,geography
+KEPULAUAN,Gugusan pulau-pulau yang terletak berdekatan dalam satu wilayah.,1,geography
+TEKTONIK,Berkaitan dengan pergerakan lempeng kerak bumi.,3,geology
+MAGMA,Batuan cair panas yang berada di dalam perut bumi.,1,geology
+LAHAR,Aliran material vulkanik bercampur air yang mengalir dari gunung berapi.,2,geology
+MINERAL,Zat padat alami terbentuk secara anorganik dengan susunan kimia tertentu.,1,geology
+FOSIL,Sisa atau jejak makhluk hidup purba yang membatu.,1,geology
+KONSERVASI,Upaya pelestarian dan perlindungan sumber daya alam.,2,general
+REBOISASI,Penanaman kembali hutan yang telah gundul.,2,general
+IRIGASI,Sistem pengairan untuk mengaliri lahan pertanian.,2,agriculture
+PUPUK,Bahan yang ditambahkan ke tanah untuk menyuburkan tanaman.,1,agriculture
+HAMA,Organisme pengganggu yang merusak tanaman pertanian.,1,agriculture
+PANEN,Kegiatan memungut hasil pertanian yang sudah matang.,1,agriculture
+TERASERING,Teknik bercocok tanam bertingkat di lereng untuk mencegah erosi.,2,agriculture
+AGRARIA,Berkaitan dengan urusan tanah dan pertanian.,3,agriculture
+FEODALISME,Sistem sosial berdasarkan kepemilikan tanah dan kepatuhan kepada tuan tanah.,3,history
+PROKLAMASI,Pernyataan resmi kemerdekaan suatu bangsa kepada dunia.,1,history
+DIASPORA,Penyebaran suatu kelompok etnis atau bangsa ke berbagai penjuru dunia.,3,history
+HEGEMONI,Dominasi atau pengaruh besar satu pihak terhadap pihak lain.,3,politics
+OLIGARKI,Sistem pemerintahan yang dikuasai oleh kelompok kecil elite.,3,politics
+DEMOKRASI,Sistem pemerintahan yang kekuasaannya berada di tangan rakyat.,1,politics
+OTONOMI,Hak mengatur dan mengurus daerah sendiri dalam batas tertentu.,2,politics
+REFERENDUM,Pemungutan suara rakyat untuk memutuskan suatu masalah penting negara.,2,politics
+ARBITRASE,Penyelesaian sengketa di luar pengadilan melalui pihak penengah.,3,law
+NOTARIS,Pejabat umum yang berwenang membuat akta otentik.,1,law
+TERSANGKA,Orang yang diduga melakukan tindak pidana berdasarkan bukti awal.,1,law
+VONIS,Keputusan akhir hakim dalam suatu perkara pengadilan.,1,law
+SURPLUS,"Kelebihan jumlah dari yang dibutuhkan, biasanya dalam neraca keuangan.",2,economics
+DEFISIT,Kekurangan anggaran akibat pengeluaran melebihi pemasukan.,2,economics
+DEVALUASI,Penurunan nilai mata uang suatu negara secara resmi.,3,economics
+SUBSIDI,Bantuan dana pemerintah untuk menekan harga suatu barang.,1,economics
+EKSPOR,Kegiatan menjual barang ke luar negeri.,1,economics
+IMPOR,Kegiatan mendatangkan barang dari luar negeri.,1,economics
+MONOPOLI,Penguasaan pasar oleh satu pihak atas suatu barang atau jasa.,2,economics
+OBLIGASI,Surat utang yang diterbitkan untuk menghimpun dana dari investor.,3,economics
+KOGNITIF,Berkaitan dengan proses berpikir dan memperoleh pengetahuan.,3,psychology
+EMPATI,Kemampuan merasakan dan memahami perasaan orang lain.,2,psychology
+TRAUMA,Luka batin akibat pengalaman yang sangat menekan.,2,psychology
+MOTIVASI,Dorongan yang menggerakkan seseorang untuk bertindak.,1,psychology
+PERSEPSI,Proses penafsiran otak terhadap rangsangan yang diterima indra.,2,psychology
+INTROVERT,Tipe kepribadian yang cenderung tertutup dan lebih suka menyendiri.,2,psychology
+FONDASI,Bagian dasar bangunan yang menopang seluruh struktur di atasnya.,1,architecture
+PILAR,Tiang penyangga utama dalam sebuah bangunan.,1,architecture
+KUBAH,Atap melengkung berbentuk setengah bola pada bangunan.,2,architecture
+MINARET,Menara tinggi pada masjid tempat mengumandangkan azan.,2,architecture
+RENOVASI,Perbaikan atau pembaruan kondisi bangunan lama.,1,architecture
+AKUSTIK,Berkaitan dengan sifat pantulan dan penyerapan bunyi dalam ruang.,3,architecture
+HARMONI,Keselarasan bunyi atau unsur yang padu dalam sebuah karya.,1,music
+TEMPO,Kecepatan ketukan dalam sebuah karya musik.,1,music
+NOTASI,Sistem penulisan simbol untuk merekam nada musik.,2,music
+ORKESTRA,Kumpulan besar pemain alat musik yang tampil bersama.,1,music
+PERSPEKTIF,Teknik menggambar untuk memberi kesan ruang dan kedalaman.,2,arts
+KALIGRAFI,"Seni menulis indah, terutama aksara Arab, dengan nilai estetika tinggi.",2,arts
+MOZAIK,"Karya seni yang disusun dari potongan kecil kaca, batu, atau keramik.",2,arts
+PATUNG,Karya seni rupa tiga dimensi hasil pahatan atau cetakan.,1,arts
+MITOLOGI,Kumpulan cerita rakyat mengenai dewa dan makhluk gaib suatu bangsa.,2,mythology
+DEWI,Sebutan untuk tokoh perempuan yang dipuja dalam mitologi.,1,mythology
+GARUDA,Burung mitologi yang menjadi lambang negara Indonesia.,1,mythology
+NAGA,Makhluk mitologi berbentuk ular raksasa yang dianggap sakti.,1,mythology
+LEGENDA,Cerita rakyat yang dipercaya mengandung unsur sejarah atau kejadian nyata.,1,mythology
+ETIMOLOGI,Cabang ilmu bahasa yang mempelajari asal-usul kata.,3,language
+FONEM,Satuan bunyi terkecil dalam bahasa yang membedakan makna.,3,language
+SINONIM,Kata yang memiliki makna sama atau mirip dengan kata lain.,1,language
+ANTONIM,Kata yang memiliki makna berlawanan dengan kata lain.,1,language
+IDIOM,Ungkapan bahasa yang maknanya tidak dapat ditafsirkan dari kata pembentuknya.,2,language
+DIALEK,Variasi bahasa yang digunakan oleh kelompok masyarakat tertentu.,2,language
+PROSA,Bentuk karya sastra yang ditulis bebas tanpa terikat rima.,1,literature
+PANTUN,Puisi lama Melayu bersajak a-b-a-b terdiri atas sampiran dan isi.,1,literature
+ALEGORI,Cerita kiasan yang menyampaikan pesan tersembunyi melalui simbol.,3,literature
+SATIRE,Karya yang menyindir keadaan atau perilaku melalui sindiran tajam.,3,literature
+OKSIDASI,Reaksi kimia pelepasan elektron yang sering disertai pengikatan oksigen.,3,chemistry
+REDUKSI,Reaksi kimia penangkapan elektron oleh suatu zat.,3,chemistry
+ELEKTROLIT,Zat yang dapat menghantarkan arus listrik ketika larut dalam air.,3,chemistry
+POLIMER,Senyawa besar yang tersusun dari rantai molekul kecil berulang.,3,chemistry
+MONOMER,Molekul kecil yang menjadi satuan pembentuk polimer.,3,chemistry
+VALENSI,Kemampuan suatu atom untuk mengikat atom lain dalam senyawa.,3,chemistry
+SENYAWA,Zat yang terbentuk dari gabungan dua unsur atau lebih secara kimia.,2,chemistry
+LARUTAN,Campuran homogen antara zat terlarut dan pelarut.,1,chemistry
+PRESIPITAT,Endapan padat yang terbentuk dari reaksi dalam larutan.,3,chemistry
+ELEKTRON,Partikel bermuatan negatif yang mengelilingi inti atom.,2,chemistry
+ANION,Ion yang bermuatan negatif akibat kelebihan elektron.,3,chemistry
+KATION,Ion yang bermuatan positif akibat kekurangan elektron.,3,chemistry
+ALKALI,Golongan unsur logam yang sangat reaktif dan bersifat basa kuat.,3,chemistry
+DESTILASI,Metode pemisahan campuran cairan berdasarkan perbedaan titik didih.,3,chemistry
+ENDOTERM,Reaksi kimia yang menyerap kalor dari lingkungan sekitarnya.,3,chemistry
+EKSOTERM,Reaksi kimia yang melepaskan kalor ke lingkungan sekitarnya.,3,chemistry
+SITOLOGI,Ilmu yang mempelajari struktur dan fungsi sel makhluk hidup.,3,biology
+TAKSONOMI,Ilmu klasifikasi makhluk hidup berdasarkan ciri dan kekerabatannya.,3,biology
+HERBIVORA,Hewan yang sumber makanan utamanya adalah tumbuhan.,1,biology
+KARNIVORA,Hewan yang sumber makanan utamanya adalah daging hewan lain.,1,biology
+OMNIVORA,Hewan yang memakan baik tumbuhan maupun daging.,1,biology
+SPORA,Sel reproduksi tumbuhan tertentu seperti paku dan jamur.,2,biology
+KLOROFIL,Zat hijau pada daun yang berperan menangkap cahaya matahari.,2,biology
+STOMATA,Pori-pori kecil pada daun untuk pertukaran gas.,3,biology
+ENZIM,Protein yang mempercepat reaksi biokimia dalam tubuh makhluk hidup.,2,biology
+PROTOZOA,Hewan bersel satu yang hidup di lingkungan berair.,3,biology
+VERTEBRATA,Kelompok hewan yang memiliki tulang belakang.,2,biology
+ENDEMIK,Spesies yang hanya ditemukan secara alami di satu wilayah tertentu.,3,biology
+PUNAH,Keadaan ketika suatu spesies sudah tidak ada lagi di bumi.,1,biology
+EPIGRAFI,Ilmu yang mempelajari tulisan atau prasasti kuno pada benda keras.,3,archaeology
+NUMISMATIK,Ilmu yang mempelajari mata uang dan medali dari masa lampau.,3,archaeology
+SARKOFAGUS,"Peti jenazah batu dari masa kuno, sering dihias ukiran.",3,archaeology
+MEGALITIK,Berkaitan dengan kebudayaan zaman batu besar.,3,archaeology
+DOLMEN,Meja batu besar peninggalan zaman megalitikum untuk upacara pemujaan.,3,archaeology
+MENHIR,Tugu batu tegak peninggalan zaman megalitikum sebagai sarana pemujaan.,3,archaeology
+SITUS,Tempat ditemukannya peninggalan bersejarah atau purbakala.,1,archaeology
+EKSKAVASI,Penggalian sistematis untuk menemukan benda purbakala.,3,archaeology
+ARTEFAK,Benda buatan manusia pada masa lampau yang memiliki nilai sejarah.,2,archaeology
+STUPA,Bangunan berbentuk lonceng pada candi Buddha sebagai tempat penyimpanan relik.,2,archaeology
+RELIK,Benda peninggalan yang dianggap suci atau bersejarah.,2,archaeology
+ONTOLOGI,Cabang filsafat yang mengkaji hakikat keberadaan dan wujud sesuatu.,3,philosophy
+AKSIOLOGI,"Cabang filsafat yang mengkaji nilai, termasuk etika dan estetika.",3,philosophy
+EMPIRISME,Paham yang menyatakan pengalaman indrawi sebagai sumber utama pengetahuan.,3,philosophy
+NIHILISME,"Paham yang menolak adanya makna, nilai, atau kebenaran objektif.",3,philosophy
+METAFISIKA,Cabang filsafat yang mengkaji hakikat realitas di luar hal yang bersifat fisik.,3,philosophy
+DOGMA,Ajaran atau pandangan yang dipegang teguh tanpa boleh dipertanyakan.,2,philosophy
+LEMANG,Hidangan beras ketan dimasak dalam bambu berlapis daun pisang.,2,culinary
+SAMBAL,Saus pedas khas Indonesia berbahan dasar cabai yang dihaluskan.,1,culinary
+GUDEG,Masakan nangka muda bercita rasa manis khas Yogyakarta.,1,culinary
+PINDANG,Teknik pengawetan ikan dengan cara direbus memakai garam dan bumbu.,2,culinary
+DENDENG,Daging yang diiris tipis lalu dikeringkan atau digoreng kering.,2,culinary
+KERUPUK,Makanan ringan garing berbahan dasar tepung atau ikan yang digoreng.,1,culinary
+TAPAI,Makanan hasil fermentasi singkong atau ketan dengan rasa manis sedikit asam.,2,culinary
+OPOR,"Masakan berkuah santan kuning khas Nusantara, biasa menggunakan ayam.",1,culinary
+SOTO,Masakan berkuah dengan beragam variasi daerah khas Nusantara.,1,culinary
+RUJAK,Hidangan buah atau sayur yang disiram bumbu pedas manis.,1,culinary
+CUKA,Cairan asam hasil fermentasi yang digunakan sebagai penyedap atau pengawet.,1,culinary
+MARINASI,Proses merendam bahan makanan dalam bumbu sebelum dimasak.,2,culinary
+KALDU,Air rebusan daging atau tulang yang digunakan sebagai dasar masakan berkuah.,1,culinary
+LAMBUNG,Bagian badan kapal yang berada di bawah geladak dan tercelup air.,2,maritime
+HALUAN,Bagian depan kapal atau perahu.,2,maritime
+BURITAN,Bagian belakang kapal atau perahu.,2,maritime
+GELADAK,Lantai atau dek utama pada sebuah kapal.,2,maritime
+JANGKAR,Alat berat dari besi untuk menahan kapal agar tidak hanyut.,1,maritime
+LAYAR,Kain lebar pada kapal yang menangkap angin untuk menggerakkan perahu.,1,maritime
+DERMAGA,Tempat bersandar kapal untuk bongkar muat barang atau penumpang.,1,maritime
+GALANGAN,Tempat pembuatan dan perbaikan kapal.,2,maritime
+KOMPAS,Alat navigasi penunjuk arah mata angin.,1,maritime
+PERAIRAN,"Wilayah yang mencakup laut, selat, dan bagian berair lainnya suatu negara.",1,maritime
+ARUS,Gerakan aliran air laut yang bergerak secara teratur.,1,maritime
+PALUNG,Lembah dasar laut yang sangat dalam dan sempit.,2,maritime
+SAMUDRA,Perairan luas yang menghubungkan benua-benua di dunia.,1,maritime
+BAHTERA,Istilah sastra untuk perahu atau kapal besar.,2,maritime
+RIMA,Persamaan bunyi pada akhir baris puisi.,2,literature
+BAIT,Kumpulan beberapa baris dalam puisi yang membentuk satu kesatuan.,1,literature
+GURINDAM,Puisi lama yang terdiri dari dua baris berisi sebab dan akibat.,2,literature
+SYAIR,Puisi lama berisi empat baris bersajak sama yang mengisahkan cerita panjang.,2,literature
+PROTAGONIS,Tokoh utama dalam sebuah cerita yang mendukung jalannya alur.,1,literature
+ANTAGONIS,Tokoh dalam cerita yang menjadi penentang tokoh utama.,1,literature
+KLIMAKS,Puncak ketegangan dalam alur sebuah cerita.,2,literature
+AMANAT,Pesan moral yang ingin disampaikan pengarang melalui karyanya.,1,literature
+HIPERBOLA,Gaya bahasa yang melebih-lebihkan suatu keadaan untuk menegaskan makna.,2,literature
+IRONI,Gaya bahasa yang menyatakan sesuatu berlawanan dengan makna sebenarnya.,2,literature
+NARATOR,Tokoh atau suara yang menceritakan jalannya sebuah kisah.,1,literature
+ANALOGI,Penjelasan dengan membandingkan dua hal yang memiliki kesamaan sifat.,2,language
+HOMONIM,Kata yang ejaan atau lafalnya sama tetapi maknanya berbeda.,2,language
+POLISEMI,Satu kata yang memiliki lebih dari satu makna terkait.,3,language
+MORFOLOGI,Cabang ilmu bahasa yang mempelajari pembentukan kata.,3,language
+SINTAKSIS,Cabang ilmu bahasa yang mempelajari susunan kalimat.,3,language
+SEMANTIK,Cabang ilmu bahasa yang mempelajari makna kata dan kalimat.,3,language
+PRAGMATIK,Cabang ilmu bahasa yang mempelajari makna ujaran dalam konteks penggunaannya.,3,language
+AFIKS,Imbuhan yang ditambahkan pada kata dasar untuk membentuk kata baru.,3,language
+INTONASI,Naik turunnya nada suara ketika mengucapkan kalimat.,2,language
+GLOSARIUM,Daftar kata beserta penjelasan maknanya dalam suatu bidang tertentu.,2,language
+LOGARITMA,Operasi matematika kebalikan dari perpangkatan.,3,science
+VARIABEL,Simbol dalam matematika yang nilainya dapat berubah.,2,science
+HIPOTESIS,Dugaan sementara yang perlu diuji kebenarannya melalui penelitian.,2,science
+EKSPERIMEN,Percobaan terencana untuk menguji suatu teori atau dugaan.,1,science
+KOROSI,Proses kerusakan logam akibat reaksi dengan lingkungan sekitarnya.,2,chemistry
+VISKOSITAS,Ukuran kekentalan suatu zat cair.,3,physics
+KONDUKTOR,Bahan yang dapat menghantarkan arus listrik dengan baik.,2,physics
+ISOLATOR,Bahan yang tidak dapat menghantarkan arus listrik.,2,physics
+FREKUENSI,Jumlah getaran gelombang yang terjadi dalam satu satuan waktu.,2,physics
+AMPLITUDO,Simpangan terjauh suatu gelombang dari titik keseimbangannya.,3,physics
+REFRAKSI,Pembelokan arah rambat cahaya saat melewati medium berbeda.,3,physics
+PEMANTULAN,Peristiwa berbaliknya arah rambat cahaya setelah mengenai suatu permukaan.,2,physics
+INERSIA,Sifat benda untuk mempertahankan keadaan diam atau geraknya.,3,physics
+RADIASI,Pancaran energi dalam bentuk gelombang atau partikel dari suatu sumber.,2,physics
+SILIKON,Unsur kimia yang menjadi bahan utama komponen semikonduktor.,3,technology
+TELEMETRI,Teknik pengiriman data pengukuran dari jarak jauh secara otomatis.,3,technology
+SENSOR,Alat yang mendeteksi perubahan besaran fisik di sekitarnya.,1,technology
+ANTARMUKA,Bagian sistem yang menjadi penghubung interaksi antara pengguna dan mesin.,2,technology
+KODIFIKASI,Proses penyusunan aturan atau data ke dalam sistem yang teratur.,3,technology
+RETORIKA,Seni berbicara atau menulis secara efektif untuk memengaruhi pendengar.,3,language
+ORASI,Pidato yang disampaikan secara resmi di depan umum.,2,general
+MEDIASI,Proses penyelesaian sengketa dengan bantuan pihak penengah netral.,2,law
+AKUISISI,Pengambilalihan kepemilikan suatu perusahaan oleh pihak lain.,3,economics
+MERGER,Penggabungan dua perusahaan atau lebih menjadi satu entitas.,3,economics
+LIKUIDITAS,Kemudahan suatu aset untuk dicairkan menjadi uang tunai.,3,economics
+NERACA,"Laporan keuangan yang menunjukkan aset, kewajiban, dan modal suatu usaha.",2,economics
+KOMODITAS,Barang dagangan yang dapat diperjualbelikan di pasar.,2,economics
+URBANISASI,Perpindahan penduduk dari desa ke kota.,2,geography
+RURALISASI,Perpindahan penduduk dari kota kembali ke desa.,3,geography
+DEMOGRAFI,Ilmu yang mempelajari kependudukan suatu wilayah.,2,geography
+TOPOGRAFI,Gambaran permukaan bumi beserta bentuk dan keadaannya.,2,geography
+KARTOGRAFI,Ilmu dan teknik pembuatan peta.,3,geography
+BIOMA,Kawasan luas dengan ekosistem khas berdasarkan iklim dan vegetasinya.,3,geography
+TUNDRA,Bioma dingin tanpa pohon dengan tanah yang membeku sepanjang tahun.,3,geography
+SABANA,Padang rumput luas dengan sedikit pohon di daerah tropis.,2,geography
+STEPA,Padang rumput luas tanpa pohon di daerah beriklim kering.,3,geography
+GURUN,Wilayah kering dengan curah hujan sangat rendah.,1,geography
+OASIS,Wilayah subur berair di tengah gurun yang kering.,1,geography
+GLASIER,Massa es besar yang bergerak perlahan di permukaan daratan.,3,geography
+FJORD,Teluk sempit dan dalam yang terbentuk akibat ukiran gletser.,3,geography
+ATOL,Pulau karang berbentuk cincin yang mengelilingi laguna.,3,geography
+ISTMUS,Jalur daratan sempit yang menghubungkan dua wilayah daratan lebih besar.,3,geography
+MERIDIAN,Garis bujur khayal yang menghubungkan kutub utara dan selatan bumi.,3,geography
+BUJUR,Garis khayal pada peta yang menunjukkan posisi timur-barat suatu tempat.,2,geography
+ASIMILASI,Proses peleburan dua kebudayaan menjadi satu kebudayaan baru.,3,culture
+TRADISI,Kebiasaan turun-temurun yang masih dijalankan dalam masyarakat.,1,culture
+RITUAL,Serangkaian tindakan yang dilakukan menurut tata cara adat atau agama.,1,culture
+UPACARA,Rangkaian kegiatan resmi dalam rangka memperingati atau merayakan sesuatu.,1,culture
+ADAT,Aturan kebiasaan yang berlaku turun-temurun dalam suatu masyarakat.,1,culture
+MUSYAWARAH,Proses berunding untuk mencapai mufakat bersama.,1,culture
+PERANTAUAN,Keadaan hidup atau menetap di daerah yang bukan kampung halaman.,2,culture
+PETITIH,Ungkapan berisi nasihat atau ajaran dalam adat Minangkabau.,3,culture
+SASI,Aturan adat di Maluku yang melarang sementara pengambilan hasil alam tertentu.,3,culture
+SESAJEN,Persembahan berupa makanan atau bunga dalam ritual adat tertentu.,2,culture
+TOTEM,Lambang berupa hewan atau benda yang dianggap suci oleh suatu kelompok.,3,mythology
+ANIMISME,Kepercayaan bahwa benda-benda memiliki roh atau jiwa.,2,mythology
+DINAMISME,Kepercayaan bahwa benda tertentu memiliki kekuatan gaib.,2,mythology
+PRASANGKA,Anggapan atau penilaian awal terhadap sesuatu sebelum mengetahui kebenarannya.,2,psychology
+RESILIENSI,Kemampuan seseorang untuk bangkit kembali setelah menghadapi kesulitan.,3,psychology
+INSOMNIA,Gangguan yang menyebabkan seseorang sulit tidur.,1,medicine
+ANEMIA,Kondisi kekurangan sel darah merah atau hemoglobin dalam tubuh.,1,medicine
+HIPERTENSI,Kondisi tekanan darah yang berada di atas batas normal.,2,medicine
+DIABETES,Penyakit akibat tingginya kadar gula dalam darah.,1,medicine
+ALERGI,Reaksi berlebihan sistem kekebalan tubuh terhadap zat tertentu.,1,medicine
+EPIDEMI,Penyebaran suatu penyakit secara cepat di wilayah tertentu dalam waktu singkat.,2,medicine
+PANDEMI,Wabah penyakit yang menyebar luas hingga ke berbagai negara atau benua.,1,medicine
+KARANTINA,Pemisahan sementara seseorang untuk mencegah penyebaran penyakit menular.,1,medicine
+PROGNOSIS,Perkiraan medis mengenai perkembangan suatu penyakit di masa depan.,3,medicine
+TERAPI,Proses pengobatan atau penyembuhan suatu gangguan kesehatan.,1,medicine
+AUTOIMUN,Kondisi sistem kekebalan tubuh menyerang sel tubuhnya sendiri.,3,medicine
+BIOPSI,Pengambilan sampel jaringan tubuh untuk pemeriksaan laboratorium.,3,medicine
+ANABOLISME,Proses metabolisme yang membentuk molekul kompleks dari molekul sederhana.,3,biology
+GENOTIPE,Susunan genetik suatu individu yang menentukan sifat yang mungkin muncul.,3,biology
+FENOTIPE,Sifat tampak pada individu akibat interaksi genotipe dengan lingkungan.,3,biology
+DOMINAN,Sifat genetik yang muncul lebih kuat dibanding pasangannya.,2,biology
+RESESIF,Sifat genetik yang tertutupi oleh sifat lain yang lebih kuat.,3,biology
+HIBRIDA,Hasil persilangan dua individu dengan sifat genetik berbeda.,2,biology
+PLASENTA,Organ penghubung janin dengan rahim ibu yang menyalurkan nutrisi.,2,biology
+EMBRIO,Tahap awal perkembangan individu baru setelah pembuahan.,2,biology
+LARVA,Tahap muda serangga sebelum berubah menjadi bentuk dewasa.,1,biology
+PUPA,Tahap kepompong dalam siklus hidup serangga tertentu.,2,biology
+NOKTURNAL,Sifat hewan yang aktif mencari makan pada malam hari.,2,biology
+DIURNAL,Sifat hewan yang aktif beraktivitas pada siang hari.,3,biology
+KAMUFLASE,Kemampuan hewan menyamarkan diri agar menyatu dengan lingkungan.,2,biology
+MIMIKRI,Kemampuan suatu organisme meniru penampilan organisme lain demi perlindungan.,3,biology
+PREDASI,Hubungan antarorganisme ketika satu memangsa yang lain.,3,biology
+MUTUALISME,Hubungan antarorganisme yang saling menguntungkan kedua belah pihak.,2,biology
+SUKSESI,Proses perubahan bertahap komunitas organisme dalam suatu ekosistem.,3,biology
+DEKOMPOSER,Organisme pengurai sisa makhluk hidup menjadi zat yang lebih sederhana.,2,biology
+FOSFOR,Unsur kimia nonlogam yang penting bagi pertumbuhan tulang dan tanaman.,3,chemistry
+NITROGEN,Unsur gas yang menjadi komponen terbesar penyusun atmosfer bumi.,2,chemistry
+HIDROGEN,Unsur kimia paling ringan dan paling melimpah di alam semesta.,2,chemistry
+HELIUM,Unsur gas ringan yang digunakan untuk mengisi balon udara.,1,chemistry
+ARGON,Unsur gas mulia yang bersifat sangat stabil dan tidak reaktif.,3,chemistry
+MERKURI,Unsur logam cair pada suhu ruang yang sering disebut air raksa.,2,chemistry
+TEMBAGA,Logam berwarna kemerahan yang banyak digunakan sebagai penghantar listrik.,1,chemistry
+PERUNGGU,Paduan logam tembaga dan timah yang digunakan sejak zaman kuno.,2,chemistry
+KUNINGAN,Paduan logam tembaga dan seng berwarna kekuningan.,2,chemistry
+ALUMINIUM,Logam ringan berwarna putih keperakan yang tahan karat.,1,chemistry
+GRAFIT,Bentuk karbon lunak berwarna hitam yang digunakan sebagai isi pensil.,2,chemistry
+INTAN,"Bentuk karbon yang sangat keras dan berkilau, digunakan sebagai perhiasan.",1,chemistry
+AMONIA,Senyawa gas berbau tajam yang digunakan dalam pembuatan pupuk.,3,chemistry
+METANA,Gas rumah kaca yang menjadi komponen utama gas alam.,3,chemistry
+ETANOL,Senyawa alkohol yang digunakan sebagai bahan bakar dan pelarut.,3,chemistry
+GLUKOSA,Jenis gula sederhana yang menjadi sumber energi utama bagi sel tubuh.,2,chemistry
+SUKROSA,"Jenis gula yang umum digunakan sebagai pemanis, dikenal sebagai gula pasir.",3,chemistry
+SELULOSA,Senyawa karbohidrat kompleks penyusun dinding sel tumbuhan.,3,chemistry
+LIPID,Golongan senyawa organik yang meliputi lemak dan minyak.,3,chemistry
+PROTEIN,Molekul besar tersusun dari asam amino yang penting bagi tubuh.,1,chemistry
+TITRASI,Metode penentuan kadar suatu zat melalui reaksi dengan larutan standar.,3,chemistry
+CEKUNGAN,Permukaan tanah yang lebih rendah dari daerah sekitarnya.,2,geography
+DATARAN,Permukaan tanah yang luas dan relatif rata.,1,geography
+TANJUNG,Daratan yang menjorok ke laut pada bagian pesisir.,2,geography
+TELUK,Bagian laut yang menjorok masuk ke daratan.,1,geography
+SELAT,Perairan sempit yang menghubungkan dua laut atau memisahkan dua pulau.,1,geography
+ESTUARI,Muara sungai yang bercampur dengan air laut.,3,geography
+MANGROVE,Hutan yang tumbuh di wilayah pesisir berair payau.,1,geography
+RAWA,Lahan basah yang tergenang air secara permanen atau musiman.,1,geography
+GAMBUT,Tanah yang terbentuk dari timbunan bahan organik yang membusuk sebagian.,3,geography
+PERMAFROST,Lapisan tanah yang membeku secara permanen di wilayah kutub.,3,geography
+KALDERA,Cekungan besar yang terbentuk akibat runtuhnya puncak gunung berapi.,3,geology
+KAWAH,Lubang besar di puncak gunung berapi tempat keluarnya material vulkanik.,1,geology
+SOLFATARA,Lubang di kawasan vulkanik yang mengeluarkan gas belerang.,3,geology
+GEISER,Mata air panas yang menyemburkan air secara berkala akibat tekanan bawah tanah.,3,geology
+KAPUR,Batuan sedimen berwarna putih yang terbentuk dari endapan organisme laut.,2,geology
+GRANIT,Batuan beku keras yang banyak digunakan sebagai bahan bangunan.,2,geology
+OBSIDIAN,Batuan vulkanik berkilau hitam yang terbentuk dari lava yang mendingin cepat.,3,geology
+STALAKTIT,Formasi batuan runcing yang menggantung di langit-langit gua.,3,geology
+STALAGMIT,Formasi batuan runcing yang tumbuh dari dasar gua ke atas.,3,geology
+KARST,Bentang alam berbatu kapur dengan banyak gua dan sungai bawah tanah.,3,geology
+SESAR,Retakan pada kerak bumi akibat pergeseran lempeng.,3,geology
+EPISENTRUM,Titik di permukaan bumi yang berada tepat di atas pusat gempa.,3,geology
+TSUNAMI,Gelombang laut besar akibat gangguan dasar laut seperti gempa.,1,geology
+ABRASI,Pengikisan daratan pantai akibat hantaman gelombang laut.,2,geology
+SAMPEL,Bagian kecil yang diambil untuk mewakili keseluruhan objek penelitian.,2,science
+POPULASI,Keseluruhan individu atau objek yang menjadi sasaran penelitian.,2,science
+RESPONDEN,Orang yang memberi jawaban dalam suatu survei atau penelitian.,3,science
+KORELASI,Hubungan timbal balik antara dua variabel atau lebih.,3,science
+DEDUKSI,Penalaran dari hal umum menuju kesimpulan khusus.,3,science
+INDUKSI,Penalaran dari hal-hal khusus untuk menarik kesimpulan umum.,3,science
+METODOLOGI,Ilmu tentang cara dan langkah sistematis dalam melakukan penelitian.,3,science
+PARADIGMA,Kerangka berpikir dasar yang dipakai dalam suatu bidang ilmu.,3,science
+ANOMALI,Penyimpangan dari keadaan yang biasa atau yang diperkirakan.,3,science
+KALIBRASI,Penyesuaian alat ukur agar sesuai dengan standar yang berlaku.,3,science
+OBSERVASI,Pengamatan cermat terhadap suatu gejala untuk memperoleh data.,2,science
+EMPIRIS,"Berdasarkan pengalaman dan pengamatan nyata, bukan sekadar teori.",3,science
+KOLASE,Karya seni dari tempelan berbagai bahan pada satu bidang.,3,arts
+MURAL,Lukisan besar pada dinding atau permukaan bangunan.,2,arts
+POTRET,Gambar atau foto yang menampilkan wajah seseorang.,2,arts
+SKETSA,Gambar rancangan kasar sebelum karya sesungguhnya dibuat.,2,arts
+KERAMIK,Barang kerajinan dari tanah liat yang dibakar.,2,arts
+PAHAT,Alat bermata tajam untuk memotong atau mengukir kayu dan batu.,2,arts
+RELIEF,Hiasan timbul pada permukaan dinding atau candi.,3,arts
+SUREALISME,Aliran seni yang menampilkan dunia mimpi dan alam bawah sadar.,3,arts
+KUBISME,Aliran seni rupa yang menggambarkan objek dalam bentuk geometris.,3,arts
+KOMPOSISI,Susunan unsur-unsur dalam sebuah karya seni.,2,arts
+PALET,Papan tempat pelukis mencampur cat.,2,arts
+KANVAS,Kain tebal tempat pelukis menorehkan cat.,2,arts
+TENUN,Kain hasil menyilangkan benang lungsin dan pakan.,2,culture
+SONGKET,Kain tenun bersulam benang emas atau perak khas Melayu.,3,culture
+ULOS,Kain tenun tradisional suku Batak.,2,culture
+KEBAYA,Pakaian tradisional perempuan berupa atasan berlengan panjang.,2,culture
+BLANGKON,Tutup kepala pria dari kain batik dalam busana adat Jawa.,3,culture
+KERIS,Senjata tikam bermata berkelok-kelok khas Nusantara.,2,culture
+REOG,Kesenian Ponorogo dengan topeng singa berhias bulu merak.,3,culture
+BHINEKA,"Beraneka ragam namun tetap satu, sebagaimana semboyan negara.",2,culture
+ANGKLUNG,Alat musik bambu yang dibunyikan dengan cara digoyangkan.,2,music
+SASANDO,Alat musik petik dari Pulau Rote dengan resonator daun lontar.,3,music
+TIFA,Alat musik pukul seperti gendang dari Maluku dan Papua.,3,music
+KOLINTANG,Alat musik pukul Minahasa berupa deretan bilah kayu.,3,music
+SULING,Alat musik tiup dari bambu.,1,music
+REBANA,Alat musik pukul berbingkai bundar yang mengiringi shalawat.,2,music
+KENDANG,Alat musik berselaput yang ditabuh untuk mengatur irama gamelan.,2,music
+SARON,Alat gamelan berbilah logam yang dipukul dengan palu kayu.,3,music
+REBAB,Alat musik gesek berdawai dua dalam gamelan.,3,music
+GAMBANG,Alat gamelan berbilah kayu atau bambu yang dipukul dengan dua tongkat.,3,music
+BONANG,Alat gamelan berupa gong kecil berderet pada bingkai.,3,music
+KECAPI,Alat musik petik khas Sunda.,2,music
+MELODI,Rangkaian nada yang membentuk sebuah lagu.,2,music
+RITME,Pola ketukan yang berulang dalam musik.,2,music
+KOMPONIS,Orang yang menciptakan karya musik.,2,music
+SIMFONI,Karya musik besar untuk orkestra yang terdiri atas beberapa bagian.,3,music
+OPERA,Drama panggung yang dinyanyikan dengan iringan orkestra.,2,music
+KERONCONG,"Musik beriringan ukulele, biola, dan selo yang dipengaruhi tradisi Portugis.",3,music
+DANGDUT,Musik populer Indonesia dengan irama gendang yang khas.,1,music
+AKORDEON,Alat musik tiup berkipas yang dimainkan dengan tombol dan tuts.,3,music
+HARPA,Alat musik petik bersenar banyak dalam bingkai segitiga.,2,music
+TROMPET,Alat musik tiup logam bersuara nyaring.,2,music
+BIOLA,Alat musik gesek berdawai empat.,2,music
+SAKSOFON,Alat musik tiup logam yang dibunyikan dengan lidah getar tunggal.,3,music
+ARSITEK,Perancang bangunan.,2,architecture
+DENAH,Gambar rancangan ruangan yang dilihat dari atas.,2,architecture
+FASAD,Bagian muka sebuah bangunan.,3,architecture
+KOLOM,Tiang penyangga beban dalam bangunan.,2,architecture
+ATAP,Bagian bangunan yang menaungi dari hujan dan panas.,1,architecture
+PENDOPO,Bangunan terbuka beratap di depan rumah tradisional Jawa.,3,architecture
+JOGLO,Rumah adat Jawa beratap tumpang dengan empat tiang utama.,3,architecture
+GAPURA,Gerbang pintu masuk bergaya tradisional.,3,architecture
+LUMBUNG,Bangunan tempat menyimpan padi.,2,architecture
+MENARA,Bangunan tinggi dan ramping.,2,architecture
+BENTENG,Bangunan pertahanan bertembok tebal.,2,architecture
+ORNAMEN,Hiasan yang menghias bangunan atau benda.,2,architecture
+KONSTRUKSI,Susunan dan cara membuat suatu bangunan.,2,architecture
+LORONG,Jalan sempit memanjang di antara bangunan.,2,architecture
+PARLEMEN,Lembaga perwakilan rakyat pembuat undang-undang.,2,politics
+KOALISI,Gabungan beberapa partai untuk membentuk pemerintahan atau mendukung calon.,3,politics
+OPOSISI,Pihak yang menentang kebijakan pemerintah.,2,politics
+MONARKI,Sistem pemerintahan yang dipimpin oleh seorang raja.,2,politics
+TEOKRASI,Pemerintahan yang berlandaskan hukum agama atau dipimpin tokoh agama.,3,politics
+ANARKI,Keadaan tanpa pemerintahan yang tertib.,3,politics
+KAMPANYE,Kegiatan meyakinkan pemilih menjelang pemilihan umum.,2,politics
+LEGISLATIF,Cabang kekuasaan yang membuat undang-undang.,3,politics
+EKSEKUTIF,Cabang kekuasaan yang menjalankan undang-undang.,3,politics
+YUDIKATIF,Cabang kekuasaan yang mengadili dan menegakkan hukum.,3,politics
+MANDAT,Kuasa yang diberikan rakyat kepada wakil atau pemimpin.,3,politics
+KOMUNISME,Paham yang menghendaki kepemilikan bersama atas alat produksi.,3,politics
+FEDERASI,Gabungan negara bagian yang diperintah bersama oleh pemerintah pusat.,3,politics
+ULTIMATUM,Peringatan terakhir yang disertai ancaman.,3,politics
+EMBARGO,Larangan perdagangan dengan negara tertentu sebagai tekanan politik.,3,politics
+DIPLOMAT,Pejabat yang mewakili negaranya di luar negeri.,2,politics
+KONSULAT,Kantor perwakilan yang mengurus warga dan perdagangan negaranya di luar negeri.,3,politics
+ASPIRASI,Harapan dan tujuan yang diinginkan rakyat.,2,politics
+GUGATAN,Tuntutan hak yang diajukan ke pengadilan perdata.,3,law
+DAKWAAN,Rumusan tuduhan jaksa terhadap terdakwa.,3,law
+JAKSA,Penuntut umum dalam perkara pidana.,2,law
+SAKSI,Orang yang memberi keterangan tentang suatu perkara.,2,law
+BANDING,Permohonan pemeriksaan ulang perkara ke pengadilan tingkat lebih tinggi.,3,law
+KASASI,Pemeriksaan ulang putusan pengadilan oleh Mahkamah Agung.,3,law
+GRASI,Pengampunan dari presiden berupa pengurangan atau penghapusan hukuman.,3,law
+AMNESTI,Pengampunan umum atas tindak pidana tertentu.,3,law
+ALIBI,Pembelaan bahwa terdakwa berada di tempat lain saat kejadian.,3,law
+EKSEPSI,Keberatan terdakwa atas dakwaan sebelum pokok perkara diperiksa.,3,law
+PLEIDOI,Pembelaan yang dibacakan terdakwa atau penasihat hukumnya.,3,law
+RESIDIVIS,Orang yang mengulangi tindak pidana setelah pernah dihukum.,3,law
+SOMASI,Teguran tertulis kepada pihak yang lalai memenuhi kewajiban.,3,law
+WARIS,Harta peninggalan yang berpindah kepada ahli yang berhak.,2,law
+PERDATA,Hukum yang mengatur hubungan antarperseorangan.,3,law
+PIDANA,Hukum yang mengatur kejahatan beserta hukumannya.,2,law
+KONTRAK,Perjanjian tertulis antara dua pihak atau lebih.,2,law
+SANKSI,Tindakan pemaksa agar suatu aturan dipatuhi.,2,law
+EMOSI,Luapan perasaan yang berkembang dan surut dalam waktu singkat.,2,psychology
+FOBIA,Ketakutan berlebihan terhadap benda atau keadaan tertentu.,2,psychology
+HIPNOSIS,Keadaan menyerupai tidur yang dibangkitkan melalui sugesti.,3,psychology
+EGO,Bagian jiwa yang menengahi dorongan naluri dan kenyataan.,3,psychology
+KATARSIS,Pelepasan ketegangan batin melalui pengungkapan emosi.,3,psychology
+DELUSI,Keyakinan keliru yang tetap dipegang meski bertentangan dengan kenyataan.,3,psychology
+HALUSINASI,Pengalaman indra tanpa adanya rangsangan nyata.,3,psychology
+EKSTROVERT,Orang yang berorientasi ke dunia luar dan mudah bergaul.,3,psychology
+ADAPTASI,Penyesuaian diri terhadap lingkungan.,2,psychology
+STRES,Tekanan batin akibat tuntutan yang terasa berat.,2,psychology
+REFLEKS,Reaksi otomatis tubuh tanpa melalui kesadaran.,2,psychology
+DEWA,Makhluk ilahi dalam kepercayaan banyak tuhan.,1,mythology
+RAKSASA,Makhluk bertubuh sangat besar dan menyeramkan dalam cerita rakyat.,1,mythology
+BIDADARI,Perempuan surgawi yang cantik jelita dalam dongeng.,2,mythology
+BARONG,Makhluk pelindung berwujud singa dalam kesenian Bali.,3,mythology
+RANGDA,Tokoh penyihir pemimpin para leak dalam mitos Bali.,3,mythology
+KUNTILANAK,Hantu perempuan dalam cerita rakyat yang dipercaya meninggal saat melahirkan.,2,mythology
+GENDERUWO,Makhluk halus berbulu lebat yang dipercaya menghuni pohon besar.,2,mythology
+KRESNA,Tokoh titisan Wisnu dalam wiracarita Mahabharata.,3,mythology
+ARJUNA,Ksatria Pandawa yang ulung memanah.,2,mythology
+BIMA,Pandawa kedua yang bertubuh kekar dan perkasa.,2,mythology
+SRIKANDI,Tokoh pemanah perempuan dalam kisah pewayangan.,3,mythology
+HANOMAN,Kera putih sekutu Rama dalam Ramayana.,3,mythology
+RAHWANA,Raja raksasa penculik Sinta dalam Ramayana.,3,mythology
+WISNU,Dewa pemelihara dalam tiga serangkai dewa Hindu.,3,mythology
+SIWA,Dewa pelebur dalam tiga serangkai dewa Hindu.,3,mythology
+BRAHMA,Dewa pencipta dalam tiga serangkai dewa Hindu.,3,mythology
+NIRWANA,Keadaan bebas dari penderitaan dalam ajaran Buddha.,3,mythology
+RAMAYANA,Wiracarita India tentang Rama dan Sinta.,2,mythology
+SRIWIJAYA,Kerajaan maritim besar di Sumatra Selatan dengan pusat di Palembang.,2,history
+MAJAPAHIT,Kerajaan besar di Jawa Timur pada masa Hayam Wuruk.,2,history
+DINASTI,Rangkaian penguasa dari satu keturunan yang berkuasa turun-temurun.,2,history
+RENAISANS,Masa kebangkitan seni dan ilmu pengetahuan di Eropa.,3,history
+KOMPENI,Sebutan masyarakat masa lampau untuk kongsi dagang Belanda.,3,history
+ROMUSHA,Pekerja paksa pada masa pendudukan Jepang.,3,history
+GERILYA,Perang dengan serangan mendadak oleh pasukan kecil.,2,history
+KRATON,Istana tempat tinggal raja.,2,history
+SULTAN,Penguasa kerajaan Islam.,1,history
+FIRAUN,Gelar raja Mesir kuno.,2,history
+KOLOSEUM,Amfiteater besar di Roma tempat pertarungan gladiator.,3,history
+LEGION,Satuan pasukan besar dalam tentara Romawi.,3,history
+GLADIATOR,Petarung bersenjata yang bertarung di arena Romawi.,2,history
+KOLONI,Daerah jajahan.,2,history
+ARCA,Patung dewa atau tokoh yang dipuja.,2,archaeology
+TRAKTOR,Mesin pembajak sawah.,2,agriculture
+BENIH,Biji tumbuhan yang disiapkan untuk ditanam.,1,agriculture
+BAJAK,Alat pembalik tanah sebelum ditanami.,2,agriculture
+LADANG,Tanah tempat bercocok tanam tanpa pengairan tetap.,2,agriculture
+HIDROPONIK,Budi daya tanaman tanpa tanah dengan larutan nutrisi.,3,agriculture
+PESTISIDA,Zat pembasmi hama tanaman.,2,agriculture
+HERBISIDA,Zat pembasmi tumbuhan pengganggu.,3,agriculture
+GULMA,Tumbuhan pengganggu tanaman budi daya.,3,agriculture
+KOMPOS,Pupuk dari pelapukan sisa tumbuhan atau hewan.,2,agriculture
+PALAWIJA,"Tanaman pangan selain padi, seperti jagung dan kedelai.",3,agriculture
+RENDEMEN,Perbandingan hasil olahan dengan bahan mentahnya.,3,agriculture
+VARIETAS,Ragam tanaman dalam satu jenis yang memiliki ciri khas.,3,agriculture
+SEMAI,Bibit muda yang baru tumbuh dari biji.,2,agriculture
+CANGKUL,Alat pertanian untuk menggali tanah.,1,agriculture
+ARIT,Alat pemotong rumput atau padi berbentuk melengkung.,2,agriculture
+PROSESOR,Bagian komputer yang mengolah instruksi.,2,technology
+PELADEN,Komputer yang melayani permintaan komputer lain dalam jaringan.,3,technology
+PIKSEL,Titik terkecil penyusun gambar digital.,2,technology
+RESOLUSI,Tingkat ketajaman gambar pada layar.,2,technology
+PROTOKOL,Aturan komunikasi data antarperangkat.,3,technology
+ROBOTIKA,Ilmu dan teknologi tentang perancangan robot.,3,technology
+PERETAS,Orang yang menyusup ke sistem komputer.,3,technology
+KOMPILER,Program penerjemah bahasa pemrograman ke bahasa mesin.,3,technology
+BINER,Sistem bilangan yang hanya memakai angka nol dan satu.,3,technology
+TRANSISTOR,Komponen elektronik penguat atau pengalih arus.,3,technology
+KAPASITOR,Komponen elektronik penyimpan muatan listrik.,3,physics
+DIODA,Komponen elektronik yang mengalirkan arus hanya satu arah.,3,physics
+RESISTOR,Komponen elektronik penghambat arus listrik.,3,physics
+HOLOGRAM,Gambar tiga dimensi hasil pencahayaan laser.,3,technology
+LASER,Berkas cahaya sangat terpusat dengan satu panjang gelombang.,2,physics
+KOMET,Benda langit berekor yang mengorbit Matahari.,2,astronomy
+ASTEROID,Benda batuan kecil yang mengorbit Matahari.,2,astronomy
+SUPERNOVA,Ledakan dahsyat bintang di akhir hidupnya.,3,astronomy
+KUASAR,Inti galaksi aktif yang sangat terang.,3,astronomy
+PULSAR,Bintang neutron berputar yang memancarkan gelombang secara berkala.,3,astronomy
+ZENIT,Titik di langit tepat di atas kepala pengamat.,3,astronomy
+RASI,Kelompok bintang yang tampak membentuk pola tertentu.,2,astronomy
+KORONA,Lapisan terluar atmosfer Matahari.,3,astronomy
+FOTOSFER,Lapisan permukaan Matahari yang tampak bercahaya.,3,astronomy
+AFELION,Titik terjauh lintasan planet dari Matahari.,3,astronomy
+PERIHELION,Titik terdekat lintasan planet ke Matahari.,3,astronomy
+PARALAKS,Pergeseran posisi tampak benda akibat perubahan titik pandang.,3,astronomy
+TELESKOP,Alat pengamat benda langit yang jauh.,2,astronomy
+EKLIPTIKA,Lintasan semu Matahari di bola langit.,3,astronomy
+SOLSTIS,Saat Matahari berada paling jauh dari ekuator langit.,3,astronomy
+KOSMOLOGI,Ilmu tentang asal dan struktur alam semesta.,3,astronomy
+ANTARIKSA,Ruang di luar atmosfer Bumi.,2,astronomy
+KOSMOS,Alam semesta sebagai sistem yang teratur.,3,astronomy
+LUNAR,Berkaitan dengan Bulan.,3,astronomy
+MERKURIUS,Planet terdekat dengan Matahari.,2,astronomy
+NEPTUNUS,Planet terjauh dari Matahari di tata surya.,2,astronomy
+URANUS,Planet gas raksasa dengan sumbu putar sangat miring.,3,astronomy
+SATURNUS,Planet bercincin yang paling menonjol.,2,astronomy
+JUPITER,Planet terbesar di tata surya.,2,astronomy
+VENUS,Planet kedua dari Matahari yang berselimut awan tebal.,2,astronomy
+NOVEL,Karangan prosa panjang tentang kehidupan para tokohnya.,2,literature
+CERPEN,Karangan prosa pendek yang selesai dibaca dalam sekali duduk.,2,literature
+PUISI,Karya sastra berbahasa padat dan berirama.,1,literature
+PROLOG,Pembukaan atau pengantar sebuah cerita.,2,literature
+EPILOG,Bagian penutup sebuah karya.,2,literature
+EPOS,Syair panjang yang mengisahkan kepahlawanan.,3,literature
+FABEL,Cerita dengan tokoh binatang yang berperilaku seperti manusia.,2,literature
+DONGENG,Cerita khayal yang tidak benar-benar terjadi.,1,literature
+SINEKDOKE,Majas yang menyebut sebagian untuk menyatakan keseluruhan.,3,literature
+METONIMIA,Majas yang memakai ciri atau nama atribut untuk menyebut sesuatu.,3,literature
+SARKASME,Sindiran yang sangat kasar dan menyakitkan.,3,literature
+EUFEMISME,Ungkapan halus pengganti yang dianggap kasar.,3,literature
+PARADOKS,Pernyataan yang tampak bertentangan namun mengandung kebenaran.,3,literature
+RESENSI,Ulasan atau pertimbangan tentang sebuah buku.,2,literature
+ESAI,Karangan prosa tentang suatu masalah dari sudut pandang penulisnya.,2,literature
+BIOGRAFI,Riwayat hidup seseorang yang ditulis oleh orang lain.,2,literature
+ANTOLOGI,Kumpulan karya pilihan dari satu atau beberapa pengarang.,3,literature
+ALUR,Rangkaian peristiwa yang membentuk sebuah cerita.,2,literature
+LATAR,"Keterangan waktu, tempat, dan suasana dalam cerita.",2,literature
+TEMA,Pokok pikiran yang mendasari sebuah cerita.,2,literature
+DIALOG,Percakapan antartokoh dalam karya sastra.,2,literature
+MONOLOG,Percakapan seorang tokoh dengan dirinya sendiri.,2,literature
+BALADA,Puisi atau nyanyian yang menceritakan sebuah kisah.,3,literature
+ELEGI,Syair atau nyanyian ratapan yang mengungkapkan duka.,3,literature
+SONETA,Puisi yang terdiri atas empat belas baris.,3,literature
+SAJAK,Persamaan bunyi pada akhir larik puisi.,2,literature
+MANTRA,Susunan kata yang dianggap bertuah dan berkekuatan gaib.,3,literature
+TEMBANG,Puisi yang dapat dilagukan.,3,literature
+KIDUNG,Nyanyian pujian atau nyanyian rohani.,3,literature
+SELOKA,"Puisi lama berisi nasihat atau sindiran, kadang berupa pantun berkait.",3,literature
+TALIBUN,Pantun yang jumlah barisnya lebih dari empat.,3,literature
+KARMINA,Pantun kilat yang hanya terdiri atas dua baris.,3,literature
+AKRONIM,Singkatan yang dapat dilafalkan sebagai kata.,3,language
+PREFIKS,Imbuhan yang dilekatkan di awal kata.,3,language
+SUFIKS,Imbuhan yang dilekatkan di akhir kata.,3,language
+INFIKS,Imbuhan yang disisipkan di tengah kata.,3,language
+KONFIKS,Imbuhan gabungan di awal dan akhir kata yang berfungsi sebagai satu kesatuan.,3,language
+FONOLOGI,Cabang linguistik tentang bunyi bahasa.,3,language
+LEKSIKON,Kekayaan kata dalam suatu bahasa atau daftar katanya.,3,language
+KOSAKATA,Perbendaharaan kata dalam suatu bahasa.,2,language
+PREDIKAT,Bagian kalimat yang menyatakan perbuatan atau keadaan pelaku.,2,language
+SUBJEK,Bagian kalimat yang menjadi pokok pembicaraan.,2,language
+OBJEK,Bagian kalimat yang dikenai perbuatan.,2,language
+KONJUNGSI,"Kata penghubung antarkata, frasa, atau kalimat.",3,language
+PREPOSISI,Kata depan.,3,language
+ADVERBIA,Kata yang memberi keterangan pada kata kerja atau kata sifat.,3,language
+PRONOMINA,Kata ganti.,3,language
+NUMERALIA,Kata yang menyatakan bilangan atau jumlah.,3,language
+AKSARA,Sistem tanda tulisan suatu bahasa.,2,language
+ABJAD,Susunan huruf-huruf dalam suatu bahasa.,2,language
+HIEROGLIF,Tulisan bergambar Mesir kuno.,3,language
+FILOLOGI,Ilmu tentang naskah kuno dan isinya.,3,language
+ETIKA,Ilmu tentang baik dan buruk perilaku manusia.,2,philosophy
+LOGIKA,Jalan pikiran yang masuk akal.,2,philosophy
+ESTETIKA,Cabang filsafat tentang keindahan.,3,philosophy
+HUMANISME,Paham yang menjunjung martabat manusia.,3,philosophy
+DUALISME,Paham yang mengakui dua prinsip dasar yang berbeda.,3,philosophy
+MONISME,Paham yang mengakui hanya satu prinsip dasar.,3,philosophy
+SILOGISME,Penalaran dengan dua pernyataan dasar dan satu kesimpulan.,3,philosophy
+PREMIS,Pernyataan dasar tempat kesimpulan ditarik.,3,philosophy
+AKSIOMA,Pernyataan yang diterima benar tanpa pembuktian.,3,philosophy
+DIKOTOMI,Pembagian menjadi dua bagian yang saling bertentangan.,3,philosophy
+HEDONISME,Paham yang mengejar kesenangan sebagai tujuan hidup.,3,philosophy
+TELEOLOGI,Ajaran bahwa segala sesuatu memiliki tujuan akhir.,3,philosophy
+IDEALISME,Paham yang menganggap gagasan sebagai hakikat kenyataan.,3,philosophy
