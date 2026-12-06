@@ -75,7 +75,7 @@ function toLevel(v: unknown): Level | null {
 
 function isClientPuzzle(v: unknown): v is ClientPuzzle {
   if (!isRecord(v) || typeof v.sessionId !== "string" || !toLevel(v.level)) return false;
-  if (typeof v.rows !== "number" || typeof v.cols !== "number" || !Number.isInteger(v.rows) || !Number.isInteger(v.cols)) return false;
+  if (typeof v.rows !== "number" || typeof v.cols !== "number" || !Number.isInteger(v.rows) || !Number.isInteger(v.cols) || v.rows < 1 || v.rows > 19 || v.cols < 1 || v.cols > 19) return false;
   if (!Array.isArray(v.cells) || v.cells.length !== v.rows || !Array.isArray(v.entries)) return false;
   const cellsValid = v.cells.every((row) =>
     Array.isArray(row) && row.length === v.cols && row.every((cell) =>
@@ -141,7 +141,7 @@ export function getMirror(sessionId: string, storage: StorageLike | null = brows
     else if (isRecord(c) && typeof c.letter === "string") cells[k] = { letter: c.letter, pencil: c.pencil === true };
   }
   const revealed = Array.isArray(v.revealed) ? v.revealed.filter((key): key is string => typeof key === "string") : [];
-  const puzzle = isClientPuzzle(v.puzzle) ? v.puzzle : undefined;
+  const puzzle = isClientPuzzle(v.puzzle) && v.puzzle.sessionId === sessionId ? v.puzzle : undefined;
   return {
     cells,
     elapsedSeconds: num(v.elapsedSeconds),
