@@ -17,7 +17,7 @@ export async function GET(req: Request, ctx: Ctx): Promise<Response> {
     const { userId } = await getActor();
     const row = await getSession(id);
     if (!row || !canAccessSession(row.user_id, userId)) return notFound();
-    return json(toSessionResponse(row));
+    return json({ ...toSessionResponse(row), updatedAt: row.updated_at });
   } catch (err) {
     console.error("[puzzle/get] failed", err);
     return apiError(500, "load_failed", "Gagal memuat puzzle. Coba lagi sebentar lagi.");
