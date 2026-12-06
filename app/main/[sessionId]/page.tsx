@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PlayScreen } from "@/components/play/PlayScreen";
 import type { ClientPuzzle } from "@/types/puzzle";
+import { getMirror } from "@/lib/client/resume-store";
 
 interface SessionPayload {
   sessionId: string;
@@ -32,18 +33,53 @@ export default function MainPuzzlePage() {
     fetch(`/api/puzzle/${encodeURIComponent(sessionId)}`)
       .then(async (response) => {
         const body = await response.json();
-        if (!response.ok) throw new Error(body?.error?.message ?? "Puzzle tidak dapat dimuat.");
+        if (!response.ok) {
+          if (response.status >= 500) throw new Error(body?.error?.message ?? "Server sedang tidak tersedia.");
+          if (alive) setError(body?.error?.message ?? "Puzzle tidak dapat dimuat.");
+          return null;
+        }
         return body as SessionPayload;
       })
       .then((body) => {
-        if (!alive) return;
+        if (!alive || !body) return;
         if (body.status !== "active") {
           window.location.replace(`/selesai/${sessionId}`);
           return;
         }
         setPayload(body);
       })
-      .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "Gagal memuat puzzle."));
+      .catch((e: unknown) => {
+        if (!alive) return;
+        const mirror = getMirror(sessionId);
+        if (mirror?.puzzle) {
+          const cells = Object.fromEntries(Object.entries(mirror.cells).map(([key, cell]) => [
+            key,
+            typeof cell === "string" ? { letter: cell, pencil: false } : cell,
+          ]));
+          setPayload({
+            sessionId,
+            level: mirror.puzzle.level,
+            status: "active",
+            puzzle: {
+              size: mirror.puzzle.rows,
+              cells: mirror.puzzle.cells.map((row) => row.map((cell) => !cell.blocked)),
+              entries: mirror.puzzle.entries.map((entry) => ({ ...entry, clueId: Number(entry.clueId) })),
+            },
+            progress: {
+              cells,
+              revealed: mirror.revealed,
+              revision: mirror.revision,
+              pausedSeconds: mirror.pausedSeconds,
+            },
+            hintsUsed: mirror.hints,
+            elapsedSeconds: mirror.elapsedSeconds,
+            ...(mirror.dailyNumber ? { dailyNumber: mirror.dailyNumber } : {}),
+          });
+          setError(null);
+          return;
+        }
+        setError(e instanceof Error ? e.message : "Gagal memuat puzzle.");
+      });
     return () => { alive = false; };
   }, [sessionId]);
 
@@ -63,5 +99,5 @@ export default function MainPuzzlePage() {
   };
   const initialCells = Object.fromEntries(Object.entries(payload.progress.cells).map(([key,cell])=>[key,cell.letter]));
   const initialPencilCells = Object.fromEntries(Object.entries(payload.progress.cells).filter(([,cell])=>cell.pencil).map(([key])=>[key,true]));
-  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialRevealed={payload.progress.revealed} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} isDaily={payload.dailyNumber!==undefined} />;
+  return <PlayScreen puzzle={puzzle} initialCells={initialCells} initialPencilCells={initialPencilCells} initialRevealed={payload.progress.revealed} initialHints={payload.hintsUsed} initialElapsedSeconds={payload.elapsedSeconds} initialRevision={payload.progress.revision} initialPausedSeconds={payload.progress.pausedSeconds} isDaily={payload.dailyNumber!==undefined} dailyNumber={payload.dailyNumber} />;
 }
