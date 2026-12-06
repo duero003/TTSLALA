@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { Level } from "@/config/game";
 import { browserStorage, saveActive, saveMirror } from "@/lib/client/resume-store";
 import type { CellMap } from "@/lib/session/types";
@@ -31,8 +31,9 @@ interface Options {
  * session is unfinished so the home screen can offer "Lanjutkan puzzle". The server
  * autosave (POST /api/puzzle/:id/progress) stays the source of truth.
  */
-export function useProgressMirror({ sessionId, level, isDaily, getSnapshot, intervalMs = 3000 }: Options): void {
+export function useProgressMirror({ sessionId, level, isDaily, getSnapshot, intervalMs = 3000 }: Options): () => void {
   const snapshotRef = useRef(getSnapshot);
+  const writeRef = useRef<() => void>(() => undefined);
   snapshotRef.current = getSnapshot;
 
   useEffect(() => {
@@ -50,6 +51,7 @@ export function useProgressMirror({ sessionId, level, isDaily, getSnapshot, inte
       saveMirror(sessionId, { ...snap, savedAt: now }, storage);
       saveActive({ sessionId, level, isDaily, savedAt: now }, storage);
     };
+    writeRef.current = write;
     const onHide = () => {
       if (document.visibilityState === "hidden") write();
     };
@@ -67,4 +69,6 @@ export function useProgressMirror({ sessionId, level, isDaily, getSnapshot, inte
       write();
     };
   }, [sessionId, level, isDaily, intervalMs]);
+
+  return useCallback(() => writeRef.current(), []);
 }
