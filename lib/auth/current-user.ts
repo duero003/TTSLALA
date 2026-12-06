@@ -13,9 +13,12 @@ import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
  * Guest tetap bisa bikin puzzle; nanti session-nya diakses lewat session id.
  */
 export async function getCurrentUserId(req: Request): Promise<string | null> {
-  // 1. Testing / internal override
-  const headerUserId = req.headers.get("x-user-id");
-  if (headerUserId) return headerUserId;
+  // 1. Testing / internal override. Never trust this header in production:
+  // otherwise any visitor could impersonate a user and submit leaderboard scores.
+  if (process.env.NODE_ENV !== "production") {
+    const headerUserId = req.headers.get("x-user-id");
+    if (headerUserId) return headerUserId;
+  }
 
   // 2. Supabase Bearer token
   const authHeader = req.headers.get("authorization");
