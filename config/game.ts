@@ -44,7 +44,7 @@ export const QUALITY_GATES = {
   mini: { minMultiCrossRatio: 0.5, minDensity: 0.4 },
 } as const;
 export const MAX_ATTEMPTS = 20;
-export const POOL_SIZE_MULTIPLIER = 7;
+export const POOL_SIZE_MULTIPLIER = 8;
 
 // ---- Scoring and session rules ----
 export const MAX_HINTS_PER_PUZZLE = 3;
