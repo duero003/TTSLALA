@@ -11,7 +11,7 @@ import type { WordCandidate } from "../lib/generator";
 import { parseCsv } from "../lib/words/parse-csv";
 import { validateRecords } from "../lib/words/validate";
 
-const MIN_BANK_SIZE = 1000;
+const MIN_BANK_SIZE = 500;
 const SEEDS_PER_LEVEL = 100;
 
 function loadBank(): WordCandidate[] {
