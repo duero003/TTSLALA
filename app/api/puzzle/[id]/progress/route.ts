@@ -2,6 +2,7 @@ import { apiError, canAccessSession, json, notFound, readJson } from "@/lib/api/
 import { getSession, saveProgress } from "@/lib/puzzle/db";
 import { applyProgressSave } from "@/lib/puzzle/progress";
 import { progressInputSchema, sessionIdSchema } from "@/lib/puzzle/schemas";
+import { getActor } from "@/lib/session/deps";
 
 export const dynamic = "force-dynamic";
 
