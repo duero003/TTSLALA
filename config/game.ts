@@ -10,7 +10,7 @@ export const ALLOWED_CATEGORIES: readonly string[] = [
   "general", "science", "technology", "history", "geography", "culture", "language",
   "literature", "medicine", "biology", "chemistry", "physics", "astronomy", "geology",
   "economics", "politics", "law", "philosophy", "psychology", "architecture",
-  "agriculture", "maritime", "culinary", "music", "arts", "mythology", "archaeology",
+  "agriculture", "maritime", "culinary", "music", "arts", "mythology", "archaeology", "umum",
 ];
 
 // ---- Levels (shared by generator and session/scoring services) ----
