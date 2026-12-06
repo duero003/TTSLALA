@@ -9,7 +9,7 @@ import type { Direction, WordCandidate } from "./types";
 const A_CODE = 65;
 const POSITION_BITS = 16; // position within a word fits in 4 bits (words are <= 10 letters)
 /** Max "undo last word and try again" steps per attempt when stuck below the minimum word count. */
-const MAX_BACKTRACKS = { mini: 60, standard: 4 } as const;
+const MAX_BACKTRACKS = { mini: 60, standard: 16 } as const;
 
 interface Placement {
   poolIndex: number;
@@ -62,7 +62,13 @@ export function runAttempt(level: LevelId, pool: readonly WordCandidate[], rng: 
 
   // Step 2: first word, preferring a long one, horizontally near the centre.
   const byLength = pool.map((_, i) => i).sort((a, b) => pool[b].word.length - pool[a].word.length || a - b);
-  const firstIndex = byLength[randInt(rng, 0, Math.min(4, byLength.length - 1))];
+  // On tiny boards, reserve two cells of breathing room so the first long word
+  // does not consume an entire row/column and block later crossings.
+  const miniFirstPool = cfg.gate === "mini"
+    ? byLength.filter((index) => pool[index].word.length <= cfg.gridSize - 2)
+    : byLength;
+  const firstOptions = (miniFirstPool.length > 0 ? miniFirstPool : byLength).slice(0, 5);
+  const firstIndex = firstOptions[randInt(rng, 0, firstOptions.length - 1)];
   const first = pool[firstIndex].word;
   const centre = Math.floor(cfg.gridSize / 2);
   const firstRow = Math.min(cfg.gridSize - 1, Math.max(0, centre + randInt(rng, -1, 1)));
