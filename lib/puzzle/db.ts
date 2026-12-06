@@ -17,7 +17,7 @@ import type { Level, StoredSolution, WordEntry } from "./types";
 // Explicit column list: `solution` and `seed` are NEVER selected for reads.
 // (seed + word bank snapshot can regenerate the solution, so it is as secret as it.)
 const SESSION_COLUMNS =
-  "id, user_id, level, is_daily, daily_date, layout, progress, hints_used, elapsed_seconds, status, started_at, finished_at";
+  "id, user_id, level, is_daily, daily_date, layout, progress, hints_used, elapsed_seconds, status, started_at, updated_at, finished_at";
 
 const sessionRowSchema = z.object({
   id: z.string().uuid(),
@@ -31,6 +31,7 @@ const sessionRowSchema = z.object({
   elapsed_seconds: z.number().int(),
   status: z.enum(["active", "completed", "gave_up"]),
   started_at: z.string(),
+  updated_at: z.string(),
   finished_at: z.string().nullable(),
 });
 export type SessionRow = z.infer<typeof sessionRowSchema>;
