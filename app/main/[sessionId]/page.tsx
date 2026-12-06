@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { PlayScreen } from "@/components/play/PlayScreen";
 import type { ClientPuzzle } from "@/types/puzzle";
 import { getMirror } from "@/lib/client/resume-store";
+import { pickProgress } from "@/lib/client/progress-merge";
 
 interface SessionPayload {
   sessionId: string;
@@ -20,6 +21,7 @@ interface SessionPayload {
   hintsUsed: {checks:number;letters:number;words:number};
   elapsedSeconds: number;
   dailyNumber?: number;
+  updatedAt?: string;
 }
 
 export default function MainPuzzlePage() {
@@ -46,7 +48,33 @@ export default function MainPuzzlePage() {
           window.location.replace(`/selesai/${sessionId}`);
           return;
         }
-        setPayload(body);
+        const mirror = getMirror(sessionId);
+        const updatedAtMs = body.updatedAt ? Date.parse(body.updatedAt) : undefined;
+        const merged = pickProgress({
+          cells: body.progress.cells,
+          elapsedSeconds: body.elapsedSeconds,
+          revealed: body.progress.revealed,
+          ...(updatedAtMs !== undefined && Number.isFinite(updatedAtMs) ? { updatedAtMs } : {}),
+        }, mirror);
+        if (merged.source === "local" && mirror) {
+          const mergedCells = Object.fromEntries(Object.entries(merged.cells).map(([key, cell]) => [
+            key,
+            typeof cell === "string" ? { letter: cell, pencil: false } : cell,
+          ]));
+          setPayload({
+            ...body,
+            progress: {
+              ...body.progress,
+              cells: mergedCells,
+              revision: Math.max(body.progress.revision, mirror.revision),
+              pausedSeconds: Math.max(body.progress.pausedSeconds, mirror.pausedSeconds),
+            },
+            hintsUsed: mirror.hints,
+            elapsedSeconds: merged.elapsedSeconds,
+          });
+        } else {
+          setPayload(body);
+        }
       })
       .catch((e: unknown) => {
         if (!alive) return;
