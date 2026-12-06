@@ -49,9 +49,11 @@ word,clue,difficulty,category
 Ketentuan:
 - Kata A-Z kapital, 3–10 huruf, tanpa spasi/tanda baca.
 - Difficulty 1–3.
-- Kategori awal `umum`.
+- Kategori mengikuti metadata pada CSV; kategori `umum` tetap diterima untuk data lama. UI saat ini mencampur kategori secara acak dan tidak menyediakan filter kategori.
 - Setiap kata perlu minimal satu petunjuk aktif yang jelas.
 - Deduplicate kata sebelum import.
+
+**Status bank saat ini:** 657 kata unik dan 657 petunjuk aktif. Ini bank starter sementara, belum memenuhi ambang peluncuran PRD sebesar 1.000 kata dan belum diverifikasi secara independen terhadap KBBI. Importer mengizinkan bank ini untuk pengembangan dengan peringatan; target jangka panjang tetap 5.000 kata.
 
 Setelah CSV siap dan sudah divalidasi, jalankan:
 
@@ -59,7 +61,7 @@ Setelah CSV siap dan sudah divalidasi, jalankan:
 npm run import-words
 ```
 
-Import memakai service-role key; jalankan hanya di lingkungan tepercaya. Jangan mengimpor placeholder atau data uji ke produksi. Target awal PRD adalah setidaknya 1.000 kata unik; target jangka panjang 5.000.
+Import memakai service-role key; jalankan hanya di lingkungan tepercaya. Jangan mengimpor placeholder atau data uji ke produksi. Di bawah 1.000 kata, importer menampilkan peringatan karena belum memenuhi ambang peluncuran PRD. Full real-bank quality test (100 seed per level) baru berjalan setelah CSV mencapai 1.000 kata; sebelum itu CI menjalankan smoke test untuk setiap level.
 
 ## Fitur
 
@@ -72,7 +74,7 @@ Import memakai service-role key; jalankan hanya di lingkungan tepercaya. Jangan 
 
 ## Deployment
 
-Hubungkan repository ke project Vercel dan set seluruh environment variables untuk Production, Preview, dan Development sesuai kebutuhan. Deploy branch kerja sebagai Preview terlebih dahulu. Jangan merge ke `main` sebelum seluruh acceptance criteria dan data bank diverifikasi.
+Hubungkan repository ke project Vercel dan set seluruh environment variables untuk Production, Preview, dan Development sesuai kebutuhan. Deploy branch kerja sebagai Preview terlebih dahulu. Sebelum peluncuran penuh, lengkapi ambang bank 1.000 kata, isi `CONTACT_EMAIL`, dan verifikasi acceptance criteria live. Bank 657 kata saat ini hanya untuk pengembangan sementara.
 
 ## Catatan status implementasi
 

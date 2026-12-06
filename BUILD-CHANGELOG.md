@@ -2,7 +2,7 @@
 
 - Working branch: `build/prd-v2-completion`
 - Base: `main` at `7d0aa8518767e6f666eba6fea090788649395864`
-- Main remains unchanged; this branch is 71 commits ahead at the time of this update.
+- Main remains unchanged; this branch is 145 commits ahead at the time of this update.
 
 ## Implemented in this branch
 
@@ -10,14 +10,15 @@
 - Switched the test runner to Vitest and configured jsdom.
 - Fixed the Jest mock left in the input hook tests.
 - Added pencil-mode and revealed-cell lock tests.
-- Added the 1,000-word real-bank test threshold (it remains skipped while the CSV has fewer than 1,000 unique words).
+- Added a real-bank test policy: with at least 1,000 unique words, run 100 seeds per level; below that threshold, smoke-test every level for a valid connected best-effort puzzle and safe persistence.
 
 ### Screens and play flow
 - Replaced the setup placeholder with the game home, level selection, resume banner, Mini and Daily links.
 - Added `/main/[sessionId]` and mapped the server-safe session layout to the browser puzzle model.
 - Connected Cek, Bantuan, Selesai, Menyerah and server progress autosave to the play screen.
 - Added a play timer that pauses while the tab is hidden, restores pause time, and autosaves server progress.
-- Added local progress mirroring for guest recovery.
+- Added local progress mirroring for guest recovery; it now stores the client-safe layout, ink/pencil cells, revealed locks, hints, timer, pause total, revision and Daily number.
+- Added offline resume fallback and reconciliation: if server loading fails, the local mirror can restore the puzzle; when the server is reachable, newer local progress is merged using the server `updated_at` timestamp.
 - Aligned browser cell keys with the server's canonical `row,col` format. This fixed a mismatch that otherwise broke autosave, hint reveals and checking.
 - Added pencil-mode state, visual treatment, Alt+P shortcut (P remains typeable as a letter), pencil persistence, per-word and whole-grid conversion to ink.
 - Added Undo history for typed ink/pencil changes and clear-all.
@@ -36,6 +37,14 @@
 - Added `POST /api/report`; server resolves the internal word ID from the private solution, so no word IDs or answers are exposed to the browser.
 - Added report submission controls on desktop and mobile clue lists.
 
+### Session, generator and accessibility hardening
+- Fixed the generator-to-session adapter: empty-string blocked cells are normalized to `null` in the stored solution, preventing the production `invalid letter` failure.
+- Increased the candidate pool to the upper PRD range and improved first-word selection on Mini grids; best-effort quality-gate misses are logged while the best puzzle is still returned.
+- Unified session ownership around cookie-authenticated `getActor()` for create, daily, load and autosave routes; the test-only `x-user-id` override is ignored in production.
+- Session reads now include `updatedAt` so local progress can be reconciled with server autosaves.
+- Improved active-cell contrast, responsive letter sizing, visible keyboard focus and accessible cell labels with number and direction.
+- The play timer now records pause time when the player navigates away or closes the page.
+
 ### PWA, analytics and static pages
 - Added PWA manifest, service worker, icon and Open Graph image.
 - Added Vercel Analytics.
@@ -48,20 +57,15 @@ Applied migration `20261205230725_security_hardening_views_and_trigger`:
 - Revoked direct EXECUTE on `public.handle_new_user()` from PUBLIC, anon and authenticated.
 - Verified the view options after applying the migration.
 
-## Still blocking full acceptance
+## Remaining launch checks
 
-1. **Word bank:** `data/words.csv` still contains only 10 rows (9 unique words); live `words` and `clues` tables are empty. The previous session 8–12 ZIP archives were inspected and did not contain the 1,066-word bank mentioned in the PRD. A trusted original CSV is still needed. Do not invent replacement content.
-2. **Pencil / gameplay polish:** Undo, current-word-only ink conversion, and robust locked-cell / mobile layout QA still need completion.
-3. **Daily Challenge:** API and UI are implemented, but cannot generate the first daily puzzle until the real word bank is imported. End-to-end idempotency and scoring tests remain to be added.
-4. **Profile and reporting:** stats and report flows are implemented, but need live authenticated end-to-end verification.
-5. **Leaderboard / auth:** existing flows need a full PRD audit and real-account verification.
-6. **PWA / Analytics:** assets and integration are added; installability and production analytics need browser verification.
-7. **Responsive / accessibility:** still needs the PRD's five viewport sizes and keyboard/screen-reader acceptance pass.
-8. **Contact email:** configure a real `CONTACT_EMAIL` in Vercel environment variables.
-9. **Production deploy:** Vercel API returned a Hobby-team deployment limit (100 deployments per 24 hours); the latest source cannot be deployed until the limit resets. No plan or billing settings were changed.
-10. **CI build:** TypeScript and tests passed on commit `4e33344`; the Next.js production build step was still running at this log update. The CI workflow now runs typecheck, tests and production build.
-11. **README:** setup, test, word import and deployment instructions are documented in `README.md`.
-12. **Latest verified full build:** commit `9950e46` passed TypeScript, all tests, and the Next.js production build in GitHub Actions. The two subsequent commits only adjust responsive header wrapping and documentation; a final CI run for the current head is also queued.
+1. **Word bank:** 657 unique entries and 657 active clues are now in Supabase and synchronized to `data/words.csv`. This is an interim starter bank below the PRD's 1,000-word launch threshold (long-term target 5,000). It has not been independently KBBI-verified. The current CI smoke-tests all levels; the full 100-seed-per-level quality gate activates once the bank reaches 1,000.
+2. **Contact email:** Vercel does not yet have `CONTACT_EMAIL`. The Contact page shows its unconfigured fallback; a real owner-approved address is still required. No address has been invented.
+3. **Browser QA:** Source-level responsive and accessibility fixes are included, but live end-to-end checks at all five PRD viewport sizes, screen-reader review and keyboard-only acceptance still need browser verification.
+4. **Live integrations:** Google OAuth, authenticated profile/streaks, report submission, leaderboard ranking, Daily Challenge scoring and guest recovery need a final real-account production pass.
+5. **PWA / Analytics:** Manifest, service worker, icon and Vercel Analytics are implemented; installability and live analytics still need browser/production verification.
+6. **Production:** `main` remains unchanged. The current branch's CI passed TypeScript, tests and Next.js build at the latest verified run; merge and a production deployment must still be verified as READY before calling the site live-complete.
+7. **Vercel quota:** A Hobby deployment-rate limit was previously encountered. No plan or billing settings were changed.
 
 ## Reverting
 
