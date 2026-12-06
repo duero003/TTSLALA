@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { RATE_LIMIT_NEW_PUZZLE } from "@/config/game";
-import { getCurrentUserId } from "@/lib/auth/current-user";
-import { apiError, clientKey, json, readJson } from "@/lib/api/http";
+import { apiError, json, readJson } from "@/lib/api/http";
 import { insertSession, loadWordPool } from "@/lib/puzzle/db";
 import { generateForLevel } from "@/lib/puzzle/generate";
 import { buildStoredPuzzle } from "@/lib/puzzle/layout";
 import { toSessionResponse } from "@/lib/puzzle/response";
 import { EMPTY_HINTS, emptyProgress, newPuzzleBodySchema } from "@/lib/puzzle/schemas";
 import { rateLimit } from "@/lib/rate-limit";
+import { getActor } from "@/lib/session/deps";
 
 export const dynamic = "force-dynamic";
 
@@ -19,9 +19,10 @@ export async function POST(req: Request): Promise<Response> {
   }
   const { level } = body.data;
 
-  const userId = await getCurrentUserId(req);
+  const actor = await getActor();
+  const userId = actor.userId;
 
-  const limit = rateLimit(`new:${clientKey(req, userId)}`, RATE_LIMIT_NEW_PUZZLE);
+  const limit = rateLimit(`new:${actor.clientId}`, RATE_LIMIT_NEW_PUZZLE);
   if (!limit.ok) {
     return apiError(429, "rate_limited", "Terlalu banyak puzzle dalam waktu singkat. Coba lagi sebentar.", {
       "Retry-After": String(limit.retryAfterSeconds),
