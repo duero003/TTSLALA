@@ -150,8 +150,8 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
       </div>
 
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row md:gap-4 md:p-4">
-        <div className="flex flex-1 items-center justify-center overflow-hidden">
-          <div style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
+        <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden">
+          <div className="flex h-full min-h-0 w-full min-w-0 items-center justify-center" style={{ ["--grid-max-h" as string]: gridMaxHeight }}>
             <PuzzleGrid puzzle={puzzle} cells={cells} pencilCells={pencilCells} lockedCells={lockedCells} wrongCells={wrongCells} active={active} activeEntry={activeEntry}
               hiddenInputRef={hiddenInputRef} selectCell={selectCell}
               handleBeforeInput={handleBeforeInput} handleKeyDown={handleKeyDown}/>
