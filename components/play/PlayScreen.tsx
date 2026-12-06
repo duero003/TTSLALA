@@ -46,6 +46,9 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const saveBusy=useRef(false);
   const pausedSecondsRef=useRef(initialPausedSeconds);
   const hiddenAtRef=useRef<number|null>(null);
+  const mountedAtRef=useRef(Date.now());
+  const initialElapsedRef=useRef(initialElapsedSeconds);
+  const initialPausedRef=useRef(initialPausedSeconds);
 
   const {
     cells, pencilCells, pencilMode, lockedCells, active, activeEntry, hiddenInputRef, selectCell, selectEntry,
@@ -84,18 +87,34 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
     finally { saveBusy.current=false; }
   },[puzzle.sessionId]);
 
+  // Account for time spent away when the page is navigated away from or closed.
+  // Visibility changes may already have recorded some of this pause, so use max().
+  const flushPausedTime=useCallback(()=>{
+    const now=Date.now();
+    if(hiddenAtRef.current!==null){
+      pausedSecondsRef.current+=Math.max(0,(now-hiddenAtRef.current)/1000);
+      hiddenAtRef.current=null;
+    }
+    const wallSinceMount=Math.max(0,(now-mountedAtRef.current)/1000);
+    const activeSinceMount=Math.max(0,snapshotRef.current.elapsedSeconds-initialElapsedRef.current);
+    const estimatedTotal=initialPausedRef.current+Math.max(0,wallSinceMount-activeSinceMount);
+    pausedSecondsRef.current=Math.max(pausedSecondsRef.current,estimatedTotal);
+  },[]);
+
   useEffect(()=>{
     const timer=window.setInterval(()=>{void saveProgress()},4000);
     const onHide=()=>{if(document.visibilityState==="hidden")void saveProgress()};
-    window.addEventListener("pagehide",saveProgress);
+    const onPageHide=()=>{flushPausedTime();void saveProgress()};
+    window.addEventListener("pagehide",onPageHide);
     document.addEventListener("visibilitychange",onHide);
     return ()=>{
+      flushPausedTime();
       window.clearInterval(timer);
-      window.removeEventListener("pagehide",saveProgress);
+      window.removeEventListener("pagehide",onPageHide);
       document.removeEventListener("visibilitychange",onHide);
       void saveProgress();
     };
-  },[saveProgress]);
+  },[saveProgress,flushPausedTime]);
 
   useEffect(()=>{if(wrongCells.length===0)return;const timer=window.setTimeout(()=>setWrongCells([]),1000);return()=>window.clearTimeout(timer)},[wrongCells]);
 
