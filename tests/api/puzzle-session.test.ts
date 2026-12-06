@@ -8,6 +8,7 @@ const h = vi.hoisted(() => ({
   store: new Map<string, SessionRow>(),
   seeds: [] as string[],
   userId: null as string | null,
+  clientId: "1.1.1.1",
 }));
 
 vi.mock("@/lib/puzzle/db", () => ({
@@ -55,6 +56,10 @@ vi.mock("@/lib/auth/current-user", () => ({
   getCurrentUserId: async () => h.userId,
 }));
 
+vi.mock("@/lib/session/deps", () => ({
+  getActor: async () => ({ userId: h.userId, clientId: h.clientId }),
+}));
+
 import { RATE_LIMIT_NEW_PUZZLE } from "@/config/game";
 import { POST as newPuzzle } from "@/app/api/puzzle/new/route";
 import { GET as getPuzzle } from "@/app/api/puzzle/[id]/route";
@@ -63,12 +68,14 @@ import { resetRateLimits } from "@/lib/rate-limit";
 
 // --- helpers ---------------------------------------------------------------------
 const ctx = (id: string) => ({ params: Promise.resolve({ id }) });
-const post = (body: unknown, ip = "1.1.1.1") =>
-  new Request("http://test/api", {
+const post = (body: unknown, ip = "1.1.1.1") => {
+  h.clientId = ip;
+  return new Request("http://test/api", {
     method: "POST",
     headers: { "content-type": "application/json", "x-forwarded-for": ip },
     body: JSON.stringify(body),
   });
+};
 const get = () => new Request("http://test/api");
 
 async function createSession(level: Level = "mudah", ip?: string): Promise<{ sessionId: string; raw: string }> {
@@ -89,6 +96,7 @@ beforeEach(() => {
   h.store.clear();
   h.seeds.length = 0;
   h.userId = null;
+  h.clientId = "1.1.1.1";
   resetRateLimits();
 });
 
