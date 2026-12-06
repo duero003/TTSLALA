@@ -1,4 +1,3 @@
-import { getCurrentUserId } from "@/lib/auth/current-user";
 import { apiError, canAccessSession, json, notFound, readJson } from "@/lib/api/http";
 import { getSession, saveProgress } from "@/lib/puzzle/db";
 import { applyProgressSave } from "@/lib/puzzle/progress";
@@ -19,7 +18,7 @@ export async function POST(req: Request, ctx: Ctx): Promise<Response> {
   }
 
   try {
-    const userId = await getCurrentUserId(req);
+    const { userId } = await getActor();
     const row = await getSession(id);
     if (!row || !canAccessSession(row.user_id, userId)) return notFound();
     if (row.status !== "active") {
