@@ -41,6 +41,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [wrongCells,setWrongCells]=useState<string[]>([]);
   const [elapsedSeconds,setElapsedSeconds]=useState(initialElapsedSeconds);
+  const [hintsUsed,setHintsUsed]=useState(initialHints);
   const revisionRef=useRef(initialRevision);
   const saveBusy=useRef(false);
   const pausedSecondsRef=useRef(initialPausedSeconds);
@@ -55,7 +56,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
   const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
   snapshotRef.current={elapsedSeconds,cells:toCellMap()};
-  const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:initialHints}),[initialHints]);
+  const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:hintsUsed}),[hintsUsed]);
   useProgressMirror({sessionId:puzzle.sessionId,level:puzzle.level,isDaily,getSnapshot:getMirrorSnapshot});
 
   useEffect(()=>{
@@ -156,7 +157,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
           </div>
           <PuzzleActionBar sessionId={puzzle.sessionId} initialHints={initialHints} maxHints={MAX_HINTS_PER_PUZZLE}
             getCells={toCellMap} getSelection={getSelection} getElapsedSeconds={getElapsedSeconds}
-            onWrongCells={setWrongCells} onReveal={handleReveal} onGaveUp={handleGaveUp}/>
+            onWrongCells={setWrongCells} onReveal={handleReveal} onGaveUp={handleGaveUp} onHintsChange={setHintsUsed}/>
         </div>
       </div>
 
