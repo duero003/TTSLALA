@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { usePuzzleActions } from "@/hooks/usePuzzleActions";
 import { clearActive } from "@/lib/client/resume-store";
@@ -29,6 +29,7 @@ interface Props {
   onReveal: (cells: Record<CellKey, string>) => void;
   /** Menyerah confirmed -> show all answers */
   onGaveUp: (solution: Record<CellKey, string>) => void;
+  onHintsChange?: (hints: { checks: number; letters: number; words: number }) => void;
 }
 
 /** Cek, Bantuan, Selesai and Menyerah. Hapus Semua / Undo / Pensil live elsewhere. */
@@ -39,6 +40,9 @@ export function PuzzleActionBar(props: Props) {
     initialHints: props.initialHints,
     maxHints: props.maxHints,
   });
+  useEffect(() => {
+    props.onHintsChange?.({ checks: hints.checks, letters: hints.letters, words: hints.words });
+  }, [hints.checks, hints.letters, hints.words, props.onHintsChange]);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [finishNote, setFinishNote] = useState<string | null>(null);
 
