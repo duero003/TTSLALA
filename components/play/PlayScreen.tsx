@@ -25,6 +25,7 @@ interface PlayScreenProps {
   initialRevision?: number;
   initialPausedSeconds?: number;
   isDaily?: boolean;
+  dailyNumber?: number;
 }
 
 function formatTime(seconds:number) {
@@ -33,7 +34,7 @@ function formatTime(seconds:number) {
   return `${mm}:${ss}`;
 }
 
-export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialRevealed=[], initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0, isDaily=false }: PlayScreenProps) {
+export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, initialRevealed=[], initialHints={checks:0,letters:0,words:0}, initialElapsedSeconds=0, initialRevision=0, initialPausedSeconds=0, isDaily=false, dailyNumber }: PlayScreenProps) {
   const headerRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const clueBarRef = useRef<HTMLDivElement>(null);
@@ -59,7 +60,7 @@ export function PlayScreen({ puzzle, initialCells={}, initialPencilCells={}, ini
   const getElapsedSeconds=useCallback(()=>elapsedSeconds,[elapsedSeconds]);
   const snapshotRef=useRef({elapsedSeconds,cells:toCellMap()});
   snapshotRef.current={elapsedSeconds,cells:toCellMap()};
-  const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:hintsUsed}),[hintsUsed]);
+  const getMirrorSnapshot=useCallback(()=>({cells:snapshotRef.current.cells,elapsedSeconds:snapshotRef.current.elapsedSeconds,hints:hintsUsed,revision:revisionRef.current,pausedSeconds:pausedSecondsRef.current,revealed:Object.keys(lockedCells).filter((key)=>lockedCells[key]),puzzle,dailyNumber}),[hintsUsed,lockedCells,puzzle,dailyNumber]);
   useProgressMirror({sessionId:puzzle.sessionId,level:puzzle.level,isDaily,getSnapshot:getMirrorSnapshot});
 
   useEffect(()=>{
