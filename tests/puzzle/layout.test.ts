@@ -50,7 +50,6 @@ it("normalizes generator blocked cells before persisting a session", () => {
     expect(solution.grid.flat().every((cell) => cell === null || /^[A-Z]$/.test(cell))).toBe(true);
     expect(() => clientLayoutSchema.parse(layout)).not.toThrow();
   });
-});
 
 describe("clientLayoutSchema", () => {
   it("strips unknown keys such as `word` when reading a stored layout", () => {
