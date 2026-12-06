@@ -59,6 +59,10 @@ export function PuzzleGrid({
               return <div key={key} className={styles.blocked} aria-hidden="true" />;
             }
             const letter = cells[key] ?? "";
+            const directions = puzzle.entries
+              .filter((entry) => entry.row === row && entry.col === col)
+              .map((entry) => entry.direction === "across" ? "mendatar" : "menurun");
+            const directionLabel = directions.length > 0 ? ` ${directions.join(" dan ")}` : "";
             const isActive = active.row === row && active.col === col;
             const inActiveWord =
               activeEntry != null &&
@@ -75,7 +79,7 @@ export function PuzzleGrid({
                 key={key}
                 type="button"
                 role="gridcell"
-                aria-label={`Baris ${row + 1}, kolom ${col + 1}${cell.number != null ? `, nomor ${cell.number}` : ""}${letter ? `, huruf ${letter}` : ""}${lockedCells[key] ? ", terkunci" : ""}` }
+                aria-label={`Baris ${row + 1}, kolom ${col + 1}${cell.number != null ? `, nomor ${cell.number}${directionLabel}` : ""}${letter ? `, huruf ${letter}` : ""}${lockedCells[key] ? ", terkunci" : ""}` }
                 className={[styles.cell, isActive ? styles.active : "", !isActive && inActiveWord ? styles.inWord : "", lockedCells[key] ? styles.locked : "", wrongCells.includes(key) ? styles.wrong : ""].join(" ")}
                 onClick={() => selectCell(row, col)}
               >
