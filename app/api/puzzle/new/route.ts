@@ -37,6 +37,9 @@ export async function POST(req: Request): Promise<Response> {
     const t0 = Date.now();
     const generated = generateForLevel(level, seed, pool);
     const ms = Date.now() - t0;
+    if (!generated.stats.passedGate) {
+      console.warn("[puzzle/new] quality gate missed", { level, bankWords: pool.length, stats: generated.stats });
+    }
     if (ms > 2000) console.warn(`[puzzle/new] generation took ${ms} ms (level ${level})`);
 
     const { layout, solution } = buildStoredPuzzle(generated);
