@@ -4,11 +4,17 @@ import { useEffect, useRef } from "react";
 import type { Level } from "@/config/game";
 import { browserStorage, saveActive, saveMirror } from "@/lib/client/resume-store";
 import type { CellMap } from "@/lib/session/types";
+import type { ClientPuzzle } from "@/types/puzzle";
 
 export interface MirrorSnapshot {
   cells: CellMap;
   elapsedSeconds: number;
   hints: { checks: number; letters: number; words: number };
+  revision: number;
+  pausedSeconds: number;
+  revealed: string[];
+  puzzle: ClientPuzzle;
+  dailyNumber?: number;
 }
 
 interface Options {
