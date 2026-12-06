@@ -27,6 +27,7 @@ vi.mock("@/lib/puzzle/db", () => ({
       elapsed_seconds: 0,
       status: "active",
       started_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
       finished_at: null,
     });
     return id;
@@ -164,7 +165,11 @@ describe("GET /api/puzzle/:id", () => {
     const res = await getPuzzle(get(), ctx(sessionId));
     const text = await res.text();
     expect(res.status).toBe(200);
-    expect(JSON.parse(text)).toEqual(JSON.parse(raw));
+    const loaded = JSON.parse(text) as Record<string, unknown>;
+    const { updatedAt, ...clientPayload } = loaded;
+    expect(typeof updatedAt).toBe("string");
+    expect(Date.parse(updatedAt as string)).not.toBeNaN();
+    expect(clientPayload).toEqual(JSON.parse(raw));
     expect(text).not.toMatch(/KAKI|KAYU|"word"|"seed"|"solution"/);
   });
 
