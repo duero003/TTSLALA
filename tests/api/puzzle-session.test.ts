@@ -207,6 +207,14 @@ describe("GET /api/puzzle/:id", () => {
 
 // --- POST /api/puzzle/:id/progress ----------------------------------------------------
 describe("POST /api/puzzle/:id/progress", () => {
+  it("allows the signed-in owner to load and autosave their session", async () => {
+    h.userId = "owner";
+    const { sessionId } = await createSession();
+    const saved = await saveProgress(post(progressBody(1, { "0,0": { letter: "K", pencil: false } })), ctx(sessionId));
+    expect(saved.status).toBe(200);
+    expect((await getPuzzle(get(), ctx(sessionId))).status).toBe(200);
+  });
+
   it("saves progress and GET returns it (resume, acceptance 5)", async () => {
     const { sessionId } = await createSession();
     const res = await saveProgress(
