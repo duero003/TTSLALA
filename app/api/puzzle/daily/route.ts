@@ -18,6 +18,9 @@ export async function GET(req:Request):Promise<Response>{
       const seed=`tts-lala-daily-${date}`;
       const pool=await loadWordPool();
       const generated=generateForLevel("sedang",seed,pool);
+      if (!generated.stats.passedGate) {
+        console.warn("[puzzle/daily] quality gate missed", { level: "sedang", bankWords: pool.length, stats: generated.stats });
+      }
       const built=buildStoredPuzzle(generated);
       await insertDailyPuzzle({date,level:"sedang",seed,...built});
       daily=await getDailyPuzzle(date);
