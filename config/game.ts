@@ -6,7 +6,12 @@ export const MAX_WORD_LENGTH = 10;
 export const MAX_CLUE_LENGTH = 80;
 export const MIN_DIFFICULTY = 1;
 export const MAX_DIFFICULTY = 3;
-export const ALLOWED_CATEGORIES: readonly string[] = ["umum"];
+export const ALLOWED_CATEGORIES: readonly string[] = [
+  "general", "science", "technology", "history", "geography", "culture", "language",
+  "literature", "medicine", "biology", "chemistry", "physics", "astronomy", "geology",
+  "economics", "politics", "law", "philosophy", "psychology", "architecture",
+  "agriculture", "maritime", "culinary", "music", "arts", "mythology", "archaeology",
+];
 
 // ---- Levels (shared by generator and session/scoring services) ----
 export const LEVEL_IDS = ["mudah", "sedang", "sulit", "mini7", "mini9"] as const;
