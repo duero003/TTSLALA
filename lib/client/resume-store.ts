@@ -1,5 +1,6 @@
 import type { Level } from "@/config/game";
 import type { CellMap } from "@/lib/session/types";
+import type { ClientPuzzle } from "@/types/puzzle";
 
 /** Minimal storage interface so tests can inject a fake. */
 export interface StorageLike {
@@ -20,6 +21,11 @@ export interface MirrorProgress {
   elapsedSeconds: number;
   hints: { checks: number; letters: number; words: number };
   savedAt: number;
+  revision: number;
+  pausedSeconds: number;
+  revealed: string[];
+  puzzle?: ClientPuzzle;
+  dailyNumber?: number;
 }
 
 const ACTIVE_KEY = "ttslala:active";
@@ -65,6 +71,26 @@ function writeJson(storage: StorageLike | null, key: string, value: unknown): vo
 const LEVELS = ["mudah", "sedang", "sulit", "mini7", "mini9"] as const;
 function toLevel(v: unknown): Level | null {
   return LEVELS.find((l) => l === v) ?? null;
+}
+
+function isClientPuzzle(v: unknown): v is ClientPuzzle {
+  if (!isRecord(v) || typeof v.sessionId !== "string" || !toLevel(v.level)) return false;
+  if (typeof v.rows !== "number" || typeof v.cols !== "number" || !Number.isInteger(v.rows) || !Number.isInteger(v.cols)) return false;
+  if (!Array.isArray(v.cells) || v.cells.length !== v.rows || !Array.isArray(v.entries)) return false;
+  const cellsValid = v.cells.every((row) =>
+    Array.isArray(row) && row.length === v.cols && row.every((cell) =>
+      isRecord(cell) && typeof cell.blocked === "boolean" &&
+      (cell.number === undefined || typeof cell.number === "number"),
+    ),
+  );
+  const entriesValid = v.entries.every((entry) =>
+    isRecord(entry) && typeof entry.number === "number" &&
+    (entry.direction === "across" || entry.direction === "down") &&
+    typeof entry.row === "number" && typeof entry.col === "number" &&
+    typeof entry.length === "number" && typeof entry.clueId === "string" &&
+    typeof entry.clueText === "string",
+  );
+  return cellsValid && entriesValid;
 }
 
 export function getActive(storage: StorageLike | null = browserStorage()): ActiveRef | null {
@@ -114,10 +140,17 @@ export function getMirror(sessionId: string, storage: StorageLike | null = brows
     if (typeof c === "string") cells[k] = c;
     else if (isRecord(c) && typeof c.letter === "string") cells[k] = { letter: c.letter, pencil: c.pencil === true };
   }
+  const revealed = Array.isArray(v.revealed) ? v.revealed.filter((key): key is string => typeof key === "string") : [];
+  const puzzle = isClientPuzzle(v.puzzle) ? v.puzzle : undefined;
   return {
     cells,
     elapsedSeconds: num(v.elapsedSeconds),
     hints: { checks: num(h.checks), letters: num(h.letters), words: num(h.words) },
     savedAt: v.savedAt,
+    revision: num(v.revision),
+    pausedSeconds: num(v.pausedSeconds),
+    revealed,
+    ...(puzzle ? { puzzle } : {}),
+    ...(typeof v.dailyNumber === "number" ? { dailyNumber: v.dailyNumber } : {}),
   };
 }
