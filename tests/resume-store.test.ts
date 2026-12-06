@@ -18,7 +18,25 @@ function fakeStorage(): StorageLike & { data: Map<string, string> } {
     removeItem: (k) => void data.delete(k),
   };
 }
-const snap = { cells: { "0,0": "K" }, elapsedSeconds: 30, hints: { checks: 0, letters: 1, words: 0 }, savedAt: 1000 };
+const puzzle = {
+  sessionId: "a",
+  level: "mudah" as const,
+  rows: 3,
+  cols: 3,
+  cells: Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => ({ blocked: false }))),
+  entries: [{ number: 1, direction: "across" as const, row: 0, col: 0, length: 3, clueId: "1", clueText: "Petunjuk" }],
+};
+const snap = {
+  cells: { "0,0": "K" },
+  elapsedSeconds: 30,
+  hints: { checks: 0, letters: 1, words: 0 },
+  savedAt: 1000,
+  revision: 3,
+  pausedSeconds: 5,
+  revealed: ["0,0"],
+  puzzle,
+  dailyNumber: 12,
+};
 
 describe("resume-store", () => {
   it("round-trips the active ref and the mirror", () => {
