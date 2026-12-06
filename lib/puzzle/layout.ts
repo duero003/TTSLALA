@@ -17,7 +17,7 @@ export function buildStoredPuzzle(g: GeneratedPuzzle): {
 
   const layout: ClientLayout = {
     size: g.size,
-    cells: g.grid.map((row) => row.map((letter) => letter !== null)),
+    cells: g.grid.map((row) => row.map((letter) => letter !== null && letter !== "")),
     entries: g.entries.map((e) => ({
       number: e.number,
       direction: e.direction,
@@ -30,7 +30,7 @@ export function buildStoredPuzzle(g: GeneratedPuzzle): {
   };
 
   const solution: StoredSolution = {
-    grid: g.grid.map((row) => [...row]),
+    grid: g.grid.map((row) => row.map((letter) => (letter === "" ? null : letter))),
     entries: g.entries.map((e) => ({
       number: e.number,
       direction: e.direction,
@@ -71,7 +71,7 @@ function assertConsistent(g: GeneratedPuzzle): void {
   for (let r = 0; r < g.size; r++) {
     for (let c = 0; c < g.size; c++) {
       const letter = g.grid[r]?.[c];
-      if (letter === null) continue;
+      if (letter === null || letter === "") continue;
       if (typeof letter !== "string" || !/^[A-Z]$/.test(letter)) {
         throw new Error(`Generator output: invalid letter at ${r},${c}`);
       }
