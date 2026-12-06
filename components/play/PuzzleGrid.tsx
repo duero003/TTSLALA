@@ -75,7 +75,7 @@ export function PuzzleGrid({
                 key={key}
                 type="button"
                 role="gridcell"
-                aria-label={`Baris ${row + 1} kolom ${col + 1}${letter ? `, huruf ${letter}` : ""}${lockedCells[key] ? ", terkunci" : ""}` }
+                aria-label={`Baris ${row + 1}, kolom ${col + 1}${cell.number != null ? `, nomor ${cell.number}` : ""}${letter ? `, huruf ${letter}` : ""}${lockedCells[key] ? ", terkunci" : ""}` }
                 className={[styles.cell, isActive ? styles.active : "", !isActive && inActiveWord ? styles.inWord : "", lockedCells[key] ? styles.locked : "", wrongCells.includes(key) ? styles.wrong : ""].join(" ")}
                 onClick={() => selectCell(row, col)}
               >
