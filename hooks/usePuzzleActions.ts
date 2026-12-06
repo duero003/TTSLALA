@@ -14,7 +14,8 @@ export interface UsePuzzleActionsOptions {
 
 export function usePuzzleActions({ sessionId, initialHints, maxHints }: UsePuzzleActionsOptions) {
   const initialTotal = initialHints.checks + initialHints.letters + initialHints.words;
-  const [hints, setHints] = useState<Pick<HintState, "total" | "max" | "left">>({
+  const [hints, setHints] = useState<HintState>({
+    ...initialHints,
     total: initialTotal,
     max: maxHints,
     left: Math.max(0, maxHints - initialTotal),
@@ -35,7 +36,7 @@ export function usePuzzleActions({ sessionId, initialHints, maxHints }: UsePuzzl
     }
   }, []);
 
-  const applyHints = (h: HintState) => setHints({ total: h.total, max: h.max, left: h.left });
+  const applyHints = (h: HintState) => setHints({ ...h });
 
   const check = useCallback(
     (cells: CellMap) =>
