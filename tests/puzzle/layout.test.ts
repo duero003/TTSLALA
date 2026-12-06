@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildStoredPuzzle } from "@/lib/puzzle/layout";
 import { clientLayoutSchema } from "@/lib/puzzle/schemas";
 import { makeGenerated } from "./fixture";
+import { generatePuzzle } from "@/lib/generator";
+import { makePseudoWords } from "../fixtures/pseudo-words";
 
 describe("buildStoredPuzzle", () => {
   it("keeps letters and words out of the client layout", () => {
@@ -36,6 +38,17 @@ describe("buildStoredPuzzle", () => {
     const g = makeGenerated();
     g.grid.pop();
     expect(() => buildStoredPuzzle(g)).toThrow(/size x size/);
+  });
+});
+
+it("normalizes generator blocked cells before persisting a session", () => {
+    const generated = generatePuzzle("mudah", "layout-integration", makePseudoWords(1200));
+    const { layout, solution } = buildStoredPuzzle(generated);
+
+    expect(layout.cells.flat().filter(Boolean).length).toBe(generated.grid.flat().filter((cell) => cell !== "").length);
+    expect(layout.cells.flat().some((cell) => cell === false)).toBe(true);
+    expect(solution.grid.flat().every((cell) => cell === null || /^[A-Z]$/.test(cell))).toBe(true);
+    expect(() => clientLayoutSchema.parse(layout)).not.toThrow();
   });
 });
 
