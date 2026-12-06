@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LEVEL_LABEL } from "@/config/game";
-import { clearActive, getActive } from "@/lib/client/resume-store";
+import { clearActive, getActive, getMirror } from "@/lib/client/resume-store";
 import type { ResumableInfo } from "@/lib/session/resume";
 import { formatTime } from "@/components/result/ResultScreen";
 
@@ -16,7 +16,14 @@ export function ResumeBanner() {
     const local = getActive();
     const qs = local ? `?id=${encodeURIComponent(local.sessionId)}` : "";
     fetch(`/api/puzzle/resume${qs}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ resumable: ResumableInfo | null }>) : null))
+      .then(async (response) => {
+        if (response.status === 404) {
+          if (local) clearActive(local.sessionId);
+          return null;
+        }
+        if (!response.ok) throw new Error("Resume service unavailable");
+        return response.json() as Promise<{ resumable: ResumableInfo | null }>;
+      })
       .then((body) => {
         if (!alive || !body) return;
         setInfo(body.resumable);
@@ -24,7 +31,26 @@ export function ResumeBanner() {
         if (!body.resumable && local) clearActive(local.sessionId);
       })
       .catch(() => {
-        /* offline: just don't show the banner */
+        if (!alive || !local) return;
+        const mirror = getMirror(local.sessionId);
+        if (!mirror?.puzzle) return;
+        const totalCells = mirror.puzzle.cells.reduce(
+          (total, row) => total + row.filter((cell) => !cell.blocked).length,
+          0,
+        );
+        const filledCount = Object.values(mirror.cells).filter((cell) =>
+          typeof cell === "string" ? cell.length > 0 : cell.letter.length > 0,
+        ).length;
+        setInfo({
+          sessionId: local.sessionId,
+          level: local.level,
+          isDaily: local.isDaily,
+          dailyDate: null,
+          elapsedSeconds: mirror.elapsedSeconds,
+          filledCount,
+          totalCells,
+          updatedAt: new Date(mirror.savedAt).toISOString(),
+        });
       });
     return () => {
       alive = false;
