@@ -1,10 +1,10 @@
-import { getCurrentUserId } from "@/lib/auth/current-user";
 import { apiError, json } from "@/lib/api/http";
 import { insertDailyPuzzle, insertSession, getDailyPuzzle, getDailySession, getSession, loadWordPool } from "@/lib/puzzle/db";
 import { generateForLevel } from "@/lib/puzzle/generate";
 import { buildStoredPuzzle } from "@/lib/puzzle/layout";
 import { toSessionResponse } from "@/lib/puzzle/response";
 import { wibDate } from "@/lib/time/wib";
+import { getActor } from "@/lib/session/deps";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req:Request):Promise<Response>{
   try {
     const date=wibDate(new Date());
-    const userId=await getCurrentUserId(req);
+    const { userId }=await getActor();
     let daily=await getDailyPuzzle(date);
     if(!daily){
       const seed=`tts-lala-daily-${date}`;
